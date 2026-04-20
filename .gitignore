@@ -1,0 +1,34 @@
+# Inputs (PHI / large / user-provided)
+spike/inputs/*.pdf
+spike/inputs/ground_truth/
+spike/inputs/__pycache__/
+
+# Outputs (benchmark results, raw model outputs)
+spike/outputs/
+
+# Model weights / caches
+*.safetensors
+*.bin
+*.mlx
+__mlx_cache__/
+.mlx/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.uv/
+.uv-cache/
+
+# IDE / editor
+.vscode/
+.idea/
+.DS_Store
+
+# Logs
+*.log
+
+# Keep blank reference form IF explicitly committed — but default to ignoring it
+# (user can force-add if they want it tracked)
