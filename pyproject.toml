@@ -1,0 +1,18 @@
+[project]
+name = "scrawlv2-spike"
+version = "0.0.0"
+description = "Throwaway 5-day spike: olmOCR-2 on Apple Silicon via MLX for SSA forms."
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "mlx-vlm>=0.3.4",
+    "pymupdf>=1.25.0",
+    "pillow>=10.0.0",
+    # Transitive requirement: AutoProcessor.from_pretrained pulls Qwen2VLVideoProcessor
+    # which imports torch + torchvision eagerly, even though inference runs on MLX.
+    # Known Scrawl-side issue (see its CHANGELOG "AutoVideoProcessor requires Torchvision" fix).
+    "torch>=2.0",
+    "torchvision>=0.15",
+]
+
+[tool.uv]
+# Spike-level: no dev extras, no optional extras, no entry points.
