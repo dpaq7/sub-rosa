@@ -12,6 +12,8 @@ dependencies = [
     # Known Scrawl-side issue (see its CHANGELOG "AutoVideoProcessor requires Torchvision" fix).
     "torch>=2.0",
     "torchvision>=0.15",
+    # Day 3: Levenshtein distance for CER scoring in spike/score.py.
+    "rapidfuzz>=3.0",
 ]
 
 [tool.uv]
