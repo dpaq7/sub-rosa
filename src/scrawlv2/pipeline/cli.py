@@ -31,17 +31,33 @@ from scrawlv2.telemetry.export_json import evaluation_json_from_state
 
 def main(argv: list[str] | None = None) -> int:
     argv = argv if argv is not None else sys.argv[1:]
-    if len(argv) != 1:
-        print("usage: python -m scrawlv2.pipeline <pdf_path>", file=sys.stderr)
+
+    # Optional flag: --debug-raw-output dumps pre-validation raw VLM output to
+    # out/debug_raw/section_{N}_page_{P}_subcall_{i}.txt for diagnostics.
+    debug_raw = False
+    positional: list[str] = []
+    for a in argv:
+        if a == "--debug-raw-output":
+            debug_raw = True
+        else:
+            positional.append(a)
+
+    if len(positional) != 1:
+        print("usage: python -m scrawlv2.pipeline [--debug-raw-output] <pdf_path>", file=sys.stderr)
         return 2
 
-    pdf_path = Path(argv[0]).expanduser().resolve()
+    pdf_path = Path(positional[0]).expanduser().resolve()
     if not pdf_path.exists():
         print(f"error: PDF not found: {pdf_path}", file=sys.stderr)
         return 1
 
     out_dir = Path("out")
     out_dir.mkdir(exist_ok=True)
+
+    debug_raw_dir = out_dir / "debug_raw" if debug_raw else None
+    if debug_raw_dir is not None:
+        debug_raw_dir.mkdir(parents=True, exist_ok=True)
+        print(f"[debug] raw VLM output will be dumped to {debug_raw_dir}/", file=sys.stderr)
 
     acc = EventAccumulator()
     t_start = time.time()
@@ -53,7 +69,9 @@ def main(argv: list[str] | None = None) -> int:
 
     # ---- Stage 2: extract ----
     print("[extract] running per-section extraction...", file=sys.stderr)
-    results = extract_document(pdf_path, pages, on_event=acc.emit)
+    results = extract_document(
+        pdf_path, pages, on_event=acc.emit, debug_raw_dir=debug_raw_dir
+    )
 
     # ---- Stage 3: merge ----
     print("[merge] merging extraction results...", file=sys.stderr)

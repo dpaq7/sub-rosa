@@ -31,7 +31,7 @@ PROMPT_VERSION = "v1"
 # fields on that page. Override only when a single page has physically
 # heterogeneous layout zones within one section (Day 4 / Demo 2 addendum).
 PAGE_SPLITS: dict[tuple[str, int], list[list[str]]] = {
-    ("6", 7): [
+    ("6", 8): [
         # Sub-call 1 -- time-breakdown grid (6 fields)
         [
             "work_standing_walking_time",
@@ -201,6 +201,7 @@ def _run_one_call(
     image: Image.Image,
     tmp_dir: Path,
     on_event: Callable | None,
+    debug_raw_dir: Path | None = None,
 ) -> ExtractionResult:
     _emit(
         on_event,
@@ -242,6 +243,17 @@ def _run_one_call(
         )
 
     duration_ms = int((time.time() - t0) * 1000)
+
+    # Debug instrumentation: dump raw model output BEFORE any unwrap/validation.
+    if debug_raw_dir is not None:
+        try:
+            debug_raw_dir.mkdir(parents=True, exist_ok=True)
+            dump_path = debug_raw_dir / f"section_{section}_page_{page}_subcall_{subcall_idx}.txt"
+            dump_path.write_text(raw)
+        except Exception:
+            # Never let debug I/O break extraction.
+            pass
+
     parsed, errors = _parse_and_validate(raw, keys)
 
     _emit(
@@ -271,6 +283,7 @@ def extract_document(
     pdf_path: Path,
     pages: list[Image.Image],
     on_event: Callable | None = None,
+    debug_raw_dir: Path | None = None,
 ) -> list[ExtractionResult]:
     """Run per-section extraction across all pages of a PDF.
 
@@ -323,6 +336,7 @@ def extract_document(
                     image=image,
                     tmp_dir=tmp_dir,
                     on_event=on_event,
+                    debug_raw_dir=debug_raw_dir,
                 ))
 
     _emit(

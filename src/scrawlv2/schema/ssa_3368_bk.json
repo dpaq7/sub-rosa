@@ -9,7 +9,7 @@
       "label": "Name",
       "type": "string",
       "section": "1",
-      "page": 2,
+      "page": 3,
       "anonymize": true
     },
     {
@@ -17,7 +17,7 @@
       "label": "Social Security Number",
       "type": "string",
       "section": "1",
-      "page": 2,
+      "page": 3,
       "anonymize": true
     },
     {
@@ -25,7 +25,7 @@
       "label": "Other names used",
       "type": "string",
       "section": "1",
-      "page": 2,
+      "page": 3,
       "anonymize": true
     },
     {
@@ -33,7 +33,7 @@
       "label": "Mailing address",
       "type": "string",
       "section": "1",
-      "page": 2,
+      "page": 3,
       "anonymize": true
     },
     {
@@ -41,7 +41,7 @@
       "label": "City",
       "type": "string",
       "section": "1",
-      "page": 2,
+      "page": 3,
       "anonymize": true
     },
     {
@@ -49,7 +49,7 @@
       "label": "State/Province",
       "type": "string",
       "section": "1",
-      "page": 2,
+      "page": 3,
       "anonymize": false
     },
     {
@@ -57,7 +57,7 @@
       "label": "ZIP/Postal Code",
       "type": "string",
       "section": "1",
-      "page": 2,
+      "page": 3,
       "anonymize": true
     },
     {
@@ -65,7 +65,7 @@
       "label": "Country (if not USA)",
       "type": "string",
       "section": "1",
-      "page": 2,
+      "page": 3,
       "anonymize": false
     },
     {
@@ -73,7 +73,7 @@
       "label": "Email address",
       "type": "string",
       "section": "1",
-      "page": 2,
+      "page": 3,
       "anonymize": true
     },
     {
@@ -81,7 +81,7 @@
       "label": "Daytime phone (primary)",
       "type": "string",
       "section": "1",
-      "page": 2,
+      "page": 3,
       "anonymize": true
     },
     {
@@ -89,7 +89,7 @@
       "label": "Daytime phone (secondary)",
       "type": "string",
       "section": "1",
-      "page": 2,
+      "page": 3,
       "anonymize": true
     },
     {
@@ -97,7 +97,7 @@
       "label": "Preferred language",
       "type": "string",
       "section": "1",
-      "page": 2,
+      "page": 3,
       "anonymize": false
     },
     {
@@ -105,7 +105,7 @@
       "label": "Contact 1 name",
       "type": "string",
       "section": "2",
-      "page": 2,
+      "page": 3,
       "anonymize": true
     },
     {
@@ -113,7 +113,7 @@
       "label": "Contact 1 relationship",
       "type": "string",
       "section": "2",
-      "page": 2,
+      "page": 3,
       "anonymize": false
     },
     {
@@ -121,7 +121,7 @@
       "label": "Contact 1 address",
       "type": "string",
       "section": "2",
-      "page": 2,
+      "page": 3,
       "anonymize": true
     },
     {
@@ -129,7 +129,7 @@
       "label": "Contact 1 city",
       "type": "string",
       "section": "2",
-      "page": 2,
+      "page": 3,
       "anonymize": true
     },
     {
@@ -137,7 +137,7 @@
       "label": "Contact 1 state",
       "type": "string",
       "section": "2",
-      "page": 2,
+      "page": 3,
       "anonymize": false
     },
     {
@@ -145,7 +145,7 @@
       "label": "Contact 1 ZIP",
       "type": "string",
       "section": "2",
-      "page": 2,
+      "page": 3,
       "anonymize": true
     },
     {
@@ -153,7 +153,7 @@
       "label": "Contact 1 country",
       "type": "string",
       "section": "2",
-      "page": 2,
+      "page": 3,
       "anonymize": false
     },
     {
@@ -161,7 +161,7 @@
       "label": "Contact 1 phone",
       "type": "string",
       "section": "2",
-      "page": 2,
+      "page": 3,
       "anonymize": true
     },
     {
@@ -169,7 +169,7 @@
       "label": "Contact 1 preferred language",
       "type": "string",
       "section": "2",
-      "page": 3,
+      "page": 4,
       "anonymize": false
     },
     {
@@ -177,7 +177,7 @@
       "label": "Contact 2 name",
       "type": "string",
       "section": "2",
-      "page": 3,
+      "page": 4,
       "anonymize": true
     },
     {
@@ -185,7 +185,7 @@
       "label": "Contact 2 relationship",
       "type": "string",
       "section": "2",
-      "page": 3,
+      "page": 4,
       "anonymize": false
     },
     {
@@ -193,7 +193,7 @@
       "label": "Contact 2 address",
       "type": "string",
       "section": "2",
-      "page": 3,
+      "page": 4,
       "anonymize": true
     },
     {
@@ -201,7 +201,7 @@
       "label": "Contact 2 city",
       "type": "string",
       "section": "2",
-      "page": 3,
+      "page": 4,
       "anonymize": true
     },
     {
@@ -209,7 +209,7 @@
       "label": "Contact 2 state",
       "type": "string",
       "section": "2",
-      "page": 3,
+      "page": 4,
       "anonymize": false
     },
     {
@@ -217,7 +217,7 @@
       "label": "Contact 2 ZIP",
       "type": "string",
       "section": "2",
-      "page": 3,
+      "page": 4,
       "anonymize": true
     },
     {
@@ -225,7 +225,7 @@
       "label": "Contact 2 country",
       "type": "string",
       "section": "2",
-      "page": 3,
+      "page": 4,
       "anonymize": false
     },
     {
@@ -233,7 +233,7 @@
       "label": "Contact 2 phone",
       "type": "string",
       "section": "2",
-      "page": 3,
+      "page": 4,
       "anonymize": true
     },
     {
@@ -241,7 +241,7 @@
       "label": "Medical condition 1",
       "type": "narrative",
       "section": "3",
-      "page": 3,
+      "page": 4,
       "anonymize": true
     },
     {
@@ -249,7 +249,7 @@
       "label": "Medical condition 2",
       "type": "narrative",
       "section": "3",
-      "page": 3,
+      "page": 4,
       "anonymize": true
     },
     {
@@ -257,7 +257,7 @@
       "label": "Medical condition 3",
       "type": "narrative",
       "section": "3",
-      "page": 3,
+      "page": 4,
       "anonymize": true
     },
     {
@@ -265,7 +265,7 @@
       "label": "Medical condition 4",
       "type": "narrative",
       "section": "3",
-      "page": 3,
+      "page": 4,
       "anonymize": true
     },
     {
@@ -273,7 +273,7 @@
       "label": "Medical condition 5",
       "type": "narrative",
       "section": "3",
-      "page": 3,
+      "page": 4,
       "anonymize": true
     },
     {
@@ -281,7 +281,7 @@
       "label": "Height (feet)",
       "type": "string",
       "section": "3",
-      "page": 3,
+      "page": 4,
       "anonymize": false
     },
     {
@@ -289,7 +289,7 @@
       "label": "Height (inches)",
       "type": "string",
       "section": "3",
-      "page": 3,
+      "page": 4,
       "anonymize": false
     },
     {
@@ -297,7 +297,7 @@
       "label": "Height (centimeters)",
       "type": "string",
       "section": "3",
-      "page": 3,
+      "page": 4,
       "anonymize": false
     },
     {
@@ -305,7 +305,7 @@
       "label": "Weight (pounds)",
       "type": "string",
       "section": "3",
-      "page": 3,
+      "page": 4,
       "anonymize": false
     },
     {
@@ -313,7 +313,7 @@
       "label": "Weight (kilograms)",
       "type": "string",
       "section": "3",
-      "page": 3,
+      "page": 4,
       "anonymize": false
     },
     {
@@ -321,7 +321,7 @@
       "label": "Never worked",
       "type": "bool",
       "section": "4",
-      "page": 3,
+      "page": 4,
       "anonymize": false
     },
     {
@@ -329,7 +329,7 @@
       "label": "Stopped working",
       "type": "bool",
       "section": "4",
-      "page": 3,
+      "page": 4,
       "anonymize": false
     },
     {
@@ -337,7 +337,7 @@
       "label": "Currently working",
       "type": "bool",
       "section": "4",
-      "page": 3,
+      "page": 4,
       "anonymize": false
     },
     {
@@ -345,7 +345,7 @@
       "label": "Severe date (never worked)",
       "type": "string",
       "section": "4",
-      "page": 3,
+      "page": 4,
       "anonymize": true
     },
     {
@@ -353,7 +353,7 @@
       "label": "Date stopped working",
       "type": "string",
       "section": "4",
-      "page": 3,
+      "page": 4,
       "anonymize": true
     },
     {
@@ -361,7 +361,7 @@
       "label": "Reason for stopping (text)",
       "type": "narrative",
       "section": "4",
-      "page": 3,
+      "page": 4,
       "anonymize": true
     },
     {
@@ -369,7 +369,7 @@
       "label": "Severe date (stopped)",
       "type": "string",
       "section": "4",
-      "page": 3,
+      "page": 4,
       "anonymize": true
     },
     {
@@ -377,7 +377,7 @@
       "label": "Date of work changes (stopped path)",
       "type": "string",
       "section": "4",
-      "page": 4,
+      "page": 5,
       "anonymize": true
     },
     {
@@ -385,7 +385,7 @@
       "label": "Date of work changes (current)",
       "type": "string",
       "section": "4",
-      "page": 4,
+      "page": 5,
       "anonymize": true
     },
     {
@@ -393,7 +393,7 @@
       "label": "First bothered date (current)",
       "type": "string",
       "section": "4",
-      "page": 4,
+      "page": 5,
       "anonymize": true
     },
     {
@@ -401,7 +401,7 @@
       "label": "Education date completed",
       "type": "string",
       "section": "5",
-      "page": 4,
+      "page": 5,
       "anonymize": true
     },
     {
@@ -409,7 +409,7 @@
       "label": "Name of school",
       "type": "string",
       "section": "5",
-      "page": 4,
+      "page": 5,
       "anonymize": true
     },
     {
@@ -417,7 +417,7 @@
       "label": "School city",
       "type": "string",
       "section": "5",
-      "page": 4,
+      "page": 5,
       "anonymize": true
     },
     {
@@ -425,7 +425,7 @@
       "label": "School state",
       "type": "string",
       "section": "5",
-      "page": 4,
+      "page": 5,
       "anonymize": false
     },
     {
@@ -433,7 +433,7 @@
       "label": "School country",
       "type": "string",
       "section": "5",
-      "page": 4,
+      "page": 5,
       "anonymize": false
     },
     {
@@ -441,7 +441,7 @@
       "label": "Special ed dates from",
       "type": "string",
       "section": "5",
-      "page": 4,
+      "page": 5,
       "anonymize": true
     },
     {
@@ -449,7 +449,7 @@
       "label": "Special ed dates to",
       "type": "string",
       "section": "5",
-      "page": 4,
+      "page": 5,
       "anonymize": true
     },
     {
@@ -457,7 +457,7 @@
       "label": "Special ed reason",
       "type": "narrative",
       "section": "5",
-      "page": 4,
+      "page": 5,
       "anonymize": true
     },
     {
@@ -465,7 +465,7 @@
       "label": "Special ed school name",
       "type": "string",
       "section": "5",
-      "page": 4,
+      "page": 5,
       "anonymize": true
     },
     {
@@ -473,7 +473,7 @@
       "label": "Special ed school city",
       "type": "string",
       "section": "5",
-      "page": 4,
+      "page": 5,
       "anonymize": true
     },
     {
@@ -481,7 +481,7 @@
       "label": "Special ed school state",
       "type": "string",
       "section": "5",
-      "page": 4,
+      "page": 5,
       "anonymize": false
     },
     {
@@ -489,7 +489,7 @@
       "label": "Special ed school country",
       "type": "string",
       "section": "5",
-      "page": 4,
+      "page": 5,
       "anonymize": false
     },
     {
@@ -497,7 +497,7 @@
       "label": "Training facility name",
       "type": "string",
       "section": "5",
-      "page": 5,
+      "page": 6,
       "anonymize": true
     },
     {
@@ -505,7 +505,7 @@
       "label": "Training facility phone",
       "type": "string",
       "section": "5",
-      "page": 5,
+      "page": 6,
       "anonymize": true
     },
     {
@@ -513,7 +513,7 @@
       "label": "Training address",
       "type": "string",
       "section": "5",
-      "page": 5,
+      "page": 6,
       "anonymize": true
     },
     {
@@ -521,7 +521,7 @@
       "label": "Training city",
       "type": "string",
       "section": "5",
-      "page": 5,
+      "page": 6,
       "anonymize": true
     },
     {
@@ -529,7 +529,7 @@
       "label": "Training state",
       "type": "string",
       "section": "5",
-      "page": 5,
+      "page": 6,
       "anonymize": false
     },
     {
@@ -537,7 +537,7 @@
       "label": "Training ZIP",
       "type": "string",
       "section": "5",
-      "page": 5,
+      "page": 6,
       "anonymize": true
     },
     {
@@ -545,7 +545,7 @@
       "label": "Training country",
       "type": "string",
       "section": "5",
-      "page": 5,
+      "page": 6,
       "anonymize": false
     },
     {
@@ -553,7 +553,7 @@
       "label": "Type of training program",
       "type": "string",
       "section": "5",
-      "page": 5,
+      "page": 6,
       "anonymize": false
     },
     {
@@ -561,7 +561,7 @@
       "label": "Training date completed",
       "type": "string",
       "section": "5",
-      "page": 5,
+      "page": 6,
       "anonymize": true
     },
     {
@@ -569,7 +569,7 @@
       "label": "Daily written language",
       "type": "string",
       "section": "5",
-      "page": 5,
+      "page": 6,
       "anonymize": false
     },
     {
@@ -577,7 +577,7 @@
       "label": "Work tasks description (6.B.1)",
       "type": "narrative",
       "section": "6",
-      "page": 6,
+      "page": 7,
       "anonymize": true
     },
     {
@@ -585,7 +585,7 @@
       "label": "Reports description (6.B.2)",
       "type": "narrative",
       "section": "6",
-      "page": 6,
+      "page": 7,
       "anonymize": true
     },
     {
@@ -593,7 +593,7 @@
       "label": "Supervising description (6.B.3)",
       "type": "narrative",
       "section": "6",
-      "page": 6,
+      "page": 7,
       "anonymize": true
     },
     {
@@ -601,7 +601,7 @@
       "label": "Equipment description (6.B.4)",
       "type": "narrative",
       "section": "6",
-      "page": 6,
+      "page": 7,
       "anonymize": true
     },
     {
@@ -609,7 +609,7 @@
       "label": "Interaction description (6.B.5)",
       "type": "narrative",
       "section": "6",
-      "page": 6,
+      "page": 7,
       "anonymize": true
     },
     {
@@ -617,7 +617,7 @@
       "label": "Standing/walking time",
       "type": "string",
       "section": "6",
-      "page": 7,
+      "page": 8,
       "anonymize": true
     },
     {
@@ -625,7 +625,7 @@
       "label": "Sitting time",
       "type": "string",
       "section": "6",
-      "page": 7,
+      "page": 8,
       "anonymize": true
     },
     {
@@ -633,7 +633,7 @@
       "label": "Stooping time",
       "type": "string",
       "section": "6",
-      "page": 7,
+      "page": 8,
       "anonymize": true
     },
     {
@@ -641,7 +641,7 @@
       "label": "Kneeling time",
       "type": "string",
       "section": "6",
-      "page": 7,
+      "page": 8,
       "anonymize": true
     },
     {
@@ -649,7 +649,7 @@
       "label": "Crouching time",
       "type": "string",
       "section": "6",
-      "page": 7,
+      "page": 8,
       "anonymize": true
     },
     {
@@ -657,7 +657,7 @@
       "label": "Crawling time",
       "type": "string",
       "section": "6",
-      "page": 7,
+      "page": 8,
       "anonymize": true
     },
     {
@@ -665,7 +665,7 @@
       "label": "Lifting description",
       "type": "narrative",
       "section": "6",
-      "page": 7,
+      "page": 8,
       "anonymize": true
     },
     {
@@ -673,7 +673,7 @@
       "label": "Exposure description",
       "type": "narrative",
       "section": "6",
-      "page": 7,
+      "page": 8,
       "anonymize": true
     },
     {
@@ -681,7 +681,7 @@
       "label": "How conditions affect job (6.D)",
       "type": "narrative",
       "section": "6",
-      "page": 8,
+      "page": 9,
       "anonymize": true
     },
     {
@@ -689,7 +689,7 @@
       "label": "Job title",
       "type": "string",
       "section": "6",
-      "page": 5,
+      "page": 6,
       "anonymize": true
     },
     {
@@ -697,7 +697,7 @@
       "label": "Job title",
       "type": "string",
       "section": "6",
-      "page": 5,
+      "page": 6,
       "anonymize": true
     },
     {
@@ -705,7 +705,7 @@
       "label": "Job title",
       "type": "string",
       "section": "6",
-      "page": 5,
+      "page": 6,
       "anonymize": true
     },
     {
@@ -713,7 +713,7 @@
       "label": "Job title",
       "type": "string",
       "section": "6",
-      "page": 5,
+      "page": 6,
       "anonymize": true
     },
     {
@@ -721,7 +721,7 @@
       "label": "Job title",
       "type": "string",
       "section": "6",
-      "page": 5,
+      "page": 6,
       "anonymize": true
     },
     {
@@ -729,7 +729,7 @@
       "label": "Business type",
       "type": "string",
       "section": "6",
-      "page": 5,
+      "page": 6,
       "anonymize": true
     },
     {
@@ -737,7 +737,7 @@
       "label": "Business type",
       "type": "string",
       "section": "6",
-      "page": 5,
+      "page": 6,
       "anonymize": true
     },
     {
@@ -745,7 +745,7 @@
       "label": "Business type",
       "type": "string",
       "section": "6",
-      "page": 5,
+      "page": 6,
       "anonymize": true
     },
     {
@@ -753,7 +753,7 @@
       "label": "Business type",
       "type": "string",
       "section": "6",
-      "page": 5,
+      "page": 6,
       "anonymize": true
     },
     {
@@ -761,7 +761,7 @@
       "label": "Business type",
       "type": "string",
       "section": "6",
-      "page": 5,
+      "page": 6,
       "anonymize": true
     },
     {
@@ -769,7 +769,7 @@
       "label": "From date",
       "type": "string",
       "section": "6",
-      "page": 5,
+      "page": 6,
       "anonymize": true
     },
     {
@@ -777,7 +777,7 @@
       "label": "From date",
       "type": "string",
       "section": "6",
-      "page": 5,
+      "page": 6,
       "anonymize": true
     },
     {
@@ -785,7 +785,7 @@
       "label": "From date",
       "type": "string",
       "section": "6",
-      "page": 5,
+      "page": 6,
       "anonymize": true
     },
     {
@@ -793,7 +793,7 @@
       "label": "From date",
       "type": "string",
       "section": "6",
-      "page": 5,
+      "page": 6,
       "anonymize": true
     },
     {
@@ -801,7 +801,7 @@
       "label": "From date",
       "type": "string",
       "section": "6",
-      "page": 5,
+      "page": 6,
       "anonymize": true
     },
     {
@@ -809,7 +809,7 @@
       "label": "To date",
       "type": "string",
       "section": "6",
-      "page": 5,
+      "page": 6,
       "anonymize": true
     },
     {
@@ -817,7 +817,7 @@
       "label": "To date",
       "type": "string",
       "section": "6",
-      "page": 5,
+      "page": 6,
       "anonymize": true
     },
     {
@@ -825,7 +825,7 @@
       "label": "To date",
       "type": "string",
       "section": "6",
-      "page": 5,
+      "page": 6,
       "anonymize": true
     },
     {
@@ -833,7 +833,7 @@
       "label": "To date",
       "type": "string",
       "section": "6",
-      "page": 5,
+      "page": 6,
       "anonymize": true
     },
     {
@@ -841,7 +841,7 @@
       "label": "To date",
       "type": "string",
       "section": "6",
-      "page": 5,
+      "page": 6,
       "anonymize": true
     },
     {
@@ -849,7 +849,7 @@
       "label": "Hours per day",
       "type": "string",
       "section": "6",
-      "page": 5,
+      "page": 6,
       "anonymize": true
     },
     {
@@ -857,7 +857,7 @@
       "label": "Hours per day",
       "type": "string",
       "section": "6",
-      "page": 5,
+      "page": 6,
       "anonymize": true
     },
     {
@@ -865,7 +865,7 @@
       "label": "Hours per day",
       "type": "string",
       "section": "6",
-      "page": 5,
+      "page": 6,
       "anonymize": true
     },
     {
@@ -873,7 +873,7 @@
       "label": "Hours per day",
       "type": "string",
       "section": "6",
-      "page": 5,
+      "page": 6,
       "anonymize": true
     },
     {
@@ -881,7 +881,7 @@
       "label": "Hours per day",
       "type": "string",
       "section": "6",
-      "page": 5,
+      "page": 6,
       "anonymize": true
     },
     {
@@ -889,7 +889,7 @@
       "label": "Days per week",
       "type": "string",
       "section": "6",
-      "page": 5,
+      "page": 6,
       "anonymize": true
     },
     {
@@ -897,7 +897,7 @@
       "label": "Days per week",
       "type": "string",
       "section": "6",
-      "page": 5,
+      "page": 6,
       "anonymize": true
     },
     {
@@ -905,7 +905,7 @@
       "label": "Days per week",
       "type": "string",
       "section": "6",
-      "page": 5,
+      "page": 6,
       "anonymize": true
     },
     {
@@ -913,7 +913,7 @@
       "label": "Days per week",
       "type": "string",
       "section": "6",
-      "page": 5,
+      "page": 6,
       "anonymize": true
     },
     {
@@ -921,7 +921,7 @@
       "label": "Days per week",
       "type": "string",
       "section": "6",
-      "page": 5,
+      "page": 6,
       "anonymize": true
     },
     {
@@ -929,7 +929,7 @@
       "label": "Pay amount",
       "type": "string",
       "section": "6",
-      "page": 5,
+      "page": 6,
       "anonymize": true
     },
     {
@@ -937,7 +937,7 @@
       "label": "Pay amount",
       "type": "string",
       "section": "6",
-      "page": 5,
+      "page": 6,
       "anonymize": true
     },
     {
@@ -945,7 +945,7 @@
       "label": "Pay amount",
       "type": "string",
       "section": "6",
-      "page": 5,
+      "page": 6,
       "anonymize": true
     },
     {
@@ -953,7 +953,7 @@
       "label": "Pay amount",
       "type": "string",
       "section": "6",
-      "page": 5,
+      "page": 6,
       "anonymize": true
     },
     {
@@ -961,7 +961,7 @@
       "label": "Pay amount",
       "type": "string",
       "section": "6",
-      "page": 5,
+      "page": 6,
       "anonymize": true
     },
     {
@@ -969,7 +969,7 @@
       "label": "Pay frequency",
       "type": "string",
       "section": "6",
-      "page": 5,
+      "page": 6,
       "anonymize": true
     },
     {
@@ -977,7 +977,7 @@
       "label": "Pay frequency",
       "type": "string",
       "section": "6",
-      "page": 5,
+      "page": 6,
       "anonymize": true
     },
     {
@@ -985,7 +985,7 @@
       "label": "Pay frequency",
       "type": "string",
       "section": "6",
-      "page": 5,
+      "page": 6,
       "anonymize": true
     },
     {
@@ -993,7 +993,7 @@
       "label": "Pay frequency",
       "type": "string",
       "section": "6",
-      "page": 5,
+      "page": 6,
       "anonymize": true
     },
     {
@@ -1001,7 +1001,7 @@
       "label": "Pay frequency",
       "type": "string",
       "section": "6",
-      "page": 5,
+      "page": 6,
       "anonymize": true
     },
     {
@@ -1009,7 +1009,7 @@
       "label": "Medicine name",
       "type": "string",
       "section": "7",
-      "page": 8,
+      "page": 9,
       "anonymize": false
     },
     {
@@ -1017,7 +1017,7 @@
       "label": "Medicine name",
       "type": "string",
       "section": "7",
-      "page": 8,
+      "page": 9,
       "anonymize": false
     },
     {
@@ -1025,7 +1025,7 @@
       "label": "Medicine name",
       "type": "string",
       "section": "7",
-      "page": 8,
+      "page": 9,
       "anonymize": false
     },
     {
@@ -1033,7 +1033,7 @@
       "label": "Medicine name",
       "type": "string",
       "section": "7",
-      "page": 8,
+      "page": 9,
       "anonymize": false
     },
     {
@@ -1041,7 +1041,7 @@
       "label": "Medicine name",
       "type": "string",
       "section": "7",
-      "page": 8,
+      "page": 9,
       "anonymize": false
     },
     {
@@ -1049,7 +1049,7 @@
       "label": "Medicine name",
       "type": "string",
       "section": "7",
-      "page": 8,
+      "page": 9,
       "anonymize": false
     },
     {
@@ -1057,7 +1057,7 @@
       "label": "Medicine name",
       "type": "string",
       "section": "7",
-      "page": 8,
+      "page": 9,
       "anonymize": false
     },
     {
@@ -1065,7 +1065,7 @@
       "label": "Medicine name",
       "type": "string",
       "section": "7",
-      "page": 8,
+      "page": 9,
       "anonymize": false
     },
     {
@@ -1073,7 +1073,7 @@
       "label": "Medicine name",
       "type": "string",
       "section": "7",
-      "page": 8,
+      "page": 9,
       "anonymize": false
     },
     {
@@ -1081,7 +1081,7 @@
       "label": "Medicine name",
       "type": "string",
       "section": "7",
-      "page": 8,
+      "page": 9,
       "anonymize": false
     },
     {
@@ -1089,7 +1089,7 @@
       "label": "Medicine name",
       "type": "string",
       "section": "7",
-      "page": 8,
+      "page": 9,
       "anonymize": false
     },
     {
@@ -1097,7 +1097,7 @@
       "label": "Prescribing doctor",
       "type": "string",
       "section": "7",
-      "page": 8,
+      "page": 9,
       "anonymize": true
     },
     {
@@ -1105,7 +1105,7 @@
       "label": "Prescribing doctor",
       "type": "string",
       "section": "7",
-      "page": 8,
+      "page": 9,
       "anonymize": true
     },
     {
@@ -1113,7 +1113,7 @@
       "label": "Prescribing doctor",
       "type": "string",
       "section": "7",
-      "page": 8,
+      "page": 9,
       "anonymize": true
     },
     {
@@ -1121,7 +1121,7 @@
       "label": "Prescribing doctor",
       "type": "string",
       "section": "7",
-      "page": 8,
+      "page": 9,
       "anonymize": true
     },
     {
@@ -1129,7 +1129,7 @@
       "label": "Prescribing doctor",
       "type": "string",
       "section": "7",
-      "page": 8,
+      "page": 9,
       "anonymize": true
     },
     {
@@ -1137,7 +1137,7 @@
       "label": "Prescribing doctor",
       "type": "string",
       "section": "7",
-      "page": 8,
+      "page": 9,
       "anonymize": true
     },
     {
@@ -1145,7 +1145,7 @@
       "label": "Prescribing doctor",
       "type": "string",
       "section": "7",
-      "page": 8,
+      "page": 9,
       "anonymize": true
     },
     {
@@ -1153,7 +1153,7 @@
       "label": "Prescribing doctor",
       "type": "string",
       "section": "7",
-      "page": 8,
+      "page": 9,
       "anonymize": true
     },
     {
@@ -1161,7 +1161,7 @@
       "label": "Prescribing doctor",
       "type": "string",
       "section": "7",
-      "page": 8,
+      "page": 9,
       "anonymize": true
     },
     {
@@ -1169,7 +1169,7 @@
       "label": "Prescribing doctor",
       "type": "string",
       "section": "7",
-      "page": 8,
+      "page": 9,
       "anonymize": true
     },
     {
@@ -1177,7 +1177,7 @@
       "label": "Prescribing doctor",
       "type": "string",
       "section": "7",
-      "page": 8,
+      "page": 9,
       "anonymize": true
     },
     {
@@ -1185,7 +1185,7 @@
       "label": "Reason for medicine",
       "type": "string",
       "section": "7",
-      "page": 8,
+      "page": 9,
       "anonymize": true
     },
     {
@@ -1193,7 +1193,7 @@
       "label": "Reason for medicine",
       "type": "string",
       "section": "7",
-      "page": 8,
+      "page": 9,
       "anonymize": true
     },
     {
@@ -1201,7 +1201,7 @@
       "label": "Reason for medicine",
       "type": "string",
       "section": "7",
-      "page": 8,
+      "page": 9,
       "anonymize": true
     },
     {
@@ -1209,7 +1209,7 @@
       "label": "Reason for medicine",
       "type": "string",
       "section": "7",
-      "page": 8,
+      "page": 9,
       "anonymize": true
     },
     {
@@ -1217,7 +1217,7 @@
       "label": "Reason for medicine",
       "type": "string",
       "section": "7",
-      "page": 8,
+      "page": 9,
       "anonymize": true
     },
     {
@@ -1225,7 +1225,7 @@
       "label": "Reason for medicine",
       "type": "string",
       "section": "7",
-      "page": 8,
+      "page": 9,
       "anonymize": true
     },
     {
@@ -1233,7 +1233,7 @@
       "label": "Reason for medicine",
       "type": "string",
       "section": "7",
-      "page": 8,
+      "page": 9,
       "anonymize": true
     },
     {
@@ -1241,7 +1241,7 @@
       "label": "Reason for medicine",
       "type": "string",
       "section": "7",
-      "page": 8,
+      "page": 9,
       "anonymize": true
     },
     {
@@ -1249,7 +1249,7 @@
       "label": "Reason for medicine",
       "type": "string",
       "section": "7",
-      "page": 8,
+      "page": 9,
       "anonymize": true
     },
     {
@@ -1257,7 +1257,7 @@
       "label": "Reason for medicine",
       "type": "string",
       "section": "7",
-      "page": 8,
+      "page": 9,
       "anonymize": true
     },
     {
@@ -1265,7 +1265,7 @@
       "label": "Reason for medicine",
       "type": "string",
       "section": "7",
-      "page": 8,
+      "page": 9,
       "anonymize": true
     },
     {
@@ -1273,7 +1273,7 @@
       "label": "Provider 1 facility",
       "type": "string",
       "section": "8",
-      "page": 9,
+      "page": 10,
       "anonymize": true
     },
     {
@@ -1281,7 +1281,7 @@
       "label": "Provider 2 facility",
       "type": "string",
       "section": "8",
-      "page": 9,
+      "page": 10,
       "anonymize": true
     },
     {
@@ -1289,7 +1289,7 @@
       "label": "Provider 3 facility",
       "type": "string",
       "section": "8",
-      "page": 9,
+      "page": 10,
       "anonymize": true
     },
     {
@@ -1297,7 +1297,7 @@
       "label": "Provider 4 facility",
       "type": "string",
       "section": "8",
-      "page": 10,
+      "page": 11,
       "anonymize": true
     },
     {
@@ -1305,7 +1305,7 @@
       "label": "Provider 5 facility",
       "type": "string",
       "section": "8",
-      "page": 10,
+      "page": 11,
       "anonymize": true
     },
     {
@@ -1313,7 +1313,7 @@
       "label": "Provider 6 facility",
       "type": "string",
       "section": "8",
-      "page": 10,
+      "page": 11,
       "anonymize": true
     },
     {
@@ -1321,7 +1321,7 @@
       "label": "Provider 1 name",
       "type": "string",
       "section": "8",
-      "page": 9,
+      "page": 10,
       "anonymize": true
     },
     {
@@ -1329,7 +1329,7 @@
       "label": "Provider 2 name",
       "type": "string",
       "section": "8",
-      "page": 9,
+      "page": 10,
       "anonymize": true
     },
     {
@@ -1337,7 +1337,7 @@
       "label": "Provider 3 name",
       "type": "string",
       "section": "8",
-      "page": 9,
+      "page": 10,
       "anonymize": true
     },
     {
@@ -1345,7 +1345,7 @@
       "label": "Provider 4 name",
       "type": "string",
       "section": "8",
-      "page": 10,
+      "page": 11,
       "anonymize": true
     },
     {
@@ -1353,7 +1353,7 @@
       "label": "Provider 5 name",
       "type": "string",
       "section": "8",
-      "page": 10,
+      "page": 11,
       "anonymize": true
     },
     {
@@ -1361,7 +1361,7 @@
       "label": "Provider 6 name",
       "type": "string",
       "section": "8",
-      "page": 10,
+      "page": 11,
       "anonymize": true
     },
     {
@@ -1369,7 +1369,7 @@
       "label": "Provider 1 conditions",
       "type": "narrative",
       "section": "8",
-      "page": 9,
+      "page": 10,
       "anonymize": true
     },
     {
@@ -1377,7 +1377,7 @@
       "label": "Provider 2 conditions",
       "type": "narrative",
       "section": "8",
-      "page": 9,
+      "page": 10,
       "anonymize": true
     },
     {
@@ -1385,7 +1385,7 @@
       "label": "Provider 3 conditions",
       "type": "narrative",
       "section": "8",
-      "page": 9,
+      "page": 10,
       "anonymize": true
     },
     {
@@ -1393,7 +1393,7 @@
       "label": "Provider 4 conditions",
       "type": "narrative",
       "section": "8",
-      "page": 10,
+      "page": 11,
       "anonymize": true
     },
     {
@@ -1401,7 +1401,7 @@
       "label": "Provider 5 conditions",
       "type": "narrative",
       "section": "8",
-      "page": 10,
+      "page": 11,
       "anonymize": true
     },
     {
@@ -1409,7 +1409,7 @@
       "label": "Provider 6 conditions",
       "type": "narrative",
       "section": "8",
-      "page": 10,
+      "page": 11,
       "anonymize": true
     },
     {
@@ -1417,7 +1417,7 @@
       "label": "Provider 1 phone",
       "type": "string",
       "section": "8",
-      "page": 9,
+      "page": 10,
       "anonymize": true
     },
     {
@@ -1425,7 +1425,7 @@
       "label": "Provider 2 phone",
       "type": "string",
       "section": "8",
-      "page": 9,
+      "page": 10,
       "anonymize": true
     },
     {
@@ -1433,7 +1433,7 @@
       "label": "Provider 3 phone",
       "type": "string",
       "section": "8",
-      "page": 9,
+      "page": 10,
       "anonymize": true
     },
     {
@@ -1441,7 +1441,7 @@
       "label": "Provider 4 phone",
       "type": "string",
       "section": "8",
-      "page": 10,
+      "page": 11,
       "anonymize": true
     },
     {
@@ -1449,7 +1449,7 @@
       "label": "Provider 5 phone",
       "type": "string",
       "section": "8",
-      "page": 10,
+      "page": 11,
       "anonymize": true
     },
     {
@@ -1457,7 +1457,7 @@
       "label": "Provider 6 phone",
       "type": "string",
       "section": "8",
-      "page": 10,
+      "page": 11,
       "anonymize": true
     },
     {
@@ -1465,7 +1465,7 @@
       "label": "Provider 1 first seen",
       "type": "string",
       "section": "8",
-      "page": 9,
+      "page": 10,
       "anonymize": true
     },
     {
@@ -1473,7 +1473,7 @@
       "label": "Provider 2 first seen",
       "type": "string",
       "section": "8",
-      "page": 9,
+      "page": 10,
       "anonymize": true
     },
     {
@@ -1481,7 +1481,7 @@
       "label": "Provider 3 first seen",
       "type": "string",
       "section": "8",
-      "page": 9,
+      "page": 10,
       "anonymize": true
     },
     {
@@ -1489,7 +1489,7 @@
       "label": "Provider 4 first seen",
       "type": "string",
       "section": "8",
-      "page": 10,
+      "page": 11,
       "anonymize": true
     },
     {
@@ -1497,7 +1497,7 @@
       "label": "Provider 5 first seen",
       "type": "string",
       "section": "8",
-      "page": 10,
+      "page": 11,
       "anonymize": true
     },
     {
@@ -1505,7 +1505,7 @@
       "label": "Provider 6 first seen",
       "type": "string",
       "section": "8",
-      "page": 10,
+      "page": 11,
       "anonymize": true
     },
     {
@@ -1513,7 +1513,7 @@
       "label": "Provider 1 last seen",
       "type": "string",
       "section": "8",
-      "page": 9,
+      "page": 10,
       "anonymize": true
     },
     {
@@ -1521,7 +1521,7 @@
       "label": "Provider 2 last seen",
       "type": "string",
       "section": "8",
-      "page": 9,
+      "page": 10,
       "anonymize": true
     },
     {
@@ -1529,7 +1529,7 @@
       "label": "Provider 3 last seen",
       "type": "string",
       "section": "8",
-      "page": 9,
+      "page": 10,
       "anonymize": true
     },
     {
@@ -1537,7 +1537,7 @@
       "label": "Provider 4 last seen",
       "type": "string",
       "section": "8",
-      "page": 10,
+      "page": 11,
       "anonymize": true
     },
     {
@@ -1545,7 +1545,7 @@
       "label": "Provider 5 last seen",
       "type": "string",
       "section": "8",
-      "page": 10,
+      "page": 11,
       "anonymize": true
     },
     {
@@ -1553,7 +1553,7 @@
       "label": "Provider 6 last seen",
       "type": "string",
       "section": "8",
-      "page": 10,
+      "page": 11,
       "anonymize": true
     },
     {
@@ -1561,7 +1561,7 @@
       "label": "Provider 1 next appt",
       "type": "string",
       "section": "8",
-      "page": 9,
+      "page": 10,
       "anonymize": true
     },
     {
@@ -1569,7 +1569,7 @@
       "label": "Provider 2 next appt",
       "type": "string",
       "section": "8",
-      "page": 9,
+      "page": 10,
       "anonymize": true
     },
     {
@@ -1577,7 +1577,7 @@
       "label": "Provider 3 next appt",
       "type": "string",
       "section": "8",
-      "page": 9,
+      "page": 10,
       "anonymize": true
     },
     {
@@ -1585,7 +1585,7 @@
       "label": "Provider 4 next appt",
       "type": "string",
       "section": "8",
-      "page": 10,
+      "page": 11,
       "anonymize": true
     },
     {
@@ -1593,7 +1593,7 @@
       "label": "Provider 5 next appt",
       "type": "string",
       "section": "8",
-      "page": 10,
+      "page": 11,
       "anonymize": true
     },
     {
@@ -1601,7 +1601,7 @@
       "label": "Provider 6 next appt",
       "type": "string",
       "section": "8",
-      "page": 10,
+      "page": 11,
       "anonymize": true
     },
     {
@@ -1609,7 +1609,7 @@
       "label": "Provider 1 address",
       "type": "string",
       "section": "8",
-      "page": 9,
+      "page": 10,
       "anonymize": true
     },
     {
@@ -1617,7 +1617,7 @@
       "label": "Provider 2 address",
       "type": "string",
       "section": "8",
-      "page": 9,
+      "page": 10,
       "anonymize": true
     },
     {
@@ -1625,7 +1625,7 @@
       "label": "Provider 3 address",
       "type": "string",
       "section": "8",
-      "page": 9,
+      "page": 10,
       "anonymize": true
     },
     {
@@ -1633,7 +1633,7 @@
       "label": "Provider 4 address",
       "type": "string",
       "section": "8",
-      "page": 10,
+      "page": 11,
       "anonymize": true
     },
     {
@@ -1641,7 +1641,7 @@
       "label": "Provider 5 address",
       "type": "string",
       "section": "8",
-      "page": 10,
+      "page": 11,
       "anonymize": true
     },
     {
@@ -1649,7 +1649,7 @@
       "label": "Provider 6 address",
       "type": "string",
       "section": "8",
-      "page": 10,
+      "page": 11,
       "anonymize": true
     },
     {
@@ -1657,7 +1657,7 @@
       "label": "Provider 1 city",
       "type": "string",
       "section": "8",
-      "page": 9,
+      "page": 10,
       "anonymize": true
     },
     {
@@ -1665,7 +1665,7 @@
       "label": "Provider 2 city",
       "type": "string",
       "section": "8",
-      "page": 9,
+      "page": 10,
       "anonymize": true
     },
     {
@@ -1673,7 +1673,7 @@
       "label": "Provider 3 city",
       "type": "string",
       "section": "8",
-      "page": 9,
+      "page": 10,
       "anonymize": true
     },
     {
@@ -1681,7 +1681,7 @@
       "label": "Provider 4 city",
       "type": "string",
       "section": "8",
-      "page": 10,
+      "page": 11,
       "anonymize": true
     },
     {
@@ -1689,7 +1689,7 @@
       "label": "Provider 5 city",
       "type": "string",
       "section": "8",
-      "page": 10,
+      "page": 11,
       "anonymize": true
     },
     {
@@ -1697,7 +1697,7 @@
       "label": "Provider 6 city",
       "type": "string",
       "section": "8",
-      "page": 10,
+      "page": 11,
       "anonymize": true
     },
     {
@@ -1705,7 +1705,7 @@
       "label": "Provider 1 state",
       "type": "string",
       "section": "8",
-      "page": 9,
+      "page": 10,
       "anonymize": false
     },
     {
@@ -1713,7 +1713,7 @@
       "label": "Provider 2 state",
       "type": "string",
       "section": "8",
-      "page": 9,
+      "page": 10,
       "anonymize": false
     },
     {
@@ -1721,7 +1721,7 @@
       "label": "Provider 3 state",
       "type": "string",
       "section": "8",
-      "page": 9,
+      "page": 10,
       "anonymize": false
     },
     {
@@ -1729,7 +1729,7 @@
       "label": "Provider 4 state",
       "type": "string",
       "section": "8",
-      "page": 10,
+      "page": 11,
       "anonymize": false
     },
     {
@@ -1737,7 +1737,7 @@
       "label": "Provider 5 state",
       "type": "string",
       "section": "8",
-      "page": 10,
+      "page": 11,
       "anonymize": false
     },
     {
@@ -1745,7 +1745,7 @@
       "label": "Provider 6 state",
       "type": "string",
       "section": "8",
-      "page": 10,
+      "page": 11,
       "anonymize": false
     },
     {
@@ -1753,7 +1753,7 @@
       "label": "Provider 1 ZIP",
       "type": "string",
       "section": "8",
-      "page": 9,
+      "page": 10,
       "anonymize": true
     },
     {
@@ -1761,7 +1761,7 @@
       "label": "Provider 2 ZIP",
       "type": "string",
       "section": "8",
-      "page": 9,
+      "page": 10,
       "anonymize": true
     },
     {
@@ -1769,7 +1769,7 @@
       "label": "Provider 3 ZIP",
       "type": "string",
       "section": "8",
-      "page": 9,
+      "page": 10,
       "anonymize": true
     },
     {
@@ -1777,7 +1777,7 @@
       "label": "Provider 4 ZIP",
       "type": "string",
       "section": "8",
-      "page": 10,
+      "page": 11,
       "anonymize": true
     },
     {
@@ -1785,7 +1785,7 @@
       "label": "Provider 5 ZIP",
       "type": "string",
       "section": "8",
-      "page": 10,
+      "page": 11,
       "anonymize": true
     },
     {
@@ -1793,7 +1793,7 @@
       "label": "Provider 6 ZIP",
       "type": "string",
       "section": "8",
-      "page": 10,
+      "page": 11,
       "anonymize": true
     },
     {
@@ -1801,7 +1801,7 @@
       "label": "Provider 1 country",
       "type": "string",
       "section": "8",
-      "page": 9,
+      "page": 10,
       "anonymize": false
     },
     {
@@ -1809,7 +1809,7 @@
       "label": "Provider 2 country",
       "type": "string",
       "section": "8",
-      "page": 9,
+      "page": 10,
       "anonymize": false
     },
     {
@@ -1817,7 +1817,7 @@
       "label": "Provider 3 country",
       "type": "string",
       "section": "8",
-      "page": 9,
+      "page": 10,
       "anonymize": false
     },
     {
@@ -1825,7 +1825,7 @@
       "label": "Provider 4 country",
       "type": "string",
       "section": "8",
-      "page": 10,
+      "page": 11,
       "anonymize": false
     },
     {
@@ -1833,7 +1833,7 @@
       "label": "Provider 5 country",
       "type": "string",
       "section": "8",
-      "page": 10,
+      "page": 11,
       "anonymize": false
     },
     {
@@ -1841,7 +1841,7 @@
       "label": "Provider 6 country",
       "type": "string",
       "section": "8",
-      "page": 10,
+      "page": 11,
       "anonymize": false
     },
     {
@@ -1849,7 +1849,7 @@
       "label": "Blood test provider",
       "type": "string",
       "section": "8",
-      "page": 11,
+      "page": 12,
       "anonymize": true
     },
     {
@@ -1857,7 +1857,7 @@
       "label": "Blood test date",
       "type": "string",
       "section": "8",
-      "page": 11,
+      "page": 12,
       "anonymize": true
     },
     {
@@ -1865,7 +1865,7 @@
       "label": "Breathing test provider",
       "type": "string",
       "section": "8",
-      "page": 11,
+      "page": 12,
       "anonymize": true
     },
     {
@@ -1873,7 +1873,7 @@
       "label": "EKG test provider",
       "type": "string",
       "section": "8",
-      "page": 11,
+      "page": 12,
       "anonymize": true
     },
     {
@@ -1881,7 +1881,7 @@
       "label": "MRI/CT provider",
       "type": "string",
       "section": "8",
-      "page": 11,
+      "page": 12,
       "anonymize": true
     },
     {
@@ -1889,7 +1889,7 @@
       "label": "X-ray provider",
       "type": "string",
       "section": "8",
-      "page": 11,
+      "page": 12,
       "anonymize": true
     },
     {
@@ -1897,7 +1897,7 @@
       "label": "Other organization name",
       "type": "string",
       "section": "9",
-      "page": 12,
+      "page": 13,
       "anonymize": true
     },
     {
@@ -1905,7 +1905,7 @@
       "label": "Other organization phone",
       "type": "string",
       "section": "9",
-      "page": 12,
+      "page": 13,
       "anonymize": true
     },
     {
@@ -1913,7 +1913,7 @@
       "label": "Other organization address",
       "type": "string",
       "section": "9",
-      "page": 12,
+      "page": 13,
       "anonymize": true
     },
     {
@@ -1921,7 +1921,7 @@
       "label": "Other contact name",
       "type": "string",
       "section": "9",
-      "page": 12,
+      "page": 13,
       "anonymize": true
     },
     {
@@ -1929,7 +1929,7 @@
       "label": "Other claim number",
       "type": "string",
       "section": "9",
-      "page": 12,
+      "page": 13,
       "anonymize": true
     },
     {
@@ -1937,7 +1937,7 @@
       "label": "Reasons for contacts",
       "type": "narrative",
       "section": "9",
-      "page": 12,
+      "page": 13,
       "anonymize": true
     },
     {
@@ -1945,7 +1945,7 @@
       "label": "Support facility name",
       "type": "string",
       "section": "10",
-      "page": 12,
+      "page": 13,
       "anonymize": true
     },
     {
@@ -1953,7 +1953,7 @@
       "label": "Counselor name",
       "type": "string",
       "section": "10",
-      "page": 12,
+      "page": 13,
       "anonymize": true
     },
     {
@@ -1961,7 +1961,7 @@
       "label": "Support facility phone",
       "type": "string",
       "section": "10",
-      "page": 12,
+      "page": 13,
       "anonymize": true
     },
     {
@@ -1969,7 +1969,7 @@
       "label": "Support reason stopped",
       "type": "narrative",
       "section": "10",
-      "page": 13,
+      "page": 14,
       "anonymize": true
     },
     {
@@ -1977,7 +1977,7 @@
       "label": "Remarks (freetext)",
       "type": "narrative",
       "section": "11",
-      "page": 13,
+      "page": 14,
       "anonymize": true
     },
     {
@@ -1985,7 +1985,7 @@
       "label": "Date report completed",
       "type": "string",
       "section": "12",
-      "page": 14,
+      "page": 15,
       "anonymize": true
     },
     {
@@ -1993,7 +1993,7 @@
       "label": "Completer name",
       "type": "string",
       "section": "12",
-      "page": 14,
+      "page": 15,
       "anonymize": true
     },
     {
@@ -2001,7 +2001,7 @@
       "label": "Completer relationship",
       "type": "string",
       "section": "12",
-      "page": 14,
+      "page": 15,
       "anonymize": false
     },
     {
@@ -2009,7 +2009,7 @@
       "label": "Completer address",
       "type": "string",
       "section": "12",
-      "page": 14,
+      "page": 15,
       "anonymize": true
     },
     {
@@ -2017,7 +2017,7 @@
       "label": "Completer city",
       "type": "string",
       "section": "12",
-      "page": 14,
+      "page": 15,
       "anonymize": true
     },
     {
@@ -2025,7 +2025,7 @@
       "label": "Completer state",
       "type": "string",
       "section": "12",
-      "page": 14,
+      "page": 15,
       "anonymize": false
     },
     {
@@ -2033,7 +2033,7 @@
       "label": "Completer ZIP",
       "type": "string",
       "section": "12",
-      "page": 14,
+      "page": 15,
       "anonymize": true
     },
     {
@@ -2041,7 +2041,7 @@
       "label": "Completer country",
       "type": "string",
       "section": "12",
-      "page": 14,
+      "page": 15,
       "anonymize": false
     },
     {
@@ -2049,7 +2049,7 @@
       "label": "Completer phone",
       "type": "string",
       "section": "12",
-      "page": 14,
+      "page": 15,
       "anonymize": true
     }
   ]
