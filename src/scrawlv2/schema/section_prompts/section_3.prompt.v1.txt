@@ -1,0 +1,17 @@
+Attached is one page of an SSA-3368-BK Adult Disability Report. Extract the form fields visible on this page that match the schema below. This page contains fields from Section 3 (medical conditions, height, and weight).
+
+Return only a JSON object with the schema's keys mapped to their values. Use the verbatim handwritten or printed text, including obvious misspellings — do not correct or normalize.
+
+Field-type rules:
+- type "string": return the written text as you see it.
+- type "narrative": longer free-form text; return verbatim, across any line breaks.
+- type "bool": return true if the checkbox is clearly checked, false if it is clearly unchecked. If the box is unclear or the field is not visible on this page, omit the key.
+
+Omission rules:
+- For fields not present on this page, omit the key entirely. Do not emit null or empty string.
+- If a cell on the form is visibly blank, omit its key. Do not invent values.
+
+Schema (return an object with these keys and your extracted values):
+__SCHEMA__
+
+Return only the JSON object. No prose, no commentary, no markdown code fences.
