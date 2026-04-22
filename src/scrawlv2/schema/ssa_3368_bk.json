@@ -1,0 +1,2056 @@
+{
+  "form_id": "ssa_3368_bk",
+  "form_version_observed": "06-2024",
+  "schema_version": "v1",
+  "notes": "Canonical scrawlv2 schema. 256 fields. Sourced from spike/schemas/ssa_3368_bk.json (field key + type + section inventory) enriched with page assignments from scrawl's runtime template (read-only harvest) and anonymize flags per HIPAA Safe Harbor \u00a7 164.514(b)(2).",
+  "fields": [
+    {
+      "key": "claimant_name",
+      "label": "Name",
+      "type": "string",
+      "section": "1",
+      "page": 2,
+      "anonymize": true
+    },
+    {
+      "key": "claimant_ssn",
+      "label": "Social Security Number",
+      "type": "string",
+      "section": "1",
+      "page": 2,
+      "anonymize": true
+    },
+    {
+      "key": "claimant_other_names_list",
+      "label": "Other names used",
+      "type": "string",
+      "section": "1",
+      "page": 2,
+      "anonymize": true
+    },
+    {
+      "key": "claimant_address",
+      "label": "Mailing address",
+      "type": "string",
+      "section": "1",
+      "page": 2,
+      "anonymize": true
+    },
+    {
+      "key": "claimant_city",
+      "label": "City",
+      "type": "string",
+      "section": "1",
+      "page": 2,
+      "anonymize": true
+    },
+    {
+      "key": "claimant_state",
+      "label": "State/Province",
+      "type": "string",
+      "section": "1",
+      "page": 2,
+      "anonymize": false
+    },
+    {
+      "key": "claimant_zip",
+      "label": "ZIP/Postal Code",
+      "type": "string",
+      "section": "1",
+      "page": 2,
+      "anonymize": true
+    },
+    {
+      "key": "claimant_country",
+      "label": "Country (if not USA)",
+      "type": "string",
+      "section": "1",
+      "page": 2,
+      "anonymize": false
+    },
+    {
+      "key": "claimant_email",
+      "label": "Email address",
+      "type": "string",
+      "section": "1",
+      "page": 2,
+      "anonymize": true
+    },
+    {
+      "key": "claimant_phone_primary",
+      "label": "Daytime phone (primary)",
+      "type": "string",
+      "section": "1",
+      "page": 2,
+      "anonymize": true
+    },
+    {
+      "key": "claimant_phone_secondary",
+      "label": "Daytime phone (secondary)",
+      "type": "string",
+      "section": "1",
+      "page": 2,
+      "anonymize": true
+    },
+    {
+      "key": "claimant_preferred_language",
+      "label": "Preferred language",
+      "type": "string",
+      "section": "1",
+      "page": 2,
+      "anonymize": false
+    },
+    {
+      "key": "contact_1_name",
+      "label": "Contact 1 name",
+      "type": "string",
+      "section": "2",
+      "page": 2,
+      "anonymize": true
+    },
+    {
+      "key": "contact_1_relationship",
+      "label": "Contact 1 relationship",
+      "type": "string",
+      "section": "2",
+      "page": 2,
+      "anonymize": false
+    },
+    {
+      "key": "contact_1_address",
+      "label": "Contact 1 address",
+      "type": "string",
+      "section": "2",
+      "page": 2,
+      "anonymize": true
+    },
+    {
+      "key": "contact_1_city",
+      "label": "Contact 1 city",
+      "type": "string",
+      "section": "2",
+      "page": 2,
+      "anonymize": true
+    },
+    {
+      "key": "contact_1_state",
+      "label": "Contact 1 state",
+      "type": "string",
+      "section": "2",
+      "page": 2,
+      "anonymize": false
+    },
+    {
+      "key": "contact_1_zip",
+      "label": "Contact 1 ZIP",
+      "type": "string",
+      "section": "2",
+      "page": 2,
+      "anonymize": true
+    },
+    {
+      "key": "contact_1_country",
+      "label": "Contact 1 country",
+      "type": "string",
+      "section": "2",
+      "page": 2,
+      "anonymize": false
+    },
+    {
+      "key": "contact_1_phone",
+      "label": "Contact 1 phone",
+      "type": "string",
+      "section": "2",
+      "page": 2,
+      "anonymize": true
+    },
+    {
+      "key": "contact_1_preferred_language",
+      "label": "Contact 1 preferred language",
+      "type": "string",
+      "section": "2",
+      "page": 3,
+      "anonymize": false
+    },
+    {
+      "key": "contact_2_name",
+      "label": "Contact 2 name",
+      "type": "string",
+      "section": "2",
+      "page": 3,
+      "anonymize": true
+    },
+    {
+      "key": "contact_2_relationship",
+      "label": "Contact 2 relationship",
+      "type": "string",
+      "section": "2",
+      "page": 3,
+      "anonymize": false
+    },
+    {
+      "key": "contact_2_address",
+      "label": "Contact 2 address",
+      "type": "string",
+      "section": "2",
+      "page": 3,
+      "anonymize": true
+    },
+    {
+      "key": "contact_2_city",
+      "label": "Contact 2 city",
+      "type": "string",
+      "section": "2",
+      "page": 3,
+      "anonymize": true
+    },
+    {
+      "key": "contact_2_state",
+      "label": "Contact 2 state",
+      "type": "string",
+      "section": "2",
+      "page": 3,
+      "anonymize": false
+    },
+    {
+      "key": "contact_2_zip",
+      "label": "Contact 2 ZIP",
+      "type": "string",
+      "section": "2",
+      "page": 3,
+      "anonymize": true
+    },
+    {
+      "key": "contact_2_country",
+      "label": "Contact 2 country",
+      "type": "string",
+      "section": "2",
+      "page": 3,
+      "anonymize": false
+    },
+    {
+      "key": "contact_2_phone",
+      "label": "Contact 2 phone",
+      "type": "string",
+      "section": "2",
+      "page": 3,
+      "anonymize": true
+    },
+    {
+      "key": "condition_1",
+      "label": "Medical condition 1",
+      "type": "narrative",
+      "section": "3",
+      "page": 3,
+      "anonymize": true
+    },
+    {
+      "key": "condition_2",
+      "label": "Medical condition 2",
+      "type": "narrative",
+      "section": "3",
+      "page": 3,
+      "anonymize": true
+    },
+    {
+      "key": "condition_3",
+      "label": "Medical condition 3",
+      "type": "narrative",
+      "section": "3",
+      "page": 3,
+      "anonymize": true
+    },
+    {
+      "key": "condition_4",
+      "label": "Medical condition 4",
+      "type": "narrative",
+      "section": "3",
+      "page": 3,
+      "anonymize": true
+    },
+    {
+      "key": "condition_5",
+      "label": "Medical condition 5",
+      "type": "narrative",
+      "section": "3",
+      "page": 3,
+      "anonymize": true
+    },
+    {
+      "key": "claimant_height_feet",
+      "label": "Height (feet)",
+      "type": "string",
+      "section": "3",
+      "page": 3,
+      "anonymize": false
+    },
+    {
+      "key": "claimant_height_inches",
+      "label": "Height (inches)",
+      "type": "string",
+      "section": "3",
+      "page": 3,
+      "anonymize": false
+    },
+    {
+      "key": "claimant_height_cm",
+      "label": "Height (centimeters)",
+      "type": "string",
+      "section": "3",
+      "page": 3,
+      "anonymize": false
+    },
+    {
+      "key": "claimant_weight_lbs",
+      "label": "Weight (pounds)",
+      "type": "string",
+      "section": "3",
+      "page": 3,
+      "anonymize": false
+    },
+    {
+      "key": "claimant_weight_kg",
+      "label": "Weight (kilograms)",
+      "type": "string",
+      "section": "3",
+      "page": 3,
+      "anonymize": false
+    },
+    {
+      "key": "work_never_worked",
+      "label": "Never worked",
+      "type": "bool",
+      "section": "4",
+      "page": 3,
+      "anonymize": false
+    },
+    {
+      "key": "work_stopped_working",
+      "label": "Stopped working",
+      "type": "bool",
+      "section": "4",
+      "page": 3,
+      "anonymize": false
+    },
+    {
+      "key": "work_currently_working",
+      "label": "Currently working",
+      "type": "bool",
+      "section": "4",
+      "page": 3,
+      "anonymize": false
+    },
+    {
+      "key": "work_severe_date_never",
+      "label": "Severe date (never worked)",
+      "type": "string",
+      "section": "4",
+      "page": 3,
+      "anonymize": true
+    },
+    {
+      "key": "work_stopped_date",
+      "label": "Date stopped working",
+      "type": "string",
+      "section": "4",
+      "page": 3,
+      "anonymize": true
+    },
+    {
+      "key": "work_stopped_reason_text",
+      "label": "Reason for stopping (text)",
+      "type": "narrative",
+      "section": "4",
+      "page": 3,
+      "anonymize": true
+    },
+    {
+      "key": "work_severe_date_stopped",
+      "label": "Severe date (stopped)",
+      "type": "string",
+      "section": "4",
+      "page": 3,
+      "anonymize": true
+    },
+    {
+      "key": "work_changes_date",
+      "label": "Date of work changes (stopped path)",
+      "type": "string",
+      "section": "4",
+      "page": 4,
+      "anonymize": true
+    },
+    {
+      "key": "work_current_changes_date",
+      "label": "Date of work changes (current)",
+      "type": "string",
+      "section": "4",
+      "page": 4,
+      "anonymize": true
+    },
+    {
+      "key": "work_current_first_date",
+      "label": "First bothered date (current)",
+      "type": "string",
+      "section": "4",
+      "page": 4,
+      "anonymize": true
+    },
+    {
+      "key": "education_date_completed",
+      "label": "Education date completed",
+      "type": "string",
+      "section": "5",
+      "page": 4,
+      "anonymize": true
+    },
+    {
+      "key": "education_school_name",
+      "label": "Name of school",
+      "type": "string",
+      "section": "5",
+      "page": 4,
+      "anonymize": true
+    },
+    {
+      "key": "education_school_city",
+      "label": "School city",
+      "type": "string",
+      "section": "5",
+      "page": 4,
+      "anonymize": true
+    },
+    {
+      "key": "education_school_state",
+      "label": "School state",
+      "type": "string",
+      "section": "5",
+      "page": 4,
+      "anonymize": false
+    },
+    {
+      "key": "education_school_country",
+      "label": "School country",
+      "type": "string",
+      "section": "5",
+      "page": 4,
+      "anonymize": false
+    },
+    {
+      "key": "special_ed_dates_from",
+      "label": "Special ed dates from",
+      "type": "string",
+      "section": "5",
+      "page": 4,
+      "anonymize": true
+    },
+    {
+      "key": "special_ed_dates_to",
+      "label": "Special ed dates to",
+      "type": "string",
+      "section": "5",
+      "page": 4,
+      "anonymize": true
+    },
+    {
+      "key": "special_ed_reason",
+      "label": "Special ed reason",
+      "type": "narrative",
+      "section": "5",
+      "page": 4,
+      "anonymize": true
+    },
+    {
+      "key": "special_ed_school_name",
+      "label": "Special ed school name",
+      "type": "string",
+      "section": "5",
+      "page": 4,
+      "anonymize": true
+    },
+    {
+      "key": "special_ed_school_city",
+      "label": "Special ed school city",
+      "type": "string",
+      "section": "5",
+      "page": 4,
+      "anonymize": true
+    },
+    {
+      "key": "special_ed_school_state",
+      "label": "Special ed school state",
+      "type": "string",
+      "section": "5",
+      "page": 4,
+      "anonymize": false
+    },
+    {
+      "key": "special_ed_school_country",
+      "label": "Special ed school country",
+      "type": "string",
+      "section": "5",
+      "page": 4,
+      "anonymize": false
+    },
+    {
+      "key": "training_facility_name",
+      "label": "Training facility name",
+      "type": "string",
+      "section": "5",
+      "page": 5,
+      "anonymize": true
+    },
+    {
+      "key": "training_facility_phone",
+      "label": "Training facility phone",
+      "type": "string",
+      "section": "5",
+      "page": 5,
+      "anonymize": true
+    },
+    {
+      "key": "training_address",
+      "label": "Training address",
+      "type": "string",
+      "section": "5",
+      "page": 5,
+      "anonymize": true
+    },
+    {
+      "key": "training_city",
+      "label": "Training city",
+      "type": "string",
+      "section": "5",
+      "page": 5,
+      "anonymize": true
+    },
+    {
+      "key": "training_state",
+      "label": "Training state",
+      "type": "string",
+      "section": "5",
+      "page": 5,
+      "anonymize": false
+    },
+    {
+      "key": "training_zip",
+      "label": "Training ZIP",
+      "type": "string",
+      "section": "5",
+      "page": 5,
+      "anonymize": true
+    },
+    {
+      "key": "training_country",
+      "label": "Training country",
+      "type": "string",
+      "section": "5",
+      "page": 5,
+      "anonymize": false
+    },
+    {
+      "key": "training_type_of_program",
+      "label": "Type of training program",
+      "type": "string",
+      "section": "5",
+      "page": 5,
+      "anonymize": false
+    },
+    {
+      "key": "training_date_completed",
+      "label": "Training date completed",
+      "type": "string",
+      "section": "5",
+      "page": 5,
+      "anonymize": true
+    },
+    {
+      "key": "daily_written_language",
+      "label": "Daily written language",
+      "type": "string",
+      "section": "5",
+      "page": 5,
+      "anonymize": false
+    },
+    {
+      "key": "work_tasks_description",
+      "label": "Work tasks description (6.B.1)",
+      "type": "narrative",
+      "section": "6",
+      "page": 6,
+      "anonymize": true
+    },
+    {
+      "key": "work_reports_description",
+      "label": "Reports description (6.B.2)",
+      "type": "narrative",
+      "section": "6",
+      "page": 6,
+      "anonymize": true
+    },
+    {
+      "key": "work_supervising_description",
+      "label": "Supervising description (6.B.3)",
+      "type": "narrative",
+      "section": "6",
+      "page": 6,
+      "anonymize": true
+    },
+    {
+      "key": "work_equipment_description",
+      "label": "Equipment description (6.B.4)",
+      "type": "narrative",
+      "section": "6",
+      "page": 6,
+      "anonymize": true
+    },
+    {
+      "key": "work_interaction_description",
+      "label": "Interaction description (6.B.5)",
+      "type": "narrative",
+      "section": "6",
+      "page": 6,
+      "anonymize": true
+    },
+    {
+      "key": "work_standing_walking_time",
+      "label": "Standing/walking time",
+      "type": "string",
+      "section": "6",
+      "page": 7,
+      "anonymize": true
+    },
+    {
+      "key": "work_sitting_time",
+      "label": "Sitting time",
+      "type": "string",
+      "section": "6",
+      "page": 7,
+      "anonymize": true
+    },
+    {
+      "key": "work_stooping_time",
+      "label": "Stooping time",
+      "type": "string",
+      "section": "6",
+      "page": 7,
+      "anonymize": true
+    },
+    {
+      "key": "work_kneeling_time",
+      "label": "Kneeling time",
+      "type": "string",
+      "section": "6",
+      "page": 7,
+      "anonymize": true
+    },
+    {
+      "key": "work_crouching_time",
+      "label": "Crouching time",
+      "type": "string",
+      "section": "6",
+      "page": 7,
+      "anonymize": true
+    },
+    {
+      "key": "work_crawling_time",
+      "label": "Crawling time",
+      "type": "string",
+      "section": "6",
+      "page": 7,
+      "anonymize": true
+    },
+    {
+      "key": "work_lifting_description",
+      "label": "Lifting description",
+      "type": "narrative",
+      "section": "6",
+      "page": 7,
+      "anonymize": true
+    },
+    {
+      "key": "work_exposure_description",
+      "label": "Exposure description",
+      "type": "narrative",
+      "section": "6",
+      "page": 7,
+      "anonymize": true
+    },
+    {
+      "key": "work_ability_description",
+      "label": "How conditions affect job (6.D)",
+      "type": "narrative",
+      "section": "6",
+      "page": 8,
+      "anonymize": true
+    },
+    {
+      "key": "job_1_title",
+      "label": "Job title",
+      "type": "string",
+      "section": "6",
+      "page": 5,
+      "anonymize": true
+    },
+    {
+      "key": "job_2_title",
+      "label": "Job title",
+      "type": "string",
+      "section": "6",
+      "page": 5,
+      "anonymize": true
+    },
+    {
+      "key": "job_3_title",
+      "label": "Job title",
+      "type": "string",
+      "section": "6",
+      "page": 5,
+      "anonymize": true
+    },
+    {
+      "key": "job_4_title",
+      "label": "Job title",
+      "type": "string",
+      "section": "6",
+      "page": 5,
+      "anonymize": true
+    },
+    {
+      "key": "job_5_title",
+      "label": "Job title",
+      "type": "string",
+      "section": "6",
+      "page": 5,
+      "anonymize": true
+    },
+    {
+      "key": "job_1_business_type",
+      "label": "Business type",
+      "type": "string",
+      "section": "6",
+      "page": 5,
+      "anonymize": true
+    },
+    {
+      "key": "job_2_business_type",
+      "label": "Business type",
+      "type": "string",
+      "section": "6",
+      "page": 5,
+      "anonymize": true
+    },
+    {
+      "key": "job_3_business_type",
+      "label": "Business type",
+      "type": "string",
+      "section": "6",
+      "page": 5,
+      "anonymize": true
+    },
+    {
+      "key": "job_4_business_type",
+      "label": "Business type",
+      "type": "string",
+      "section": "6",
+      "page": 5,
+      "anonymize": true
+    },
+    {
+      "key": "job_5_business_type",
+      "label": "Business type",
+      "type": "string",
+      "section": "6",
+      "page": 5,
+      "anonymize": true
+    },
+    {
+      "key": "job_1_date_from",
+      "label": "From date",
+      "type": "string",
+      "section": "6",
+      "page": 5,
+      "anonymize": true
+    },
+    {
+      "key": "job_2_date_from",
+      "label": "From date",
+      "type": "string",
+      "section": "6",
+      "page": 5,
+      "anonymize": true
+    },
+    {
+      "key": "job_3_date_from",
+      "label": "From date",
+      "type": "string",
+      "section": "6",
+      "page": 5,
+      "anonymize": true
+    },
+    {
+      "key": "job_4_date_from",
+      "label": "From date",
+      "type": "string",
+      "section": "6",
+      "page": 5,
+      "anonymize": true
+    },
+    {
+      "key": "job_5_date_from",
+      "label": "From date",
+      "type": "string",
+      "section": "6",
+      "page": 5,
+      "anonymize": true
+    },
+    {
+      "key": "job_1_date_to",
+      "label": "To date",
+      "type": "string",
+      "section": "6",
+      "page": 5,
+      "anonymize": true
+    },
+    {
+      "key": "job_2_date_to",
+      "label": "To date",
+      "type": "string",
+      "section": "6",
+      "page": 5,
+      "anonymize": true
+    },
+    {
+      "key": "job_3_date_to",
+      "label": "To date",
+      "type": "string",
+      "section": "6",
+      "page": 5,
+      "anonymize": true
+    },
+    {
+      "key": "job_4_date_to",
+      "label": "To date",
+      "type": "string",
+      "section": "6",
+      "page": 5,
+      "anonymize": true
+    },
+    {
+      "key": "job_5_date_to",
+      "label": "To date",
+      "type": "string",
+      "section": "6",
+      "page": 5,
+      "anonymize": true
+    },
+    {
+      "key": "job_1_hours_per_day",
+      "label": "Hours per day",
+      "type": "string",
+      "section": "6",
+      "page": 5,
+      "anonymize": true
+    },
+    {
+      "key": "job_2_hours_per_day",
+      "label": "Hours per day",
+      "type": "string",
+      "section": "6",
+      "page": 5,
+      "anonymize": true
+    },
+    {
+      "key": "job_3_hours_per_day",
+      "label": "Hours per day",
+      "type": "string",
+      "section": "6",
+      "page": 5,
+      "anonymize": true
+    },
+    {
+      "key": "job_4_hours_per_day",
+      "label": "Hours per day",
+      "type": "string",
+      "section": "6",
+      "page": 5,
+      "anonymize": true
+    },
+    {
+      "key": "job_5_hours_per_day",
+      "label": "Hours per day",
+      "type": "string",
+      "section": "6",
+      "page": 5,
+      "anonymize": true
+    },
+    {
+      "key": "job_1_days_per_week",
+      "label": "Days per week",
+      "type": "string",
+      "section": "6",
+      "page": 5,
+      "anonymize": true
+    },
+    {
+      "key": "job_2_days_per_week",
+      "label": "Days per week",
+      "type": "string",
+      "section": "6",
+      "page": 5,
+      "anonymize": true
+    },
+    {
+      "key": "job_3_days_per_week",
+      "label": "Days per week",
+      "type": "string",
+      "section": "6",
+      "page": 5,
+      "anonymize": true
+    },
+    {
+      "key": "job_4_days_per_week",
+      "label": "Days per week",
+      "type": "string",
+      "section": "6",
+      "page": 5,
+      "anonymize": true
+    },
+    {
+      "key": "job_5_days_per_week",
+      "label": "Days per week",
+      "type": "string",
+      "section": "6",
+      "page": 5,
+      "anonymize": true
+    },
+    {
+      "key": "job_1_pay_amount",
+      "label": "Pay amount",
+      "type": "string",
+      "section": "6",
+      "page": 5,
+      "anonymize": true
+    },
+    {
+      "key": "job_2_pay_amount",
+      "label": "Pay amount",
+      "type": "string",
+      "section": "6",
+      "page": 5,
+      "anonymize": true
+    },
+    {
+      "key": "job_3_pay_amount",
+      "label": "Pay amount",
+      "type": "string",
+      "section": "6",
+      "page": 5,
+      "anonymize": true
+    },
+    {
+      "key": "job_4_pay_amount",
+      "label": "Pay amount",
+      "type": "string",
+      "section": "6",
+      "page": 5,
+      "anonymize": true
+    },
+    {
+      "key": "job_5_pay_amount",
+      "label": "Pay amount",
+      "type": "string",
+      "section": "6",
+      "page": 5,
+      "anonymize": true
+    },
+    {
+      "key": "job_1_pay_frequency",
+      "label": "Pay frequency",
+      "type": "string",
+      "section": "6",
+      "page": 5,
+      "anonymize": true
+    },
+    {
+      "key": "job_2_pay_frequency",
+      "label": "Pay frequency",
+      "type": "string",
+      "section": "6",
+      "page": 5,
+      "anonymize": true
+    },
+    {
+      "key": "job_3_pay_frequency",
+      "label": "Pay frequency",
+      "type": "string",
+      "section": "6",
+      "page": 5,
+      "anonymize": true
+    },
+    {
+      "key": "job_4_pay_frequency",
+      "label": "Pay frequency",
+      "type": "string",
+      "section": "6",
+      "page": 5,
+      "anonymize": true
+    },
+    {
+      "key": "job_5_pay_frequency",
+      "label": "Pay frequency",
+      "type": "string",
+      "section": "6",
+      "page": 5,
+      "anonymize": true
+    },
+    {
+      "key": "med_1_name",
+      "label": "Medicine name",
+      "type": "string",
+      "section": "7",
+      "page": 8,
+      "anonymize": false
+    },
+    {
+      "key": "med_2_name",
+      "label": "Medicine name",
+      "type": "string",
+      "section": "7",
+      "page": 8,
+      "anonymize": false
+    },
+    {
+      "key": "med_3_name",
+      "label": "Medicine name",
+      "type": "string",
+      "section": "7",
+      "page": 8,
+      "anonymize": false
+    },
+    {
+      "key": "med_4_name",
+      "label": "Medicine name",
+      "type": "string",
+      "section": "7",
+      "page": 8,
+      "anonymize": false
+    },
+    {
+      "key": "med_5_name",
+      "label": "Medicine name",
+      "type": "string",
+      "section": "7",
+      "page": 8,
+      "anonymize": false
+    },
+    {
+      "key": "med_6_name",
+      "label": "Medicine name",
+      "type": "string",
+      "section": "7",
+      "page": 8,
+      "anonymize": false
+    },
+    {
+      "key": "med_7_name",
+      "label": "Medicine name",
+      "type": "string",
+      "section": "7",
+      "page": 8,
+      "anonymize": false
+    },
+    {
+      "key": "med_8_name",
+      "label": "Medicine name",
+      "type": "string",
+      "section": "7",
+      "page": 8,
+      "anonymize": false
+    },
+    {
+      "key": "med_9_name",
+      "label": "Medicine name",
+      "type": "string",
+      "section": "7",
+      "page": 8,
+      "anonymize": false
+    },
+    {
+      "key": "med_10_name",
+      "label": "Medicine name",
+      "type": "string",
+      "section": "7",
+      "page": 8,
+      "anonymize": false
+    },
+    {
+      "key": "med_11_name",
+      "label": "Medicine name",
+      "type": "string",
+      "section": "7",
+      "page": 8,
+      "anonymize": false
+    },
+    {
+      "key": "med_1_doctor",
+      "label": "Prescribing doctor",
+      "type": "string",
+      "section": "7",
+      "page": 8,
+      "anonymize": true
+    },
+    {
+      "key": "med_2_doctor",
+      "label": "Prescribing doctor",
+      "type": "string",
+      "section": "7",
+      "page": 8,
+      "anonymize": true
+    },
+    {
+      "key": "med_3_doctor",
+      "label": "Prescribing doctor",
+      "type": "string",
+      "section": "7",
+      "page": 8,
+      "anonymize": true
+    },
+    {
+      "key": "med_4_doctor",
+      "label": "Prescribing doctor",
+      "type": "string",
+      "section": "7",
+      "page": 8,
+      "anonymize": true
+    },
+    {
+      "key": "med_5_doctor",
+      "label": "Prescribing doctor",
+      "type": "string",
+      "section": "7",
+      "page": 8,
+      "anonymize": true
+    },
+    {
+      "key": "med_6_doctor",
+      "label": "Prescribing doctor",
+      "type": "string",
+      "section": "7",
+      "page": 8,
+      "anonymize": true
+    },
+    {
+      "key": "med_7_doctor",
+      "label": "Prescribing doctor",
+      "type": "string",
+      "section": "7",
+      "page": 8,
+      "anonymize": true
+    },
+    {
+      "key": "med_8_doctor",
+      "label": "Prescribing doctor",
+      "type": "string",
+      "section": "7",
+      "page": 8,
+      "anonymize": true
+    },
+    {
+      "key": "med_9_doctor",
+      "label": "Prescribing doctor",
+      "type": "string",
+      "section": "7",
+      "page": 8,
+      "anonymize": true
+    },
+    {
+      "key": "med_10_doctor",
+      "label": "Prescribing doctor",
+      "type": "string",
+      "section": "7",
+      "page": 8,
+      "anonymize": true
+    },
+    {
+      "key": "med_11_doctor",
+      "label": "Prescribing doctor",
+      "type": "string",
+      "section": "7",
+      "page": 8,
+      "anonymize": true
+    },
+    {
+      "key": "med_1_reason",
+      "label": "Reason for medicine",
+      "type": "string",
+      "section": "7",
+      "page": 8,
+      "anonymize": true
+    },
+    {
+      "key": "med_2_reason",
+      "label": "Reason for medicine",
+      "type": "string",
+      "section": "7",
+      "page": 8,
+      "anonymize": true
+    },
+    {
+      "key": "med_3_reason",
+      "label": "Reason for medicine",
+      "type": "string",
+      "section": "7",
+      "page": 8,
+      "anonymize": true
+    },
+    {
+      "key": "med_4_reason",
+      "label": "Reason for medicine",
+      "type": "string",
+      "section": "7",
+      "page": 8,
+      "anonymize": true
+    },
+    {
+      "key": "med_5_reason",
+      "label": "Reason for medicine",
+      "type": "string",
+      "section": "7",
+      "page": 8,
+      "anonymize": true
+    },
+    {
+      "key": "med_6_reason",
+      "label": "Reason for medicine",
+      "type": "string",
+      "section": "7",
+      "page": 8,
+      "anonymize": true
+    },
+    {
+      "key": "med_7_reason",
+      "label": "Reason for medicine",
+      "type": "string",
+      "section": "7",
+      "page": 8,
+      "anonymize": true
+    },
+    {
+      "key": "med_8_reason",
+      "label": "Reason for medicine",
+      "type": "string",
+      "section": "7",
+      "page": 8,
+      "anonymize": true
+    },
+    {
+      "key": "med_9_reason",
+      "label": "Reason for medicine",
+      "type": "string",
+      "section": "7",
+      "page": 8,
+      "anonymize": true
+    },
+    {
+      "key": "med_10_reason",
+      "label": "Reason for medicine",
+      "type": "string",
+      "section": "7",
+      "page": 8,
+      "anonymize": true
+    },
+    {
+      "key": "med_11_reason",
+      "label": "Reason for medicine",
+      "type": "string",
+      "section": "7",
+      "page": 8,
+      "anonymize": true
+    },
+    {
+      "key": "provider_1_facility",
+      "label": "Provider 1 facility",
+      "type": "string",
+      "section": "8",
+      "page": 9,
+      "anonymize": true
+    },
+    {
+      "key": "provider_2_facility",
+      "label": "Provider 2 facility",
+      "type": "string",
+      "section": "8",
+      "page": 9,
+      "anonymize": true
+    },
+    {
+      "key": "provider_3_facility",
+      "label": "Provider 3 facility",
+      "type": "string",
+      "section": "8",
+      "page": 9,
+      "anonymize": true
+    },
+    {
+      "key": "provider_4_facility",
+      "label": "Provider 4 facility",
+      "type": "string",
+      "section": "8",
+      "page": 10,
+      "anonymize": true
+    },
+    {
+      "key": "provider_5_facility",
+      "label": "Provider 5 facility",
+      "type": "string",
+      "section": "8",
+      "page": 10,
+      "anonymize": true
+    },
+    {
+      "key": "provider_6_facility",
+      "label": "Provider 6 facility",
+      "type": "string",
+      "section": "8",
+      "page": 10,
+      "anonymize": true
+    },
+    {
+      "key": "provider_1_name",
+      "label": "Provider 1 name",
+      "type": "string",
+      "section": "8",
+      "page": 9,
+      "anonymize": true
+    },
+    {
+      "key": "provider_2_name",
+      "label": "Provider 2 name",
+      "type": "string",
+      "section": "8",
+      "page": 9,
+      "anonymize": true
+    },
+    {
+      "key": "provider_3_name",
+      "label": "Provider 3 name",
+      "type": "string",
+      "section": "8",
+      "page": 9,
+      "anonymize": true
+    },
+    {
+      "key": "provider_4_name",
+      "label": "Provider 4 name",
+      "type": "string",
+      "section": "8",
+      "page": 10,
+      "anonymize": true
+    },
+    {
+      "key": "provider_5_name",
+      "label": "Provider 5 name",
+      "type": "string",
+      "section": "8",
+      "page": 10,
+      "anonymize": true
+    },
+    {
+      "key": "provider_6_name",
+      "label": "Provider 6 name",
+      "type": "string",
+      "section": "8",
+      "page": 10,
+      "anonymize": true
+    },
+    {
+      "key": "provider_1_conditions",
+      "label": "Provider 1 conditions",
+      "type": "narrative",
+      "section": "8",
+      "page": 9,
+      "anonymize": true
+    },
+    {
+      "key": "provider_2_conditions",
+      "label": "Provider 2 conditions",
+      "type": "narrative",
+      "section": "8",
+      "page": 9,
+      "anonymize": true
+    },
+    {
+      "key": "provider_3_conditions",
+      "label": "Provider 3 conditions",
+      "type": "narrative",
+      "section": "8",
+      "page": 9,
+      "anonymize": true
+    },
+    {
+      "key": "provider_4_conditions",
+      "label": "Provider 4 conditions",
+      "type": "narrative",
+      "section": "8",
+      "page": 10,
+      "anonymize": true
+    },
+    {
+      "key": "provider_5_conditions",
+      "label": "Provider 5 conditions",
+      "type": "narrative",
+      "section": "8",
+      "page": 10,
+      "anonymize": true
+    },
+    {
+      "key": "provider_6_conditions",
+      "label": "Provider 6 conditions",
+      "type": "narrative",
+      "section": "8",
+      "page": 10,
+      "anonymize": true
+    },
+    {
+      "key": "provider_1_phone",
+      "label": "Provider 1 phone",
+      "type": "string",
+      "section": "8",
+      "page": 9,
+      "anonymize": true
+    },
+    {
+      "key": "provider_2_phone",
+      "label": "Provider 2 phone",
+      "type": "string",
+      "section": "8",
+      "page": 9,
+      "anonymize": true
+    },
+    {
+      "key": "provider_3_phone",
+      "label": "Provider 3 phone",
+      "type": "string",
+      "section": "8",
+      "page": 9,
+      "anonymize": true
+    },
+    {
+      "key": "provider_4_phone",
+      "label": "Provider 4 phone",
+      "type": "string",
+      "section": "8",
+      "page": 10,
+      "anonymize": true
+    },
+    {
+      "key": "provider_5_phone",
+      "label": "Provider 5 phone",
+      "type": "string",
+      "section": "8",
+      "page": 10,
+      "anonymize": true
+    },
+    {
+      "key": "provider_6_phone",
+      "label": "Provider 6 phone",
+      "type": "string",
+      "section": "8",
+      "page": 10,
+      "anonymize": true
+    },
+    {
+      "key": "provider_1_date_first",
+      "label": "Provider 1 first seen",
+      "type": "string",
+      "section": "8",
+      "page": 9,
+      "anonymize": true
+    },
+    {
+      "key": "provider_2_date_first",
+      "label": "Provider 2 first seen",
+      "type": "string",
+      "section": "8",
+      "page": 9,
+      "anonymize": true
+    },
+    {
+      "key": "provider_3_date_first",
+      "label": "Provider 3 first seen",
+      "type": "string",
+      "section": "8",
+      "page": 9,
+      "anonymize": true
+    },
+    {
+      "key": "provider_4_date_first",
+      "label": "Provider 4 first seen",
+      "type": "string",
+      "section": "8",
+      "page": 10,
+      "anonymize": true
+    },
+    {
+      "key": "provider_5_date_first",
+      "label": "Provider 5 first seen",
+      "type": "string",
+      "section": "8",
+      "page": 10,
+      "anonymize": true
+    },
+    {
+      "key": "provider_6_date_first",
+      "label": "Provider 6 first seen",
+      "type": "string",
+      "section": "8",
+      "page": 10,
+      "anonymize": true
+    },
+    {
+      "key": "provider_1_date_last",
+      "label": "Provider 1 last seen",
+      "type": "string",
+      "section": "8",
+      "page": 9,
+      "anonymize": true
+    },
+    {
+      "key": "provider_2_date_last",
+      "label": "Provider 2 last seen",
+      "type": "string",
+      "section": "8",
+      "page": 9,
+      "anonymize": true
+    },
+    {
+      "key": "provider_3_date_last",
+      "label": "Provider 3 last seen",
+      "type": "string",
+      "section": "8",
+      "page": 9,
+      "anonymize": true
+    },
+    {
+      "key": "provider_4_date_last",
+      "label": "Provider 4 last seen",
+      "type": "string",
+      "section": "8",
+      "page": 10,
+      "anonymize": true
+    },
+    {
+      "key": "provider_5_date_last",
+      "label": "Provider 5 last seen",
+      "type": "string",
+      "section": "8",
+      "page": 10,
+      "anonymize": true
+    },
+    {
+      "key": "provider_6_date_last",
+      "label": "Provider 6 last seen",
+      "type": "string",
+      "section": "8",
+      "page": 10,
+      "anonymize": true
+    },
+    {
+      "key": "provider_1_date_next",
+      "label": "Provider 1 next appt",
+      "type": "string",
+      "section": "8",
+      "page": 9,
+      "anonymize": true
+    },
+    {
+      "key": "provider_2_date_next",
+      "label": "Provider 2 next appt",
+      "type": "string",
+      "section": "8",
+      "page": 9,
+      "anonymize": true
+    },
+    {
+      "key": "provider_3_date_next",
+      "label": "Provider 3 next appt",
+      "type": "string",
+      "section": "8",
+      "page": 9,
+      "anonymize": true
+    },
+    {
+      "key": "provider_4_date_next",
+      "label": "Provider 4 next appt",
+      "type": "string",
+      "section": "8",
+      "page": 10,
+      "anonymize": true
+    },
+    {
+      "key": "provider_5_date_next",
+      "label": "Provider 5 next appt",
+      "type": "string",
+      "section": "8",
+      "page": 10,
+      "anonymize": true
+    },
+    {
+      "key": "provider_6_date_next",
+      "label": "Provider 6 next appt",
+      "type": "string",
+      "section": "8",
+      "page": 10,
+      "anonymize": true
+    },
+    {
+      "key": "provider_1_address",
+      "label": "Provider 1 address",
+      "type": "string",
+      "section": "8",
+      "page": 9,
+      "anonymize": true
+    },
+    {
+      "key": "provider_2_address",
+      "label": "Provider 2 address",
+      "type": "string",
+      "section": "8",
+      "page": 9,
+      "anonymize": true
+    },
+    {
+      "key": "provider_3_address",
+      "label": "Provider 3 address",
+      "type": "string",
+      "section": "8",
+      "page": 9,
+      "anonymize": true
+    },
+    {
+      "key": "provider_4_address",
+      "label": "Provider 4 address",
+      "type": "string",
+      "section": "8",
+      "page": 10,
+      "anonymize": true
+    },
+    {
+      "key": "provider_5_address",
+      "label": "Provider 5 address",
+      "type": "string",
+      "section": "8",
+      "page": 10,
+      "anonymize": true
+    },
+    {
+      "key": "provider_6_address",
+      "label": "Provider 6 address",
+      "type": "string",
+      "section": "8",
+      "page": 10,
+      "anonymize": true
+    },
+    {
+      "key": "provider_1_city",
+      "label": "Provider 1 city",
+      "type": "string",
+      "section": "8",
+      "page": 9,
+      "anonymize": true
+    },
+    {
+      "key": "provider_2_city",
+      "label": "Provider 2 city",
+      "type": "string",
+      "section": "8",
+      "page": 9,
+      "anonymize": true
+    },
+    {
+      "key": "provider_3_city",
+      "label": "Provider 3 city",
+      "type": "string",
+      "section": "8",
+      "page": 9,
+      "anonymize": true
+    },
+    {
+      "key": "provider_4_city",
+      "label": "Provider 4 city",
+      "type": "string",
+      "section": "8",
+      "page": 10,
+      "anonymize": true
+    },
+    {
+      "key": "provider_5_city",
+      "label": "Provider 5 city",
+      "type": "string",
+      "section": "8",
+      "page": 10,
+      "anonymize": true
+    },
+    {
+      "key": "provider_6_city",
+      "label": "Provider 6 city",
+      "type": "string",
+      "section": "8",
+      "page": 10,
+      "anonymize": true
+    },
+    {
+      "key": "provider_1_state",
+      "label": "Provider 1 state",
+      "type": "string",
+      "section": "8",
+      "page": 9,
+      "anonymize": false
+    },
+    {
+      "key": "provider_2_state",
+      "label": "Provider 2 state",
+      "type": "string",
+      "section": "8",
+      "page": 9,
+      "anonymize": false
+    },
+    {
+      "key": "provider_3_state",
+      "label": "Provider 3 state",
+      "type": "string",
+      "section": "8",
+      "page": 9,
+      "anonymize": false
+    },
+    {
+      "key": "provider_4_state",
+      "label": "Provider 4 state",
+      "type": "string",
+      "section": "8",
+      "page": 10,
+      "anonymize": false
+    },
+    {
+      "key": "provider_5_state",
+      "label": "Provider 5 state",
+      "type": "string",
+      "section": "8",
+      "page": 10,
+      "anonymize": false
+    },
+    {
+      "key": "provider_6_state",
+      "label": "Provider 6 state",
+      "type": "string",
+      "section": "8",
+      "page": 10,
+      "anonymize": false
+    },
+    {
+      "key": "provider_1_zip",
+      "label": "Provider 1 ZIP",
+      "type": "string",
+      "section": "8",
+      "page": 9,
+      "anonymize": true
+    },
+    {
+      "key": "provider_2_zip",
+      "label": "Provider 2 ZIP",
+      "type": "string",
+      "section": "8",
+      "page": 9,
+      "anonymize": true
+    },
+    {
+      "key": "provider_3_zip",
+      "label": "Provider 3 ZIP",
+      "type": "string",
+      "section": "8",
+      "page": 9,
+      "anonymize": true
+    },
+    {
+      "key": "provider_4_zip",
+      "label": "Provider 4 ZIP",
+      "type": "string",
+      "section": "8",
+      "page": 10,
+      "anonymize": true
+    },
+    {
+      "key": "provider_5_zip",
+      "label": "Provider 5 ZIP",
+      "type": "string",
+      "section": "8",
+      "page": 10,
+      "anonymize": true
+    },
+    {
+      "key": "provider_6_zip",
+      "label": "Provider 6 ZIP",
+      "type": "string",
+      "section": "8",
+      "page": 10,
+      "anonymize": true
+    },
+    {
+      "key": "provider_1_country",
+      "label": "Provider 1 country",
+      "type": "string",
+      "section": "8",
+      "page": 9,
+      "anonymize": false
+    },
+    {
+      "key": "provider_2_country",
+      "label": "Provider 2 country",
+      "type": "string",
+      "section": "8",
+      "page": 9,
+      "anonymize": false
+    },
+    {
+      "key": "provider_3_country",
+      "label": "Provider 3 country",
+      "type": "string",
+      "section": "8",
+      "page": 9,
+      "anonymize": false
+    },
+    {
+      "key": "provider_4_country",
+      "label": "Provider 4 country",
+      "type": "string",
+      "section": "8",
+      "page": 10,
+      "anonymize": false
+    },
+    {
+      "key": "provider_5_country",
+      "label": "Provider 5 country",
+      "type": "string",
+      "section": "8",
+      "page": 10,
+      "anonymize": false
+    },
+    {
+      "key": "provider_6_country",
+      "label": "Provider 6 country",
+      "type": "string",
+      "section": "8",
+      "page": 10,
+      "anonymize": false
+    },
+    {
+      "key": "test_blood_provider",
+      "label": "Blood test provider",
+      "type": "string",
+      "section": "8",
+      "page": 11,
+      "anonymize": true
+    },
+    {
+      "key": "test_blood_date",
+      "label": "Blood test date",
+      "type": "string",
+      "section": "8",
+      "page": 11,
+      "anonymize": true
+    },
+    {
+      "key": "test_breathing_provider",
+      "label": "Breathing test provider",
+      "type": "string",
+      "section": "8",
+      "page": 11,
+      "anonymize": true
+    },
+    {
+      "key": "test_ekg_provider",
+      "label": "EKG test provider",
+      "type": "string",
+      "section": "8",
+      "page": 11,
+      "anonymize": true
+    },
+    {
+      "key": "test_mri_ct_provider",
+      "label": "MRI/CT provider",
+      "type": "string",
+      "section": "8",
+      "page": 11,
+      "anonymize": true
+    },
+    {
+      "key": "test_xray_provider",
+      "label": "X-ray provider",
+      "type": "string",
+      "section": "8",
+      "page": 11,
+      "anonymize": true
+    },
+    {
+      "key": "other_org_name",
+      "label": "Other organization name",
+      "type": "string",
+      "section": "9",
+      "page": 12,
+      "anonymize": true
+    },
+    {
+      "key": "other_org_phone",
+      "label": "Other organization phone",
+      "type": "string",
+      "section": "9",
+      "page": 12,
+      "anonymize": true
+    },
+    {
+      "key": "other_org_address",
+      "label": "Other organization address",
+      "type": "string",
+      "section": "9",
+      "page": 12,
+      "anonymize": true
+    },
+    {
+      "key": "other_contact_name",
+      "label": "Other contact name",
+      "type": "string",
+      "section": "9",
+      "page": 12,
+      "anonymize": true
+    },
+    {
+      "key": "other_claim_number",
+      "label": "Other claim number",
+      "type": "string",
+      "section": "9",
+      "page": 12,
+      "anonymize": true
+    },
+    {
+      "key": "other_reasons_for_contact",
+      "label": "Reasons for contacts",
+      "type": "narrative",
+      "section": "9",
+      "page": 12,
+      "anonymize": true
+    },
+    {
+      "key": "support_facility_name",
+      "label": "Support facility name",
+      "type": "string",
+      "section": "10",
+      "page": 12,
+      "anonymize": true
+    },
+    {
+      "key": "support_counselor_name",
+      "label": "Counselor name",
+      "type": "string",
+      "section": "10",
+      "page": 12,
+      "anonymize": true
+    },
+    {
+      "key": "support_facility_phone",
+      "label": "Support facility phone",
+      "type": "string",
+      "section": "10",
+      "page": 12,
+      "anonymize": true
+    },
+    {
+      "key": "support_reason_stopped",
+      "label": "Support reason stopped",
+      "type": "narrative",
+      "section": "10",
+      "page": 13,
+      "anonymize": true
+    },
+    {
+      "key": "remarks_freetext",
+      "label": "Remarks (freetext)",
+      "type": "narrative",
+      "section": "11",
+      "page": 13,
+      "anonymize": true
+    },
+    {
+      "key": "completed_date",
+      "label": "Date report completed",
+      "type": "string",
+      "section": "12",
+      "page": 14,
+      "anonymize": true
+    },
+    {
+      "key": "completer_name",
+      "label": "Completer name",
+      "type": "string",
+      "section": "12",
+      "page": 14,
+      "anonymize": true
+    },
+    {
+      "key": "completer_relationship",
+      "label": "Completer relationship",
+      "type": "string",
+      "section": "12",
+      "page": 14,
+      "anonymize": false
+    },
+    {
+      "key": "completer_address",
+      "label": "Completer address",
+      "type": "string",
+      "section": "12",
+      "page": 14,
+      "anonymize": true
+    },
+    {
+      "key": "completer_city",
+      "label": "Completer city",
+      "type": "string",
+      "section": "12",
+      "page": 14,
+      "anonymize": true
+    },
+    {
+      "key": "completer_state",
+      "label": "Completer state",
+      "type": "string",
+      "section": "12",
+      "page": 14,
+      "anonymize": false
+    },
+    {
+      "key": "completer_zip",
+      "label": "Completer ZIP",
+      "type": "string",
+      "section": "12",
+      "page": 14,
+      "anonymize": true
+    },
+    {
+      "key": "completer_country",
+      "label": "Completer country",
+      "type": "string",
+      "section": "12",
+      "page": 14,
+      "anonymize": false
+    },
+    {
+      "key": "completer_phone",
+      "label": "Completer phone",
+      "type": "string",
+      "section": "12",
+      "page": 14,
+      "anonymize": true
+    }
+  ]
+}
