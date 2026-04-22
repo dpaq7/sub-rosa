@@ -1,10 +1,15 @@
-"""CLI harness for the scrawlv2 extraction pipeline.
+"""CLI harness for the scrawlv2 extraction pipeline (Phase 2).
 
-Usage:
-    uv run python -m scrawlv2.pipeline <pdf_path>
-
-Emits the merged field map to stdout as JSON, and a per-section timing
+Chains all four stages: ingest -> extract -> merge -> anonymize.
+Emits the anonymized field map to stdout as JSON, and a per-section timing
 summary plus total duration / peak RSS / validation errors to stderr.
+
+Also writes:
+  - out/demo2_anonymized.json  (final, PHI-redacted field map)
+  - out/demo2_events.json      (telemetry event log)
+  - out/demo2_merged.json      (pre-anonymization merge, preserved for Phase 4
+    comparisons; gitignored like the rest of out/)
+Both under `out/` which is gitignored.
 """
 from __future__ import annotations
 
@@ -13,11 +18,15 @@ import resource
 import sys
 import time
 from collections import defaultdict
+from dataclasses import asdict
 from pathlib import Path
 
+from scrawlv2.pipeline.anonymize import anonymize_document
 from scrawlv2.pipeline.extract import SCHEMA_FIELDS, extract_document
 from scrawlv2.pipeline.ingest import render_pages
 from scrawlv2.pipeline.merge import merge_extraction_results
+from scrawlv2.telemetry import EventAccumulator
+from scrawlv2.telemetry.export_json import evaluation_json_from_state
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -31,16 +40,41 @@ def main(argv: list[str] | None = None) -> int:
         print(f"error: PDF not found: {pdf_path}", file=sys.stderr)
         return 1
 
+    out_dir = Path("out")
+    out_dir.mkdir(exist_ok=True)
+
+    acc = EventAccumulator()
     t_start = time.time()
+
+    # ---- Stage 1: ingest ----
     print(f"[ingest] rendering {pdf_path.name}...", file=sys.stderr)
-    pages = render_pages(pdf_path)
+    pages = render_pages(pdf_path, on_event=acc.emit)
     print(f"[ingest] {len(pages)} pages rendered", file=sys.stderr)
 
+    # ---- Stage 2: extract ----
     print("[extract] running per-section extraction...", file=sys.stderr)
-    results = extract_document(pdf_path, pages, on_event=None)
+    results = extract_document(pdf_path, pages, on_event=acc.emit)
 
+    # ---- Stage 3: merge ----
     print("[merge] merging extraction results...", file=sys.stderr)
-    merged = merge_extraction_results(results, SCHEMA_FIELDS)
+    merged = merge_extraction_results(results, SCHEMA_FIELDS, on_event=acc.emit)
+
+    # Preserve pre-anon merge for comparison.
+    (out_dir / "demo2_merged.json").write_text(
+        json.dumps(merged.fields, indent=2)
+    )
+
+    # ---- Stage 4: anonymize ----
+    print("[anonymize] running Presidio per-field anonymization...", file=sys.stderr)
+    anon = anonymize_document(
+        merged.fields,
+        SCHEMA_FIELDS,
+        on_event=acc.emit,
+    )
+
+    (out_dir / "demo2_anonymized.json").write_text(
+        json.dumps(anon.fields, indent=2)
+    )
 
     total_sec = time.time() - t_start
     peak_mb = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024 / 1024
@@ -64,6 +98,11 @@ def main(argv: list[str] | None = None) -> int:
         f"empty: {merged.empty_count}  conflicts: {len(merged.conflicts)}",
         file=sys.stderr,
     )
+    print(
+        f"anonymization: {anon.total_duration_ms} ms, "
+        f"per-entity: {dict(sorted(anon.per_entity_counts.items()))}",
+        file=sys.stderr,
+    )
     print("", file=sys.stderr)
     print("Per-section timing:", file=sys.stderr)
     print(f"  {'section':>8}  {'calls':>6}  {'total_s':>8}  {'avg_s':>7}  errors", file=sys.stderr)
@@ -78,8 +117,33 @@ def main(argv: list[str] | None = None) -> int:
             err_str = "-"
         print(f"  {section:>8}  {calls:>6}  {total_s:>8.1f}  {avg_s:>7.1f}  {err_str}", file=sys.stderr)
 
-    # JSON output to stdout.
-    sys.stdout.write(json.dumps(merged.fields, indent=2))
+    # ---- Telemetry event log + evaluation stub ----
+    (out_dir / "demo2_events.json").write_text(
+        json.dumps(acc.to_list(), indent=2, default=str)
+    )
+    run_metadata = {
+        "pdf_name": pdf_path.name,
+        "duration_ms": int(total_sec * 1000),
+        "peak_rss_mb": int(peak_mb),
+    }
+    eval_shell = evaluation_json_from_state(
+        run_metadata=run_metadata,
+        accumulator=acc,
+        feedback_state={},
+    )
+    # Print a short preview to stdout so operator sees it without scrolling.
+    preview = {
+        "_summary": eval_shell["_summary"],
+        "_schema_version": eval_shell["_schema_version"],
+        "pipeline_event_count": eval_shell["pipeline"]["event_count"],
+        "pipeline_events_per_type": eval_shell["pipeline"]["events_per_type"],
+    }
+    print("", file=sys.stderr)
+    print("=== Evaluation JSON preview (Phase 4 stub) ===", file=sys.stderr)
+    print(json.dumps(preview, indent=2), file=sys.stderr)
+
+    # JSON anonymized output to stdout.
+    sys.stdout.write(json.dumps(anon.fields, indent=2))
     sys.stdout.write("\n")
     return 0
 

@@ -1,10 +1,21 @@
 """Merge per-section extractions into a single document-level field map."""
 from __future__ import annotations
 
+import time
 from dataclasses import dataclass, field
-from typing import Any
+from typing import Any, Callable
 
 from scrawlv2.pipeline.extract import ExtractionResult
+
+
+def _emit(on_event: Callable | None, event_type: str, **payload: Any) -> None:
+    if on_event is None:
+        return
+    try:
+        on_event(event_type, **payload)
+    except Exception:
+        # Telemetry must never break merge.
+        pass
 
 
 @dataclass
@@ -27,12 +38,14 @@ def _is_empty(v: Any) -> bool:
 def merge_extraction_results(
     results: list[ExtractionResult],
     schema_fields: list[dict],
+    on_event: Callable | None = None,
 ) -> MergedDocument:
     """Merge per-section extractions into a single {key: value} dict covering all 256 schema fields.
 
     First non-empty, non-null value wins (spike Day 3 rule). Multiple
     non-empty candidates for the same key are logged as a conflict.
     """
+    t0 = time.time()
     merged: dict[str, Any] = {}
     # Track all non-empty candidates per key for conflict detection.
     candidates: dict[str, list[dict]] = {}
@@ -63,6 +76,15 @@ def merge_extraction_results(
 
     populated_count = sum(1 for k in (sf["key"] for sf in schema_fields) if not _is_empty(merged.get(k)))
     empty_count = len(schema_fields) - populated_count
+
+    _emit(
+        on_event,
+        "merge_completed",
+        fields_populated=populated_count,
+        fields_empty=empty_count,
+        conflicts_count=len(conflicts),
+        duration_ms=int((time.time() - t0) * 1000),
+    )
 
     return MergedDocument(
         fields=merged,

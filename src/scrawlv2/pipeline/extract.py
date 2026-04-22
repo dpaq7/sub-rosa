@@ -126,6 +126,26 @@ def _unwrap_envelope(parsed: Any) -> Any:
     return parsed
 
 
+# -- bool coercion (Phase 2) ---------------------------------------------------
+# Exact mapping per Phase 2 spec. None preserves "no judgment provided".
+_BOOL_TRUE = {"true", "yes", "y", "x", "checked", "\u2713"}
+_BOOL_FALSE = {"false", "no", "n", "", "unchecked"}
+
+
+def _coerce_bool(raw: Any) -> bool | None:
+    """Return True/False, or None when the variant is unknown."""
+    if isinstance(raw, bool):
+        return raw
+    if raw is None:
+        return None
+    s = str(raw).strip().lower()
+    if s in _BOOL_TRUE:
+        return True
+    if s in _BOOL_FALSE:
+        return False
+    return None
+
+
 def _validate(parsed: Any, requested_keys: list[str]) -> tuple[dict[str, Any] | None, list[str]]:
     errors: list[str] = []
     if not isinstance(parsed, dict):
@@ -144,9 +164,12 @@ def _validate(parsed: Any, requested_keys: list[str]) -> tuple[dict[str, Any] | 
             errors.append(f"unknown_key:{k}")
             cleaned[k] = v  # retain; merge stage can decide
             continue
-        # bool type check
+        # bool type check -- coerce strings (Phase 2 replaces previous "drop" behavior).
         if FIELD_TYPES.get(k) == "bool" and v is not None and not isinstance(v, bool):
-            errors.append(f"bad_bool:{k}")
+            coerced = _coerce_bool(v)
+            if coerced is None:
+                errors.append(f"coerced_bool_to_none:{k}")
+            cleaned[k] = coerced
             continue
         cleaned[k] = v
     return cleaned, errors
@@ -161,10 +184,10 @@ def _parse_and_validate(raw: str, requested_keys: list[str]) -> tuple[dict[str, 
 
 
 # -- One inference call --------------------------------------------------------
-def _emit(on_event: Callable | None, payload: dict) -> None:
+def _emit(on_event: Callable | None, event_type: str, **payload: Any) -> None:
     if on_event is not None:
         try:
-            on_event(payload)
+            on_event(event_type, **payload)
         except Exception:
             # telemetry must never break extraction
             pass
@@ -179,14 +202,14 @@ def _run_one_call(
     tmp_dir: Path,
     on_event: Callable | None,
 ) -> ExtractionResult:
-    _emit(on_event, {
-        "type": "section_extract_started",
-        "section": section,
-        "page": page,
-        "subcall": subcall_idx,
-        "prompt_version": PROMPT_VERSION,
-        "timestamp": time.time(),
-    })
+    _emit(
+        on_event,
+        "section_extract_started",
+        section=section,
+        page=page,
+        subcall=subcall_idx,
+        prompt_version=PROMPT_VERSION,
+    )
 
     prompt = _build_prompt(section, keys)
 
@@ -199,14 +222,14 @@ def _run_one_call(
         raw = olmocr2.generate(img_path, prompt)
     except Exception as e:
         duration_ms = int((time.time() - t0) * 1000)
-        _emit(on_event, {
-            "type": "section_extract_failed",
-            "section": section,
-            "page": page,
-            "subcall": subcall_idx,
-            "error": repr(e),
-            "timestamp": time.time(),
-        })
+        _emit(
+            on_event,
+            "section_extract_failed",
+            section=section,
+            page=page,
+            subcall=subcall_idx,
+            error=type(e).__name__,
+        )
         return ExtractionResult(
             section=section,
             page=page,
@@ -221,15 +244,15 @@ def _run_one_call(
     duration_ms = int((time.time() - t0) * 1000)
     parsed, errors = _parse_and_validate(raw, keys)
 
-    _emit(on_event, {
-        "type": "section_extract_completed",
-        "section": section,
-        "page": page,
-        "subcall": subcall_idx,
-        "duration_ms": duration_ms,
-        "validation_errors": errors,
-        "timestamp": time.time(),
-    })
+    _emit(
+        on_event,
+        "section_extract_completed",
+        section=section,
+        page=page,
+        subcall=subcall_idx,
+        duration_ms=duration_ms,
+        validation_error_count=len(errors),
+    )
 
     return ExtractionResult(
         section=section,
@@ -258,6 +281,14 @@ def extract_document(
     `pages` must be 0-indexed in document order; schema's `page` is 1-indexed.
     """
     results: list[ExtractionResult] = []
+
+    t_stage = time.time()
+    _emit(
+        on_event,
+        "extract_stage_started",
+        section_count=len({s for s, _ in ROUTING.keys()}),
+        routing_entries=len(ROUTING),
+    )
 
     with tempfile.TemporaryDirectory(prefix="scrawlv2-extract-") as td:
         tmp_dir = Path(td)
@@ -294,4 +325,10 @@ def extract_document(
                     on_event=on_event,
                 ))
 
+    _emit(
+        on_event,
+        "extract_stage_completed",
+        duration_ms=int((time.time() - t_stage) * 1000),
+        result_count=len(results),
+    )
     return results
