@@ -80,3 +80,41 @@ cleanly; the gate said PASS; and the off-by-one bug wasn't caught until Phase
 "Parses to valid JSON" is necessary but not sufficient. The rebuild should
 have a pre-flight test-run against GT that establishes expected-population
 distributions per section, and gate against that.
+
+---
+
+## Observation 3: Narrow-schema field adjacency can produce cross-contamination
+
+**Context**: On Section 4, the `work_stopped_working` checkbox field received
+`"09/22/2024"` from olmOCR-2 -- a value that visually belongs to the adjacent
+`work_stopped_date` field on the form. The narrow-schema prompt's per-field
+strictness (asking only about the listed keys) was insufficient to prevent the
+model from spilling data between visually-adjacent form regions when both
+regions sit inside the same schema call.
+
+Phase 2.5c's work-cluster inference incidentally handles this instance: the
+stray date doesn't match any phrase family in the 3-bool cluster, so it gets
+scrubbed and reported via the `work_cluster_unrecognized` telemetry event
+(PHI-safe), and the cluster bools are then derived from whichever cluster
+field *did* capture the radio-group label. In Demo 2 the single-family match
+fired cleanly (NEVER/STOPPED/CURRENTLY single-hit), so no telemetry events
+were emitted for the cluster.
+
+**Rebuild shape**: MVP's post-parse inference is sufficient for the one known
+cluster on SSA-3368. The broader pattern -- values from field A appearing in
+field B's slot -- is a rebuild concern. Mitigations to carry forward:
+
+- Explicit field-region hints at the prompt layer: bbox crops per field so
+  each field's inference sees only its own visual region. More expensive
+  per-page but eliminates the spill.
+- Prompt-level anchoring: include the field's label text near the schema
+  entry so the model can align its visual search to the correct region.
+- Structural validation: detect known cross-contamination shapes (e.g.
+  date-like string in a bool-typed field) and route through a per-field
+  re-inference with tighter visual scope, rather than discarding the value.
+
+Related: Observation 1 (radio-group collapse) and this observation both
+stem from the same root cause -- the model treats a narrow-schema call as
+a single reading task over the whole visible page, not as N independent
+per-field extractions. Phase 2.5c patches a specific symptom; the rebuild
+should address the mechanism.

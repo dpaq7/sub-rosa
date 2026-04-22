@@ -9,6 +9,7 @@ Responsibilities:
 from __future__ import annotations
 
 import json
+import re
 import tempfile
 import time
 from collections import defaultdict
@@ -146,7 +147,125 @@ def _coerce_bool(raw: Any) -> bool | None:
     return None
 
 
-def _validate(parsed: Any, requested_keys: list[str]) -> tuple[dict[str, Any] | None, list[str]]:
+# -- Section 4 work-cluster inference (Phase 2.5c) ----------------------------
+#
+# olmOCR-2 reads the 3 work-status checkboxes as a single radio group and
+# stuffs the selected option's label into one-or-more fields (see Observation 1
+# in notes/rebuild-spec-seeds.md). Post-parse phrase-family inference rewrites
+# the 3 bools when a single family matches unambiguously; otherwise emits a
+# telemetry event and preserves the _coerce_bool result (likely None).
+CLUSTER_KEYS: tuple[str, str, str] = (
+    "work_never_worked",
+    "work_stopped_working",
+    "work_currently_working",
+)
+
+# Ordered (family_name, key_to_set_true, [phrases]). Case-insensitive.
+_CLUSTER_FAMILIES: list[tuple[str, str, list[str]]] = [
+    ("NEVER", "work_never_worked", ["never worked", "have never"]),
+    ("STOPPED", "work_stopped_working", ["stopped working", "have stopped"]),
+    ("CURRENTLY", "work_currently_working", ["currently working", "am currently"]),
+]
+
+# Scrubber patterns for unrecognized-event payload (PHI hygiene).
+_DATE_PATTERNS: list[re.Pattern] = [
+    re.compile(r"\d{4}[-/]\d{1,2}[-/]\d{1,2}"),
+    re.compile(r"\d{1,2}[-/]\d{1,2}[-/]\d{4}"),
+    re.compile(r"\d{1,2}[-/]\d{4}"),
+]
+_DIGIT_RUN = re.compile(r"\d{3,}")
+
+
+def _scrub_for_unrecognized(value: Any) -> str:
+    """Return a PHI-scrubbed string rendition of a single field value."""
+    if value is None:
+        return ""
+    s = str(value)
+    for pat in _DATE_PATTERNS:
+        s = pat.sub("<DATE>", s)
+    s = _DIGIT_RUN.sub("***", s)
+    return s
+
+
+def _infer_work_cluster(parsed: dict[str, Any],
+                        on_event: Callable | None = None) -> None:
+    """In-place: rewrite the 3 Section 4 work-status bools when phrase
+    inference is confident. Emit telemetry events for ambiguous or
+    unrecognized cases.
+
+    Policy:
+      - Phrase families (case-insensitive substring, scoped to the 3 cluster
+        keys only) are NEVER, STOPPED, CURRENTLY.
+      - Exactly 1 family matched across the 3 fields -> rewrite bools
+        (matched key True, other two False).
+      - >1 family matched -> ambiguous; leave bools as-is; emit
+        `work_cluster_ambiguous` with sorted matched-family list.
+      - 0 families matched AND >= 1 field has non-empty, non-bool content ->
+        emit `work_cluster_unrecognized` with a PHI-scrubbed joined blob.
+      - 0 families matched AND all fields empty/None/bool -> no-op.
+    """
+    if not any(k in parsed for k in CLUSTER_KEYS):
+        return
+
+    # Gather (key, raw_value) for the three cluster keys as they currently
+    # exist in `parsed`. We care about the *source* strings for phrase
+    # matching -- but by the time this function runs, _coerce_bool has already
+    # coerced some values. We need the original values. However, bool/None
+    # values won't match any phrase (strings only), so it's safe to match on
+    # whatever's there.
+    matched_families: set[str] = set()
+    has_non_bool_content = False
+
+    for k in CLUSTER_KEYS:
+        v = parsed.get(k)
+        if isinstance(v, bool) or v is None:
+            continue
+        if isinstance(v, str):
+            stripped = v.strip()
+            if stripped == "":
+                continue
+            has_non_bool_content = True
+            lower = stripped.lower()
+            for family, _target, phrases in _CLUSTER_FAMILIES:
+                if any(p in lower for p in phrases):
+                    matched_families.add(family)
+        else:
+            # Non-string, non-bool, non-None (e.g. a stray number).
+            has_non_bool_content = True
+
+    if len(matched_families) == 1:
+        # Confident single-family inference: rewrite the 3 bools.
+        (family,) = matched_families
+        for _name, target_key, _phrases in _CLUSTER_FAMILIES:
+            if _name == family:
+                winner = target_key
+                break
+        for k in CLUSTER_KEYS:
+            parsed[k] = (k == winner)
+        return
+
+    if len(matched_families) > 1:
+        _emit(
+            on_event,
+            "work_cluster_ambiguous",
+            matched_families=sorted(matched_families),
+        )
+        return
+
+    # Zero families matched.
+    if has_non_bool_content:
+        parts = [_scrub_for_unrecognized(parsed.get(k)) for k in CLUSTER_KEYS]
+        blob = " | ".join(parts)
+        _emit(
+            on_event,
+            "work_cluster_unrecognized",
+            blob=blob,
+        )
+    # else: nothing to report; bools are already whatever _coerce_bool made.
+
+
+def _validate(parsed: Any, requested_keys: list[str],
+              on_event: Callable | None = None) -> tuple[dict[str, Any] | None, list[str]]:
     errors: list[str] = []
     if not isinstance(parsed, dict):
         errors.append("invalid_json")
@@ -169,18 +288,46 @@ def _validate(parsed: Any, requested_keys: list[str]) -> tuple[dict[str, Any] | 
             coerced = _coerce_bool(v)
             if coerced is None:
                 errors.append(f"coerced_bool_to_none:{k}")
+                # Preserve the original string in a shadow map so work-cluster
+                # inference can still run against pre-coercion values. Stored
+                # under a "__raw__" side-channel that we drop before returning.
+                cleaned.setdefault("__raw__", {})[k] = v
             cleaned[k] = coerced
             continue
         cleaned[k] = v
+
+    # Phase 2.5c: Section 4 work-cluster post-parse inference. Runs only when
+    # at least one of the 3 cluster keys is present in this call's subset.
+    if any(k in cleaned for k in CLUSTER_KEYS):
+        raw_map = cleaned.pop("__raw__", {}) if "__raw__" in cleaned else {}
+        # Build a view the inference function can read: prefer pre-coercion
+        # strings for cluster keys when coercion produced None.
+        view: dict[str, Any] = {}
+        for k in CLUSTER_KEYS:
+            if k in cleaned:
+                if cleaned[k] is None and k in raw_map:
+                    view[k] = raw_map[k]
+                else:
+                    view[k] = cleaned[k]
+        _infer_work_cluster(view, on_event=on_event)
+        # Propagate any bool rewrites back to cleaned.
+        for k in CLUSTER_KEYS:
+            if k in view and isinstance(view[k], bool):
+                cleaned[k] = view[k]
+    else:
+        # Always drop the side-channel if set.
+        cleaned.pop("__raw__", None)
+
     return cleaned, errors
 
 
-def _parse_and_validate(raw: str, requested_keys: list[str]) -> tuple[dict[str, Any] | None, list[str]]:
+def _parse_and_validate(raw: str, requested_keys: list[str],
+                        on_event: Callable | None = None) -> tuple[dict[str, Any] | None, list[str]]:
     try:
         parsed = json.loads(_strip_fences(raw))
     except Exception:
         return None, ["invalid_json"]
-    return _validate(parsed, requested_keys)
+    return _validate(parsed, requested_keys, on_event=on_event)
 
 
 # -- One inference call --------------------------------------------------------
@@ -254,7 +401,7 @@ def _run_one_call(
             # Never let debug I/O break extraction.
             pass
 
-    parsed, errors = _parse_and_validate(raw, keys)
+    parsed, errors = _parse_and_validate(raw, keys, on_event=on_event)
 
     _emit(
         on_event,
