@@ -20,6 +20,8 @@ dependencies = [
     "spacy>=3.7",
     "dateparser>=1.2",
     "pytest>=8.0",
+    # Phase 3: Streamlit UI (upload / progress / review).
+    "streamlit>=1.35",
 ]
 
 [tool.uv]
