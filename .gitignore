@@ -32,3 +32,4 @@ venv/
 
 # Keep blank reference form IF explicitly committed — but default to ignoring it
 # (user can force-add if they want it tracked)
+out/

@@ -1357,7 +1357,7 @@ wheels = [
 [[package]]
 name = "scrawlv2-spike"
 version = "0.0.0"
-source = { virtual = "." }
+source = { editable = "." }
 dependencies = [
     { name = "mlx-vlm" },
     { name = "pillow" },
