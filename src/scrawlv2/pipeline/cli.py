@@ -34,16 +34,26 @@ def main(argv: list[str] | None = None) -> int:
 
     # Optional flag: --debug-raw-output dumps pre-validation raw VLM output to
     # out/debug_raw/section_{N}_page_{P}_subcall_{i}.txt for diagnostics.
+    # Optional flag: --debug-anonymize writes a per-field Presidio diagnostic
+    # JSON (PHI-safe patterns, not raw values) to out/debug_anonymize/
+    # field_details.json. Permanent instrumentation; off by default.
     debug_raw = False
+    debug_anon = False
     positional: list[str] = []
     for a in argv:
         if a == "--debug-raw-output":
             debug_raw = True
+        elif a == "--debug-anonymize":
+            debug_anon = True
         else:
             positional.append(a)
 
     if len(positional) != 1:
-        print("usage: python -m scrawlv2.pipeline [--debug-raw-output] <pdf_path>", file=sys.stderr)
+        print(
+            "usage: python -m scrawlv2.pipeline "
+            "[--debug-raw-output] [--debug-anonymize] <pdf_path>",
+            file=sys.stderr,
+        )
         return 2
 
     pdf_path = Path(positional[0]).expanduser().resolve()
@@ -58,6 +68,15 @@ def main(argv: list[str] | None = None) -> int:
     if debug_raw_dir is not None:
         debug_raw_dir.mkdir(parents=True, exist_ok=True)
         print(f"[debug] raw VLM output will be dumped to {debug_raw_dir}/", file=sys.stderr)
+
+    debug_anon_dir = out_dir / "debug_anonymize" if debug_anon else None
+    if debug_anon_dir is not None:
+        debug_anon_dir.mkdir(parents=True, exist_ok=True)
+        print(
+            f"[debug] Presidio per-field diagnostic will be written to "
+            f"{debug_anon_dir}/field_details.json",
+            file=sys.stderr,
+        )
 
     acc = EventAccumulator()
     t_start = time.time()
@@ -88,6 +107,7 @@ def main(argv: list[str] | None = None) -> int:
         merged.fields,
         SCHEMA_FIELDS,
         on_event=acc.emit,
+        debug_anonymize_dir=debug_anon_dir,
     )
 
     (out_dir / "demo2_anonymized.json").write_text(

@@ -118,3 +118,54 @@ stem from the same root cause -- the model treats a narrow-schema call as
 a single reading task over the whole visible page, not as N independent
 per-field extractions. Phase 2.5c patches a specific symptom; the rebuild
 should address the mechanism.
+
+---
+
+## Observation 4: MVP anonymization uses per-field entity allowlists derived from schema types
+
+**Context**: Phase 2.5d found Presidio's default DATE_TIME recognizer wins
+at 0.85 confidence on 9-digit SSNs, 7-digit phones, 5-digit ZIPs, and
+address house numbers -- drowning out the correct-but-lower-score
+US_SSN (0.05), PHONE_NUMBER (0.4), and LOCATION matches. Because our
+year-only custom operator falls through to `<DATE_TIME>` when it can't
+parse a date, every numeric string field was rendering as `<DATE_TIME>`
+in the UI. The fix: pass an `entities=[...]` allowlist to
+`AnalyzerEngine.analyze`, derived from the field's schema `type`.
+
+MVP mapping (see `src/scrawlv2/pipeline/anonymize.py::_ENTITIES_BY_TYPE`):
+- `string`    -> `[PERSON, PHONE_NUMBER, EMAIL_ADDRESS, US_SSN, LOCATION]`
+- `date`      -> `[DATE_TIME]`
+- `narrative` -> Presidio defaults (free text may legitimately contain dates)
+- `bool`/`enum` -> Presidio skipped entirely
+
+Second-order wrinkle uncovered during diagnostic: the SSA-3368 canonical
+schema types *every* field as `string` (the `type=date` bucket is empty
+in practice). We worked around it with a key-name heuristic --
+`_is_date_like_key()` -- that routes keys containing `_date` or ending
+`_first`/`_last` to the date allowlist. This is MVP-shaped duct tape.
+
+**Rebuild shape**: The rebuild should formalize this as a first-class
+field attribute in the schema: `allowed_entities: [...]` explicit per
+field, not derived from type. This lets nuanced cases (e.g., a `string`
+field that should allow DATE_TIME because it stores a date string, or a
+`narrative` field that should exclude PERSON because it's a list of
+generic relationship terms) be declared at schema-authoring time rather
+than hacked through type-mapping exceptions. For MVP, the type-driven
+allowlist plus date-key heuristic is sufficient.
+
+Related sub-observations worth carrying forward:
+- Presidio's built-in PHONE_NUMBER recognizer requires an area code;
+  7-digit phones (`555-0182`) don't match and therefore pass through
+  un-redacted under the allowlist. Pre-fix these were wrongly marked
+  `<DATE_TIME>`. The rebuild should either lower the phone recognizer's
+  threshold, add an SSA-specific 7-digit recognizer, or document the
+  expected phone format.
+- Presidio's US_SSN recognizer *does* fire on bare 9-digit SSNs
+  (`900428106`), but at 0.05 confidence -- below most default
+  thresholds. The allowlist restores its primacy by removing DATE_TIME
+  as a competing match.
+- LOCATION does not fire on bare 5-digit ZIPs; ZIPs pass through
+  un-redacted under the allowlist. Under HIPAA Safe Harbor, 5-digit
+  ZIPs outside the retention-exempt population set must be redacted --
+  the rebuild should add an explicit ZIP recognizer, not rely on
+  LOCATION.

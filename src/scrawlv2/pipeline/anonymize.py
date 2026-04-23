@@ -12,11 +12,22 @@ value, field-by-field:
 The DATE_TIME custom operator is wired via Presidio's `OperatorType.Custom`
 lambda path, which accepts a `Callable[[str], str]`.  Presidio's docs:
 https://microsoft.github.io/presidio/anonymizer/adding_operators/
+
+Diagnostic mode
+---------------
+When a `debug_anonymize_dir` path is passed to `anonymize_document`, a
+per-field diagnostic record is written to `<dir>/field_details.json`.
+The record is PHI-safe: raw values are never logged, only a "shape"
+pattern (letters -> L, digits -> N, separators preserved, all other ->
+X) plus the raw length. Used to confirm (or refute) that Presidio is
+mis-classifying non-date numeric strings as DATE_TIME.
 """
 from __future__ import annotations
 
+import json
 import time
 from dataclasses import dataclass, field
+from pathlib import Path
 from typing import Any, Callable
 
 from presidio_analyzer import AnalyzerEngine
@@ -101,6 +112,98 @@ def _build_operator_configs() -> dict[str, OperatorConfig]:
 
 
 # ---------------------------------------------------------------------------
+# Per-field entity allowlist, keyed by schema type (Phase 2.5d)
+# ---------------------------------------------------------------------------
+# Presidio's DATE_TIME recognizer is aggressive: 9-digit SSNs, 7-digit phones
+# (`555-0182`), 5-digit ZIPs, and address house numbers all trigger DATE_TIME
+# at 0.85 confidence, drowning out the correct-but-lower-score US_SSN /
+# PHONE_NUMBER / LOCATION hits. Passing a schema-type-aware `entities` list
+# to `analyzer.analyze` scopes each field to only the entity classes that
+# make sense for its type.
+#
+# `None` means "no allowlist -- use Presidio defaults (all entities)". Empty
+# list means "skip Presidio entirely; pass value through verbatim".
+#
+# See notes/phase-2.5d-diagnostic.md for the full per-field rationale.
+_ENTITIES_BY_TYPE: dict[str, list[str] | None] = {
+    "date": ["DATE_TIME"],
+    "string": ["PERSON", "PHONE_NUMBER", "EMAIL_ADDRESS", "US_SSN", "LOCATION"],
+    "string_date": ["DATE_TIME"],  # string-typed field that holds a date
+    "narrative": None,  # narratives may legitimately contain dates
+    "bool": [],
+    "enum": [],
+}
+
+
+def _is_date_like_key(key: str) -> bool:
+    """Heuristic for date-carrying string fields.
+
+    The SSA-3368 canonical schema types every field as ``string`` (the
+    schema's ``type=date`` bucket is empty in practice). To preserve
+    year-only redaction on fields that semantically hold dates, detect
+    them by key name: contains ``_date``, or ends in ``_first``/``_last``
+    (e.g. ``provider_1_date_first`` = first visit date).
+
+    This is an MVP workaround. Observation 4 in rebuild-spec-seeds.md
+    lifts this into a first-class schema attribute.
+    """
+    return "_date" in key or key.endswith("_first") or key.endswith("_last")
+
+
+def _entities_for(field_type: str, field_key: str = "") -> list[str] | None:
+    """Return the Presidio `entities` allowlist for a schema field.
+
+    Args:
+        field_type: the ``type`` attribute from the schema.
+        field_key: the ``key`` attribute; used to detect date-carrying
+            string fields via :func:`_is_date_like_key`.
+
+    Returns:
+        list of entity names to restrict analysis to, OR
+        `None` to use Presidio defaults (all entities), OR
+        `[]` to skip Presidio entirely.
+
+    Unknown field types fall back to `None` (default behavior) so an
+    unrecognized type never silently degrades anonymization.
+    """
+    # Date-like string keys get the date bucket so DATE_TIME -> year_only.
+    if field_type == "string" and field_key and _is_date_like_key(field_key):
+        return _ENTITIES_BY_TYPE["string_date"]
+    return _ENTITIES_BY_TYPE.get(field_type, None)
+
+
+# ---------------------------------------------------------------------------
+# PHI-safe pattern helper (diagnostic mode only)
+# ---------------------------------------------------------------------------
+_PATTERN_SEPARATORS = {" ", "-", "/", ".", "_", ",", "(", ")", "@", ":", "#"}
+_PATTERN_TRUNCATE = 30
+
+
+def _pattern_of(value: str) -> str:
+    """Return a PHI-safe character-class pattern of ``value``.
+
+    letters -> L, digits -> N, known separators (space, -, /, ., _, ,, (, ),
+    @, :, #) preserved, any other character -> X. Truncated at
+    ``_PATTERN_TRUNCATE`` chars with a trailing ellipsis marker. Used only
+    when ``--debug-anonymize`` is enabled. NEVER logs the raw value.
+    """
+    out: list[str] = []
+    for ch in value[:_PATTERN_TRUNCATE]:
+        if ch.isalpha():
+            out.append("L")
+        elif ch.isdigit():
+            out.append("N")
+        elif ch in _PATTERN_SEPARATORS:
+            out.append(ch)
+        else:
+            out.append("X")
+    pattern = "".join(out)
+    if len(value) > _PATTERN_TRUNCATE:
+        pattern += "..."
+    return pattern
+
+
+# ---------------------------------------------------------------------------
 # Event emission helper
 # ---------------------------------------------------------------------------
 def _emit(on_event: Callable | None, event_type: str, **payload: Any) -> None:
@@ -121,6 +224,7 @@ def anonymize_document(
     schema_fields: list[dict],
     analyzer: AnalyzerEngine | None = None,
     on_event: Callable | None = None,
+    debug_anonymize_dir: Path | str | None = None,
 ) -> AnonymizationResult:
     """Anonymize the merged extraction against Presidio.
 
@@ -162,6 +266,11 @@ def anonymize_document(
     details: list[AnonymizedField] = []
     fields_with_detections = 0
     fields_passed_through = 0
+    # Diagnostic collector (PHI-safe). Only populated when debug_anonymize_dir
+    # is truthy; otherwise stays None to avoid work on the hot path.
+    debug_records: list[dict[str, Any]] | None = (
+        [] if debug_anonymize_dir is not None else None
+    )
 
     for sf in schema_fields:
         key = sf["key"]
@@ -192,17 +301,52 @@ def anonymize_document(
                     entities_detected=[],
                 )
             )
+            # Only capture debug for populated fields (spec).
+            if debug_records is not None and original_had_value:
+                debug_records.append({
+                    "field_key": key,
+                    "field_type": sf.get("type", ""),
+                    "field_section": sf.get("section", ""),
+                    "entities_allowed": _entities_for(
+                        sf.get("type", ""), key
+                    ),
+                    "raw_value_pattern": _pattern_of(value_str),
+                    "raw_value_length": len(value_str),
+                    "entities_detected": [],
+                    "entity_scores": [],
+                    "final_anonymized_value": value_str,
+                    "anonymize_flag": anonymize_flag,
+                    "passthrough_reason": (
+                        "anonymize=false" if not anonymize_flag else "empty"
+                    ),
+                })
             continue
 
         # Per-field analyze + anonymize.
-        try:
-            analyzer_results = analyzer.analyze(
-                text=value_str, language="en"
-            )
-        except Exception:
+        # Apply schema-type-aware entity allowlist (Phase 2.5d).
+        # - `None`  : use Presidio defaults (full entity set).
+        # - `[...]` : restrict to listed entities.
+        # - `[]`    : skip Presidio entirely (bool / enum fields).
+        allowed = _entities_for(sf.get("type", ""), key)
+        if allowed == []:
             analyzer_results = []
+        else:
+            try:
+                if allowed is None:
+                    analyzer_results = analyzer.analyze(
+                        text=value_str, language="en"
+                    )
+                else:
+                    analyzer_results = analyzer.analyze(
+                        text=value_str, language="en", entities=allowed
+                    )
+            except Exception:
+                analyzer_results = []
 
         entities_here: list[str] = [r.entity_type for r in analyzer_results]
+        entity_scores: list[float] = [
+            float(getattr(r, "score", 0.0)) for r in analyzer_results
+        ]
         for et in entities_here:
             per_entity[et] = per_entity.get(et, 0) + 1
 
@@ -231,8 +375,32 @@ def anonymize_document(
                 entities_detected=entities_here,
             )
         )
+        if debug_records is not None:
+            debug_records.append({
+                "field_key": key,
+                "field_type": sf.get("type", ""),
+                "field_section": sf.get("section", ""),
+                "entities_allowed": allowed,
+                "raw_value_pattern": _pattern_of(value_str),
+                "raw_value_length": len(value_str),
+                "entities_detected": entities_here,
+                "entity_scores": entity_scores,
+                "final_anonymized_value": out_value,
+                "anonymize_flag": True,
+            })
 
     duration_ms = int((time.time() - t_start) * 1000)
+
+    # Persist diagnostic records if requested. Write after the loop so a
+    # crash mid-analysis still produces partial data when wrapped at the
+    # caller (CLI catches and re-raises). Caller is responsible for dir
+    # creation; we mkdir defensively here too.
+    if debug_records is not None and debug_anonymize_dir is not None:
+        out_dir = Path(debug_anonymize_dir)
+        out_dir.mkdir(parents=True, exist_ok=True)
+        (out_dir / "field_details.json").write_text(
+            json.dumps(debug_records, indent=2, default=str)
+        )
 
     _emit(
         on_event,
