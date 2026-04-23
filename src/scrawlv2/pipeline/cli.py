@@ -21,8 +21,11 @@ from collections import defaultdict
 from dataclasses import asdict
 from pathlib import Path
 
+from datetime import datetime, timezone
+
+from scrawlv2.export.markdown import markdown_from_extraction
 from scrawlv2.pipeline.anonymize import anonymize_document
-from scrawlv2.pipeline.extract import SCHEMA_FIELDS, extract_document
+from scrawlv2.pipeline.extract import PROMPT_VERSION, SCHEMA_FIELDS, extract_document
 from scrawlv2.pipeline.ingest import render_pages
 from scrawlv2.pipeline.merge import merge_extraction_results
 from scrawlv2.telemetry import EventAccumulator
@@ -155,30 +158,73 @@ def main(argv: list[str] | None = None) -> int:
             err_str = "-"
         print(f"  {section:>8}  {calls:>6}  {total_s:>8.1f}  {avg_s:>7.1f}  {err_str}", file=sys.stderr)
 
-    # ---- Telemetry event log + evaluation stub ----
+    # ---- Telemetry event log + evaluation export (Phase 4) ----
     (out_dir / "demo2_events.json").write_text(
         json.dumps(acc.to_list(), indent=2, default=str)
     )
-    run_metadata = {
-        "pdf_name": pdf_path.name,
-        "duration_ms": int(total_sec * 1000),
-        "peak_rss_mb": int(peak_mb),
+
+    # doc_hash: SHA256-prefix of the PDF bytes, matching the UI convention.
+    import hashlib
+    doc_hash = hashlib.sha256(pdf_path.read_bytes()).hexdigest()[:12]
+    now = datetime.now(timezone.utc)
+    timestamp_iso = now.isoformat(timespec="seconds")
+
+    prompt_versions = {
+        f"section_{sf['section']}": PROMPT_VERSION for sf in SCHEMA_FIELDS
     }
-    eval_shell = evaluation_json_from_state(
+    run_metadata = {
+        "run_id": doc_hash,
+        "doc_hash": doc_hash,
+        "timestamp_started": timestamp_iso,
+        "timestamp_completed": timestamp_iso,
+        "duration_seconds": int(total_sec),
+        "pipeline_version": "v1",
+        "model_name": "olmocr_v1",
+        "schema_version": "v1",
+        "prompt_versions": prompt_versions,
+    }
+
+    # Minimal feedback_state for the CLI (no UI corrections/flags).
+    feedback_state = {
+        "field_corrections": {},
+        "field_flags": {},
+        "section_anonymization": {},
+        "overall_rating": None,
+        "comment": "",
+        "schema_fields": SCHEMA_FIELDS,
+    }
+
+    evaluation = evaluation_json_from_state(
         run_metadata=run_metadata,
         accumulator=acc,
-        feedback_state={},
+        feedback_state=feedback_state,
     )
-    # Print a short preview to stdout so operator sees it without scrolling.
+    (out_dir / "demo2_evaluation.json").write_text(
+        json.dumps(evaluation, indent=2)
+    )
+
+    markdown_str = markdown_from_extraction(
+        anonymized_fields=anon.fields,
+        schema_fields=SCHEMA_FIELDS,
+        metadata={"doc_hash": doc_hash, "extracted_at": timestamp_iso},
+    )
+    (out_dir / "demo2_markdown.md").write_text(markdown_str)
+
+    # Print a short preview to stderr so operator sees it without scrolling.
     preview = {
-        "_summary": eval_shell["_summary"],
-        "_schema_version": eval_shell["_schema_version"],
-        "pipeline_event_count": eval_shell["pipeline"]["event_count"],
-        "pipeline_events_per_type": eval_shell["pipeline"]["events_per_type"],
+        "_summary": evaluation["_summary"],
+        "_schema_version": evaluation["_schema_version"],
+        "pipeline_event_count": evaluation["pipeline"]["event_count"],
+        "pipeline_events_per_type": evaluation["pipeline"]["events_per_type"],
     }
     print("", file=sys.stderr)
-    print("=== Evaluation JSON preview (Phase 4 stub) ===", file=sys.stderr)
+    print("=== Evaluation JSON preview (Phase 4) ===", file=sys.stderr)
     print(json.dumps(preview, indent=2), file=sys.stderr)
+    print(
+        f"[phase4] wrote {out_dir / 'demo2_evaluation.json'} "
+        f"and {out_dir / 'demo2_markdown.md'}",
+        file=sys.stderr,
+    )
 
     # JSON anonymized output to stdout.
     sys.stdout.write(json.dumps(anon.fields, indent=2))
