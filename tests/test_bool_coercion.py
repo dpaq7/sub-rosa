@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import pytest
 
-from scrawlv2.pipeline.extract import _coerce_bool
+from sub_rosa.pipeline.extract import _coerce_bool
 
 
 @pytest.mark.parametrize(

@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import pytest
 
-from scrawlv2.pipeline.date_operator import year_only
+from sub_rosa.pipeline.date_operator import year_only
 
 
 @pytest.mark.parametrize(

@@ -17,7 +17,7 @@ from pathlib import Path
 
 import pytest
 
-from scrawlv2.pipeline.anonymize import _cleanup_pass, anonymize_document
+from sub_rosa.pipeline.anonymize import _cleanup_pass, anonymize_document
 
 
 # ---------------------------------------------------------------------------
@@ -158,7 +158,7 @@ def _load_schema() -> dict:
     p = (
         Path(__file__).parent.parent
         / "src"
-        / "scrawlv2"
+        / "sub_rosa"
         / "schema"
         / "ssa_3368_bk.json"
     )

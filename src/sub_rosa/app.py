@@ -1,8 +1,8 @@
-"""Streamlit entry point for scrawlv2 (Phase 3).
+"""Streamlit entry point for Sub Rosa (Phase 3).
 
 Launch via:
 
-    uv run streamlit run src/scrawlv2/app.py
+    uv run streamlit run src/sub_rosa/app.py
 
 Three-page flow routed by `st.session_state["page"]`:
   upload   -> progress -> review
@@ -29,12 +29,12 @@ from __future__ import annotations
 
 import streamlit as st
 
-from scrawlv2.telemetry.events import EventAccumulator
-from scrawlv2.ui import progress, review, upload
+from sub_rosa.telemetry.events import EventAccumulator
+from sub_rosa.ui import progress, review, upload
 
 
 def main() -> None:
-    st.set_page_config(page_title="scrawlv2", layout="wide")
+    st.set_page_config(page_title="Sub Rosa", layout="wide")
 
     # Session-state init (idempotent across reruns).
     if "page" not in st.session_state:

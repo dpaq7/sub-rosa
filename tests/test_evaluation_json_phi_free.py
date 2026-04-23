@@ -18,8 +18,8 @@ import re
 
 import pytest
 
-from scrawlv2.telemetry.events import EventAccumulator
-from scrawlv2.telemetry.export_json import (
+from sub_rosa.telemetry.events import EventAccumulator
+from sub_rosa.telemetry.export_json import (
     REDACTED,
     evaluation_json_from_state,
 )

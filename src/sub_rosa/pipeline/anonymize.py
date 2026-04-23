@@ -35,7 +35,7 @@ from presidio_analyzer import AnalyzerEngine
 from presidio_anonymizer import AnonymizerEngine
 from presidio_anonymizer.entities import OperatorConfig
 
-from scrawlv2.pipeline.date_operator import year_only
+from sub_rosa.pipeline.date_operator import year_only
 
 
 # ---------------------------------------------------------------------------

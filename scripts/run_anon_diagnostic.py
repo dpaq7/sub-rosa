@@ -14,8 +14,8 @@ import json
 import sys
 from pathlib import Path
 
-from scrawlv2.pipeline.anonymize import anonymize_document
-from scrawlv2.pipeline.extract import SCHEMA_FIELDS
+from sub_rosa.pipeline.anonymize import anonymize_document
+from sub_rosa.pipeline.extract import SCHEMA_FIELDS
 
 
 def main(argv: list[str]) -> int:

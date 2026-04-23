@@ -18,12 +18,12 @@ from typing import Any
 
 import streamlit as st
 
-from scrawlv2.pipeline.anonymize import anonymize_document
-from scrawlv2.pipeline.extract import SCHEMA_FIELDS, extract_document
-from scrawlv2.pipeline.ingest import render_pages
-from scrawlv2.pipeline.merge import merge_extraction_results
-from scrawlv2.telemetry.events import EventAccumulator
-from scrawlv2.ui.progress_state import ProgressState, make_event_bridge
+from sub_rosa.pipeline.anonymize import anonymize_document
+from sub_rosa.pipeline.extract import SCHEMA_FIELDS, extract_document
+from sub_rosa.pipeline.ingest import render_pages
+from sub_rosa.pipeline.merge import merge_extraction_results
+from sub_rosa.telemetry.events import EventAccumulator
+from sub_rosa.ui.progress_state import ProgressState, make_event_bridge
 
 
 # ---------------------------------------------------------------------------
@@ -57,7 +57,7 @@ def _run_pipeline(
     try:
         # The pipeline expects a PDF path on disk (ingest uses fitz.open(path)).
         with tempfile.NamedTemporaryFile(
-            prefix="scrawlv2-ui-", suffix=".pdf", delete=False
+            prefix="sub_rosa-ui-", suffix=".pdf", delete=False
         ) as tf:
             tf.write(pdf_bytes)
             tmp_path = Path(tf.name)
@@ -156,7 +156,7 @@ def _stage_fraction(snap: dict[str, Any]) -> float:
 # Page entry point
 # ---------------------------------------------------------------------------
 def render() -> None:
-    st.title("scrawlv2 — running extraction")
+    st.title("Sub Rosa — running extraction")
 
     pdf_bytes = st.session_state.get("uploaded_file")
     if pdf_bytes is None:
@@ -175,7 +175,7 @@ def render() -> None:
             target=_run_pipeline,
             args=(pdf_bytes, state, st.session_state["events"]),
             daemon=True,
-            name="scrawlv2-pipeline",
+            name="sub_rosa-pipeline",
         )
         st.session_state["pipeline_thread"] = thread
         thread.start()

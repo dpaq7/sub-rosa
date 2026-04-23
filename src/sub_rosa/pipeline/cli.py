@@ -1,4 +1,4 @@
-"""CLI harness for the scrawlv2 extraction pipeline (Phase 2).
+"""CLI harness for the sub_rosa extraction pipeline (Phase 2).
 
 Chains all four stages: ingest -> extract -> merge -> anonymize.
 Emits the anonymized field map to stdout as JSON, and a per-section timing
@@ -23,13 +23,13 @@ from pathlib import Path
 
 from datetime import datetime, timezone
 
-from scrawlv2.export.markdown import markdown_from_extraction
-from scrawlv2.pipeline.anonymize import anonymize_document
-from scrawlv2.pipeline.extract import PROMPT_VERSION, SCHEMA_FIELDS, extract_document
-from scrawlv2.pipeline.ingest import render_pages
-from scrawlv2.pipeline.merge import merge_extraction_results
-from scrawlv2.telemetry import EventAccumulator
-from scrawlv2.telemetry.export_json import evaluation_json_from_state
+from sub_rosa.export.markdown import markdown_from_extraction
+from sub_rosa.pipeline.anonymize import anonymize_document
+from sub_rosa.pipeline.extract import PROMPT_VERSION, SCHEMA_FIELDS, extract_document
+from sub_rosa.pipeline.ingest import render_pages
+from sub_rosa.pipeline.merge import merge_extraction_results
+from sub_rosa.telemetry import EventAccumulator
+from sub_rosa.telemetry.export_json import evaluation_json_from_state
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -53,7 +53,7 @@ def main(argv: list[str] | None = None) -> int:
 
     if len(positional) != 1:
         print(
-            "usage: python -m scrawlv2.pipeline "
+            "usage: python -m sub_rosa.pipeline "
             "[--debug-raw-output] [--debug-anonymize] <pdf_path>",
             file=sys.stderr,
         )

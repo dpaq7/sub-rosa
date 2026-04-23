@@ -5,7 +5,7 @@ so tests can inject trivial stubs and production can route to this accumulator.
 The CLI dumps the accumulator to `out/demo2_events.json` at end-of-run.
 
 Intentionally dependency-free (stdlib only). PHI filtering lives in
-`scrawlv2.telemetry.export_json`, not here -- keeping `emit` cheap means stage
+`sub_rosa.telemetry.export_json`, not here -- keeping `emit` cheap means stage
 code need not sanitize at call sites.
 """
 from __future__ import annotations

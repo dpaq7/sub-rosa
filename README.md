@@ -1,4 +1,4 @@
-# scrawlv2
+# Sub Rosa
 
 Local OCR + anonymization pipeline for SSA-3368-BK disability forms. Takes a
 scanned PDF, returns anonymized markdown plus a feedback JSON. Runs entirely
@@ -23,10 +23,10 @@ uv sync
 uv run python -m spacy download en_core_web_lg      # must be AFTER uv sync
 
 # Run the pipeline from CLI on a single PDF (writes JSON + markdown to out/):
-uv run python -m scrawlv2.pipeline spike/inputs/ssa_3386_demo2_full.pdf
+uv run python -m sub_rosa.pipeline spike/inputs/ssa_3386_demo2_full.pdf
 
 # Run the UI:
-uv run streamlit run src/scrawlv2/app.py
+uv run streamlit run src/sub_rosa/app.py
 
 # Tests (138 passing as of Phase 5):
 uv run pytest tests/ -q
@@ -37,7 +37,7 @@ Python 3.11 or 3.12. Apple Silicon required — mlx-vlm has no CUDA or CPU fallb
 ## Directory structure
 
 ```
-src/scrawlv2/
+src/sub_rosa/
 ├── app.py              # Streamlit entry point (upload → progress → review)
 ├── pipeline/           # Ingest, extract, merge, anonymize, date parsing, CLI
 ├── vlm/                # olmOCR-2 mlx-vlm wrapper (one-model-per-process)
@@ -59,7 +59,7 @@ cases: schema-type-driven Presidio entity allowlists, post-anonymization
 cleanup passes for whole-field patterns, and `content_hint` annotations on
 structurally sensitive fields. The full trail is in `notes/rebuild-spec-seeds.md`
 and `notes/phase-2.5d-diagnostic.md`. Read those before touching
-`src/scrawlv2/pipeline/anonymize.py`.
+`src/sub_rosa/pipeline/anonymize.py`.
 
 ## Client beta
 

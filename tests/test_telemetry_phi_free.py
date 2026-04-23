@@ -18,8 +18,8 @@ import re
 
 import pytest
 
-from scrawlv2.telemetry.events import EventAccumulator
-from scrawlv2.telemetry.export_json import (
+from sub_rosa.telemetry.events import EventAccumulator
+from sub_rosa.telemetry.export_json import (
     REDACTED,
     evaluation_json_from_state,
 )
@@ -98,7 +98,7 @@ def test_A_negative_no_phi_in_safe_events():
 
     assert_no_phi(serialized)
     # Basic shape assertions.
-    assert out["_schema_version"] == "scrawlv2_evaluation.v1"
+    assert out["_schema_version"] == "sub_rosa_evaluation.v1"
     assert out["pipeline"]["event_count"] == 6
     # All 6 events survived the filter.
     assert out["pipeline"]["events_dropped"] == 0

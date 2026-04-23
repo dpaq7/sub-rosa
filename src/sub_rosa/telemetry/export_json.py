@@ -20,7 +20,7 @@ import re
 from collections import Counter, defaultdict
 from typing import Any
 
-from scrawlv2.telemetry.events import EventAccumulator
+from sub_rosa.telemetry.events import EventAccumulator
 
 REDACTED = "<REDACTED_BY_TELEMETRY_FILTER>"
 
@@ -535,7 +535,7 @@ def evaluation_json_from_state(
 
     return {
         "_summary": summary,
-        "_schema_version": "scrawlv2_evaluation.v1",
+        "_schema_version": "sub_rosa_evaluation.v1",
         "run": run_block,
         "pipeline": pipeline_block,
         "feedback": feedback_block,

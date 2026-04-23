@@ -1,10 +1,5 @@
-# Inputs (PHI / large / user-provided)
-spike/inputs/*.pdf
-spike/inputs/ground_truth/
-spike/inputs/__pycache__/
-
-# Outputs (benchmark results, raw model outputs)
-spike/outputs/
+# Spike (local scratchpad — not committed)
+spike/
 
 # Model weights / caches
 *.safetensors
@@ -21,6 +16,8 @@ __pycache__/
 venv/
 .uv/
 .uv-cache/
+.pytest_cache/
+*.egg-info/
 
 # IDE / editor
 .vscode/

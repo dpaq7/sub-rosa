@@ -19,7 +19,7 @@ from typing import Any, Callable
 
 from PIL import Image
 
-from scrawlv2.vlm import olmocr2
+from sub_rosa.vlm import olmocr2
 
 SCHEMA_PATH = Path(__file__).resolve().parent.parent / "schema" / "ssa_3368_bk.json"
 PROMPTS_DIR = SCHEMA_PATH.parent / "section_prompts"
@@ -450,7 +450,7 @@ def extract_document(
         routing_entries=len(ROUTING),
     )
 
-    with tempfile.TemporaryDirectory(prefix="scrawlv2-extract-") as td:
+    with tempfile.TemporaryDirectory(prefix="sub_rosa-extract-") as td:
         tmp_dir = Path(td)
         # Deterministic order: by section (numeric), then page.
         ordered = sorted(ROUTING.keys(), key=lambda x: (int(x[0]), x[1]))

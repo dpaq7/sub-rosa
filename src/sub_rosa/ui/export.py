@@ -23,11 +23,11 @@ from typing import Any
 
 import streamlit as st
 
-from scrawlv2.export.markdown import markdown_from_extraction
-from scrawlv2.pipeline.anonymize import AnonymizationResult
-from scrawlv2.pipeline.merge import MergedDocument
-from scrawlv2.telemetry.events import EventAccumulator
-from scrawlv2.telemetry.export_json import evaluation_json_from_state
+from sub_rosa.export.markdown import markdown_from_extraction
+from sub_rosa.pipeline.anonymize import AnonymizationResult
+from sub_rosa.pipeline.merge import MergedDocument
+from sub_rosa.telemetry.events import EventAccumulator
+from sub_rosa.telemetry.export_json import evaluation_json_from_state
 
 
 def _build_feedback_state() -> dict[str, Any]:
@@ -50,7 +50,7 @@ def _build_run_metadata(
     timestamp_iso: str,
     prompt_versions: dict[str, str],
 ) -> dict[str, Any]:
-    from scrawlv2.vlm import olmocr2  # noqa: F401  -- MODEL_ID lookup
+    from sub_rosa.vlm import olmocr2  # noqa: F401  -- MODEL_ID lookup
 
     model_name = getattr(olmocr2, "MODEL_ID", "olmocr_v1")
     # The allowlist filter expects snake_case-ish strings; if MODEL_ID is a
@@ -65,7 +65,7 @@ def _build_run_metadata(
         "duration_seconds": int(duration_seconds),
         "pipeline_version": "v1",  # allowlist-safe; real version string lives
                                    # in pyproject.toml but the scrub rejects
-                                   # "scrawlv2-0.1.0" shape.
+                                   # "sub_rosa-0.1.0" shape.
         "model_name": model_name,
         "schema_version": "v1",
         "prompt_versions": prompt_versions,
@@ -83,7 +83,7 @@ def render() -> None:
         st.info("Run an extraction before exporting.")
         return
 
-    from scrawlv2.pipeline.extract import PROMPT_VERSION, SCHEMA_FIELDS
+    from sub_rosa.pipeline.extract import PROMPT_VERSION, SCHEMA_FIELDS
 
     doc_hash = st.session_state.get("doc_hash", "unknown")
     page_count = st.session_state.get("page_count", 0)
@@ -131,8 +131,8 @@ def render() -> None:
     )
     markdown_bytes = markdown_str.encode("utf-8")
 
-    eval_filename = f"scrawlv2_evaluation_{doc_hash}_{timestamp_file}.json"
-    md_filename = f"scrawlv2_extraction_{doc_hash}_{timestamp_file}.md"
+    eval_filename = f"sub_rosa_evaluation_{doc_hash}_{timestamp_file}.json"
+    md_filename = f"sub_rosa_extraction_{doc_hash}_{timestamp_file}.md"
 
     # Soft rating warning (non-blocking).
     if st.session_state.get("overall_rating") is None:

@@ -12,7 +12,7 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from scrawlv2.pipeline.anonymize import (
+from sub_rosa.pipeline.anonymize import (
     _ENTITIES_BY_TYPE,
     _entities_for,
     _pattern_of,

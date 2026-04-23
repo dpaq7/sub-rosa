@@ -7,7 +7,7 @@ latter dicts are what flows into Phase 4 exports; they must contain only
 pipeline-produced (already anonymized) values.
 
 The test bypasses Streamlit's runtime -- the UI's correction logic is
-factored into `scrawlv2.ui.review.apply_correction`, a pure function that
+factored into `sub_rosa.ui.review.apply_correction`, a pure function that
 takes a MutableMapping in place of `st.session_state`. If future refactors
 route corrections through the merged/anonymized dicts directly, these
 assertions fail.
@@ -19,7 +19,7 @@ from typing import Any
 
 import pytest
 
-from scrawlv2.ui.review import apply_correction, apply_flag
+from sub_rosa.ui.review import apply_correction, apply_flag
 
 
 @dataclass

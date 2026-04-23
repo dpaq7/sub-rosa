@@ -2,7 +2,7 @@
   "form_id": "ssa_3368_bk",
   "form_version_observed": "06-2024",
   "schema_version": "v1",
-  "notes": "Canonical scrawlv2 schema. 256 fields. Sourced from spike/schemas/ssa_3368_bk.json (field key + type + section inventory) enriched with page assignments from scrawl's runtime template (read-only harvest) and anonymize flags per HIPAA Safe Harbor \u00a7 164.514(b)(2).",
+  "notes": "Canonical sub_rosa schema. 256 fields. Sourced from spike/schemas/ssa_3368_bk.json (field key + type + section inventory) enriched with page assignments from scrawl's runtime template (read-only harvest) and anonymize flags per HIPAA Safe Harbor \u00a7 164.514(b)(2).",
   "fields": [
     {
       "key": "claimant_name",

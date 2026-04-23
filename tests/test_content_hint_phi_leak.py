@@ -12,7 +12,7 @@ from __future__ import annotations
 
 import pytest
 
-from scrawlv2.pipeline.anonymize import anonymize_document
+from sub_rosa.pipeline.anonymize import anonymize_document
 
 
 def test_zip_5digit_does_not_leak_to_output():
@@ -177,7 +177,7 @@ def test_street_address_leak_blocked_in_markdown_export():
     on an address, pipe to markdown_from_extraction, and assert no
     street-name fragment survives into the rendered markdown.
     """
-    from scrawlv2.export.markdown import markdown_from_extraction
+    from sub_rosa.export.markdown import markdown_from_extraction
 
     schema = [
         {

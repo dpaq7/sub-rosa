@@ -5,7 +5,7 @@ import time
 from dataclasses import dataclass, field
 from typing import Any, Callable
 
-from scrawlv2.pipeline.extract import ExtractionResult
+from sub_rosa.pipeline.extract import ExtractionResult
 
 
 def _emit(on_event: Callable | None, event_type: str, **payload: Any) -> None:

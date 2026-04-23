@@ -18,7 +18,7 @@ from __future__ import annotations
 
 import re
 
-from scrawlv2.export.markdown import markdown_from_extraction
+from sub_rosa.export.markdown import markdown_from_extraction
 
 
 SCHEMA_FIELDS_SAMPLE: list[dict] = [

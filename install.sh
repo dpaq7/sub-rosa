@@ -1,10 +1,10 @@
 #!/bin/bash
-# Scrawlv2 client install script.
+# Sub Rosa client install script.
 #
 # Dan runs this on the client's Mac during a Zoom install session.
 # Wall clock: ~15-30 min (dominated by the ~5.6 GB model download in step 7).
 #
-# Every step logs to ~/scrawlv2_setup.log with OK/FAIL markers.
+# Every step logs to ~/sub_rosa_setup.log with OK/FAIL markers.
 # Fails loud at every step; never silently retries.
 #
 # HARD RULE: Do NOT re-run `uv sync` after step 8 (spaCy download). `uv sync`
@@ -13,8 +13,8 @@
 
 set -euo pipefail
 
-LOG="$HOME/scrawlv2_setup.log"
-REPO="$HOME/Applications/scrawlv2"
+LOG="$HOME/sub_rosa_setup.log"
+REPO="$HOME/Applications/sub-rosa"
 : > "$LOG"
 
 # Colors (only to terminal; log file stays plain).
@@ -30,7 +30,7 @@ fail() { printf "${RED}FAIL %s${NC}\n" "$1"; echo "FAIL $1" >> "$LOG"; echo "   
 
 trap 'fail "aborted on line $LINENO"' ERR
 
-say "Scrawlv2 install starting — log: $LOG"
+say "Sub Rosa install starting — log: $LOG"
 
 # ------------------------------------------------------------------
 # Step 1: Preflight — macOS + Apple Silicon
@@ -95,7 +95,7 @@ if [ -d "$REPO/.git" ]; then
 elif [ -d "$REPO" ] && [ -f "$REPO/pyproject.toml" ]; then
     ok "Repo present (non-git, assumed tarball drop)"
 else
-    fail "No repo at $REPO. Drop the scrawlv2 folder into ~/Applications/ before running this script, or clone into that path."
+    fail "No repo at $REPO. Drop the sub-rosa folder into ~/Applications/ before running this script, or clone into that path."
 fi
 
 # ------------------------------------------------------------------
@@ -130,15 +130,15 @@ ok "spaCy en_core_web_lg installed"
 # Step 9: Client working directories
 # ------------------------------------------------------------------
 say "[9/11] Client working directories"
-mkdir -p "$HOME/scrawlv2_inputs" "$HOME/scrawlv2_outputs"
-ok "Created ~/scrawlv2_inputs and ~/scrawlv2_outputs"
+mkdir -p "$HOME/sub_rosa_inputs" "$HOME/sub_rosa_outputs"
+ok "Created ~/sub_rosa_inputs and ~/sub_rosa_outputs"
 
 # ------------------------------------------------------------------
 # Step 10: Launcher install
 # ------------------------------------------------------------------
 say "[10/11] Launcher"
 LAUNCHER_SRC="$REPO/launch.command"
-LAUNCHER_DST="$HOME/Applications/Scrawlv2.command"
+LAUNCHER_DST="$HOME/Applications/SubRosa.command"
 [ -f "$LAUNCHER_SRC" ] || fail "launch.command missing from $REPO"
 cp "$LAUNCHER_SRC" "$LAUNCHER_DST"
 chmod +x "$LAUNCHER_DST"
@@ -148,10 +148,10 @@ ok "Launcher installed at $LAUNCHER_DST"
 # Step 11: Smoke test (non-blocking — first live run is the validation)
 # ------------------------------------------------------------------
 say "[11/11] Smoke test"
-if (cd "$REPO" && uv run python -c "import scrawlv2; import scrawlv2.app" ) >> "$LOG" 2>&1; then
+if (cd "$REPO" && uv run python -c "import sub_rosa; import sub_rosa.app" ) >> "$LOG" 2>&1; then
     ok "Python package imports cleanly"
 else
-    fail "scrawlv2 package import failed — see $LOG"
+    fail "sub_rosa package import failed — see $LOG"
 fi
 # Don't invoke the full pipeline here — model-load timing on the client's
 # machine is not worth gating setup on. First real run is the validation.
@@ -161,17 +161,17 @@ ok "Skipping full-pipeline smoke (first live run is the validation)"
 # Summary
 # ------------------------------------------------------------------
 echo ""
-printf "${GREEN}=== Scrawlv2 install complete ===${NC}\n"
+printf "${GREEN}=== Sub Rosa install complete ===${NC}\n"
 echo ""
 echo "What's installed:"
 echo "  - Homebrew, python@3.12, uv"
 echo "  - Repo:           $REPO"
 echo "  - Model cache:    ~/.cache/huggingface/hub/ (olmOCR-2-7B-1025-4bit)"
-echo "  - Working dirs:   ~/scrawlv2_inputs/  ~/scrawlv2_outputs/"
+echo "  - Working dirs:   ~/sub_rosa_inputs/  ~/sub_rosa_outputs/"
 echo "  - Launcher:       $LAUNCHER_DST"
 echo ""
 echo "How to launch:"
-echo "  Double-click 'Scrawlv2' in your Applications folder."
+echo "  Double-click 'SubRosa' in your Applications folder."
 echo "  A browser tab will open at http://localhost:8501."
 echo ""
 echo "If anything breaks, send Dan the log: $LOG"

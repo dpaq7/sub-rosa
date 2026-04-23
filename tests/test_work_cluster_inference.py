@@ -6,11 +6,11 @@ telemetry events emitted by the inference function.
 """
 from __future__ import annotations
 
-from scrawlv2.pipeline.extract import (
+from sub_rosa.pipeline.extract import (
     CLUSTER_KEYS,
     _infer_work_cluster,
 )
-from scrawlv2.telemetry.events import EventAccumulator
+from sub_rosa.telemetry.events import EventAccumulator
 
 
 # ---------------------------------------------------------------------------

@@ -22,9 +22,9 @@ from typing import Any, MutableMapping
 
 import streamlit as st
 
-from scrawlv2.pipeline.anonymize import AnonymizationResult
-from scrawlv2.pipeline.merge import MergedDocument
-from scrawlv2.ui import export as export_page
+from sub_rosa.pipeline.anonymize import AnonymizationResult
+from sub_rosa.pipeline.merge import MergedDocument
+from sub_rosa.ui import export as export_page
 
 
 # ---------------------------------------------------------------------------
@@ -324,7 +324,7 @@ def render() -> None:
             st.rerun()
         return
 
-    from scrawlv2.pipeline.extract import SCHEMA_FIELDS
+    from sub_rosa.pipeline.extract import SCHEMA_FIELDS
 
     st.title("Review extraction")
     _run_metadata_strip()

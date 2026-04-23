@@ -9,7 +9,7 @@ prescription.
 ## Observation 1: Checkbox extraction needs a richer interpretation layer than a dict lookup
 
 **Context**: Phase 2 added a `_BOOL_TRUE`/`_BOOL_FALSE` dict in
-`src/scrawlv2/pipeline/extract.py::_coerce_bool` to translate model string output
+`src/sub_rosa/pipeline/extract.py::_coerce_bool` to translate model string output
 into booleans. Phase 2 observed one set of variants (empty-like) on the
 then-being-routed-to boilerplate page. Phase 2.5 fixed the off-by-one that was
 routing to the wrong page, and Phase 2.5b inspection revealed the model emits
@@ -169,7 +169,7 @@ The two layers exist because each catches a different failure mode:
    or the entire field value (street_address) with the appropriate
    token.
 
-MVP mapping (see `src/scrawlv2/pipeline/anonymize.py`):
+MVP mapping (see `src/sub_rosa/pipeline/anonymize.py`):
 - `_ENTITIES_BY_TYPE`: `string` -> `[PERSON, PHONE_NUMBER, EMAIL_ADDRESS,
   US_SSN, LOCATION]`; `date` -> `[DATE_TIME]`; `narrative` -> Presidio
   defaults; `bool`/`enum` -> skipped entirely.
@@ -178,7 +178,7 @@ MVP mapping (see `src/scrawlv2/pipeline/anonymize.py`):
   branch in `_cleanup_pass` that returns `<LOCATION>` for the whole
   value unless already bare `<LOCATION>` or `<ADDRESS>` (idempotent).
 - 14 phone + 11 ZIP + 12 street_address fields tagged in
-  `src/scrawlv2/schema/ssa_3368_bk.json` (37 tagged total).
+  `src/sub_rosa/schema/ssa_3368_bk.json` (37 tagged total).
 
 Second-order wrinkle: the SSA-3368 canonical schema types *every* field
 as `string` (the `type=date` bucket is empty in practice). We worked

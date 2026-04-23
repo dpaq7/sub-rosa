@@ -1,15 +1,15 @@
-# Scrawlv2 — usage guide
+# Sub Rosa — usage guide
 
-## What Scrawlv2 does
+## What Sub Rosa does
 
-Scrawlv2 takes a scanned SSA-3368-BK PDF from a case file and produces two things: an
+Sub Rosa takes a scanned SSA-3368-BK PDF from a case file and produces two things: an
 anonymized Markdown document ready to hand to a cloud LLM (Claude, ChatGPT, etc.) and
 a small JSON feedback file you email to Dan. Everything runs on your Mac. The PDF
 never leaves your machine during processing.
 
 ## How to launch
 
-Open your **Applications** folder and double-click **Scrawlv2**. A Terminal window
+Open your **Applications** folder and double-click **SubRosa**. A Terminal window
 opens (leave it alone — it's just the engine) and a browser tab appears with the tool.
 
 If the browser doesn't open on its own, go to http://localhost:8501 in Safari or Chrome.

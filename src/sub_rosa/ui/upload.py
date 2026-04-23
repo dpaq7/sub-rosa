@@ -20,7 +20,7 @@ def _page_count(pdf_bytes: bytes) -> int:
 
 
 def render() -> None:
-    st.title("scrawlv2 — SSA-3368-BK extraction")
+    st.title("Sub Rosa — SSA-3368-BK extraction")
     st.caption(
         "Upload a scanned SSA-3368-BK Adult Disability Report (PDF). "
         "The pipeline rasterizes every page, extracts 256 fields via mlx-vlm, "

@@ -12,7 +12,7 @@ import sys
 
 from huggingface_hub import snapshot_download
 
-from scrawlv2.vlm.olmocr2 import MODEL_ID
+from sub_rosa.vlm.olmocr2 import MODEL_ID
 
 
 def main() -> int:
