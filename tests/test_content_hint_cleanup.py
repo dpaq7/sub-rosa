@@ -138,20 +138,21 @@ def test_schema_zip_fields_tagged_exactly():
 
 
 def test_schema_no_other_content_hints():
-    """Only `phone` and `zip` hints are in the MVP vocabulary."""
+    """Only `phone`, `zip`, and `street_address` hints are in the MVP
+    vocabulary (Phase 2.5e + 2.5f)."""
     schema = _load_schema()
     hints = {
         f.get("content_hint") for f in schema["fields"]
         if f.get("content_hint") is not None
     }
-    assert hints == {"phone", "zip"}
+    assert hints == {"phone", "zip", "street_address"}
 
 
 def test_schema_fields_without_hints_untouched():
-    """231 fields have no content_hint."""
+    """219 fields have no content_hint (Phase 2.5f added 12 street_address)."""
     schema = _load_schema()
     without = [f for f in schema["fields"] if "content_hint" not in f]
-    assert len(without) == 256 - 14 - 11
+    assert len(without) == 256 - 14 - 11 - 12
 
 
 # ---------------------------------------------------------------------------

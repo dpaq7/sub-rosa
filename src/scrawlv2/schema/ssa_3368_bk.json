@@ -34,7 +34,8 @@
       "type": "string",
       "section": "1",
       "page": 3,
-      "anonymize": true
+      "anonymize": true,
+      "content_hint": "street_address"
     },
     {
       "key": "claimant_city",
@@ -125,7 +126,8 @@
       "type": "string",
       "section": "2",
       "page": 3,
-      "anonymize": true
+      "anonymize": true,
+      "content_hint": "street_address"
     },
     {
       "key": "contact_1_city",
@@ -199,7 +201,8 @@
       "type": "string",
       "section": "2",
       "page": 4,
-      "anonymize": true
+      "anonymize": true,
+      "content_hint": "street_address"
     },
     {
       "key": "contact_2_city",
@@ -522,7 +525,8 @@
       "type": "string",
       "section": "5",
       "page": 6,
-      "anonymize": true
+      "anonymize": true,
+      "content_hint": "street_address"
     },
     {
       "key": "training_city",
@@ -1625,7 +1629,8 @@
       "type": "string",
       "section": "8",
       "page": 10,
-      "anonymize": true
+      "anonymize": true,
+      "content_hint": "street_address"
     },
     {
       "key": "provider_2_address",
@@ -1633,7 +1638,8 @@
       "type": "string",
       "section": "8",
       "page": 10,
-      "anonymize": true
+      "anonymize": true,
+      "content_hint": "street_address"
     },
     {
       "key": "provider_3_address",
@@ -1641,7 +1647,8 @@
       "type": "string",
       "section": "8",
       "page": 10,
-      "anonymize": true
+      "anonymize": true,
+      "content_hint": "street_address"
     },
     {
       "key": "provider_4_address",
@@ -1649,7 +1656,8 @@
       "type": "string",
       "section": "8",
       "page": 11,
-      "anonymize": true
+      "anonymize": true,
+      "content_hint": "street_address"
     },
     {
       "key": "provider_5_address",
@@ -1657,7 +1665,8 @@
       "type": "string",
       "section": "8",
       "page": 11,
-      "anonymize": true
+      "anonymize": true,
+      "content_hint": "street_address"
     },
     {
       "key": "provider_6_address",
@@ -1665,7 +1674,8 @@
       "type": "string",
       "section": "8",
       "page": 11,
-      "anonymize": true
+      "anonymize": true,
+      "content_hint": "street_address"
     },
     {
       "key": "provider_1_city",
@@ -1936,7 +1946,8 @@
       "type": "string",
       "section": "9",
       "page": 13,
-      "anonymize": true
+      "anonymize": true,
+      "content_hint": "street_address"
     },
     {
       "key": "other_contact_name",
@@ -2033,7 +2044,8 @@
       "type": "string",
       "section": "12",
       "page": 15,
-      "anonymize": true
+      "anonymize": true,
+      "content_hint": "street_address"
     },
     {
       "key": "completer_city",

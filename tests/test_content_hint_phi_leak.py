@@ -120,6 +120,90 @@ def test_phone_already_redacted_field_no_double_redaction():
     assert result.fields["claimant_phone_primary"] == "<PHONE_NUMBER>"
 
 
+def test_street_address_does_not_leak_to_output():
+    """Phase 2.5f: a raw street address on a street_address-hinted field
+    must NOT survive into the anonymized field map. The whole-field
+    replacement means the entire value is ``<LOCATION>`` -- not a
+    fragment redaction like ``<LOCATION> Revello Drive`` that still
+    carries the street name.
+
+    Demo 2's `claimant_address = "1630 Revello Drive"` is the canonical
+    leak -- Phase 4 verification surfaced it. This guards the fix.
+    """
+    schema = [
+        {
+            "key": "claimant_address",
+            "type": "string",
+            "section": "1",
+            "anonymize": True,
+            "content_hint": "street_address",
+        },
+    ]
+    raw_addr = "1630 Revello Drive"
+    result = anonymize_document({"claimant_address": raw_addr}, schema)
+    out = result.fields["claimant_address"]
+    # Whole-field replacement: no street-name fragment survives.
+    assert "Revello" not in out, f"street name leaked: {out!r}"
+    assert "1630" not in out, f"house number leaked: {out!r}"
+    assert "Drive" not in out, f"street suffix leaked: {out!r}"
+    assert out == "<LOCATION>"
+
+
+def test_street_address_po_box_does_not_leak_to_output():
+    """Phase 2.5f: PO Box format on a street_address-hinted field must
+    be fully redacted. City tokens embedded in the address field also
+    must not leak.
+    """
+    schema = [
+        {
+            "key": "contact_1_address",
+            "type": "string",
+            "section": "2",
+            "anonymize": True,
+            "content_hint": "street_address",
+        },
+    ]
+    raw_addr = "PO Box 4321, Springfield"
+    result = anonymize_document({"contact_1_address": raw_addr}, schema)
+    out = result.fields["contact_1_address"]
+    assert "4321" not in out, f"box number leaked: {out!r}"
+    assert "Springfield" not in out, f"city leaked: {out!r}"
+    assert "PO Box" not in out, f"PO Box token leaked: {out!r}"
+    assert out == "<LOCATION>"
+
+
+def test_street_address_leak_blocked_in_markdown_export():
+    """Phase 2.5f: the Phase 4 leak path end-to-end. Run anonymize_document
+    on an address, pipe to markdown_from_extraction, and assert no
+    street-name fragment survives into the rendered markdown.
+    """
+    from scrawlv2.export.markdown import markdown_from_extraction
+
+    schema = [
+        {
+            "key": "claimant_address",
+            "label": "Mailing address",
+            "type": "string",
+            "section": "1",
+            "page": 3,
+            "anonymize": True,
+            "content_hint": "street_address",
+        },
+    ]
+    raw_addr = "1630 Revello Drive"
+    result = anonymize_document({"claimant_address": raw_addr}, schema)
+
+    md = markdown_from_extraction(
+        result.fields,
+        schema,
+        {"doc_hash": "testhash", "extracted_at": "2026-04-18T00:00:00+00:00"},
+    )
+    assert "Revello" not in md
+    assert "1630" not in md
+    assert "Drive" not in md
+    assert "<LOCATION>" in md
+
+
 def test_unhinted_numeric_field_is_unchanged_no_false_redaction():
     """An unhinted field with a numeric value must survive verbatim.
     Guards against accidental over-eager cleanup on non-PHI numerics

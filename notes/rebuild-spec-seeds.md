@@ -125,9 +125,33 @@ should address the mechanism.
 
 **Context**: MVP's anonymization uses per-field entity allowlists derived
 from schema types (`type: date|string|narrative|bool|enum` -> Presidio
-`entities` parameter; Phase 2.5d) AND an optional `content_hint`
-attribute for post-Presidio cleanup on known-shape fields
-(`content_hint: phone|zip`; Phase 2.5e).
+`entities` parameter; Phase 2.5d) AND a `content_hint` attribute for
+post-Presidio cleanup on known-shape fields. Three `content_hint` values
+are established:
+
+- `"phone"` (Phase 2.5e) -- digit runs >=7 digits -> `<PHONE_NUMBER>`
+- `"zip"` (Phase 2.5e) -- digit runs >=5 digits -> `<LOCATION>`
+- `"street_address"` (Phase 2.5f) -- whole-field replacement ->
+  `<LOCATION>`. Safe Harbor requires geographic subdivisions redacted as
+  a unit, not by format fragments -- partial redaction like `<LOCATION>
+  Revello Drive` still carries the street name, and combined with an
+  already-redacted city/ZIP is enough to re-identify the claimant.
+
+The pattern generalizes: **any field format Presidio's default
+recognizers miss but the schema can tag gets a `content_hint` +
+cleanup-rule pair.** The rebuild should formalize this into a registry
+where each content hint has:
+
+- an associated pattern-matcher or trigger condition (digit-run regex
+  for phone/zip; unconditional for street_address);
+- a redaction policy (partial-substitution for phone/zip,
+  whole-field-replacement for street_address, or custom);
+- an optional validation rule (expected format when a value IS present
+  and not redacted).
+
+This becomes `redaction_class` as a first-class schema attribute rather
+than the current two-layer (`type` + `content_hint`) derivation. MVP's
+pattern is the seed.
 
 The two layers exist because each catches a different failure mode:
 
@@ -137,21 +161,24 @@ The two layers exist because each catches a different failure mode:
    `<DATE_TIME>` was rendering on 9-digit SSNs, 7-digit phones, 5-digit
    ZIPs, and address house numbers in the UI.
 
-2. **content_hint cleanup pass (Phase 2.5e)** patches gaps in Presidio's
-   default recognizers themselves: PHONE_NUMBER requires an area code so
-   7-digit fragments leak, and LOCATION never fires on bare 5-digit
-   ZIPs. The cleanup pass scans the post-Presidio output for residual
-   digit runs on hinted fields and substitutes the appropriate token
-   (`<PHONE_NUMBER>` for phone, `<LOCATION>` for zip) when the digit
-   count meets the threshold (>=7 for phone, >=5 for zip).
+2. **content_hint cleanup pass (Phases 2.5e + 2.5f)** patches gaps in
+   Presidio's default recognizers: PHONE_NUMBER requires an area code so
+   7-digit fragments leak, LOCATION never fires on bare 5-digit ZIPs,
+   and LOCATION also misses most `"1630 Revello Drive"`-format street
+   addresses. The cleanup pass replaces residual digit runs (phone, zip)
+   or the entire field value (street_address) with the appropriate
+   token.
 
 MVP mapping (see `src/scrawlv2/pipeline/anonymize.py`):
 - `_ENTITIES_BY_TYPE`: `string` -> `[PERSON, PHONE_NUMBER, EMAIL_ADDRESS,
   US_SSN, LOCATION]`; `date` -> `[DATE_TIME]`; `narrative` -> Presidio
   defaults; `bool`/`enum` -> skipped entirely.
-- `_HINT_TOKEN`: `phone` -> `<PHONE_NUMBER>`; `zip` -> `<LOCATION>`.
-- 14 phone fields + 11 ZIP fields tagged in
-  `src/scrawlv2/schema/ssa_3368_bk.json`.
+- `_HINT_TOKEN`: `phone` -> `<PHONE_NUMBER>`; `zip` -> `<LOCATION>`
+  (digit-run substitution). `street_address` is handled via a separate
+  branch in `_cleanup_pass` that returns `<LOCATION>` for the whole
+  value unless already bare `<LOCATION>` or `<ADDRESS>` (idempotent).
+- 14 phone + 11 ZIP + 12 street_address fields tagged in
+  `src/scrawlv2/schema/ssa_3368_bk.json` (37 tagged total).
 
 Second-order wrinkle: the SSA-3368 canonical schema types *every* field
 as `string` (the `type=date` bucket is empty in practice). We worked

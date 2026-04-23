@@ -222,7 +222,29 @@ def _cleanup_pass(
     Already-redacted angle-bracket tokens (``<PHONE_NUMBER>``,
     ``<LOCATION>``, ``<DATE_TIME>``, ``<PERSON>``, ...) are NOT matched by
     the regex and are preserved verbatim -- the pass is idempotent.
+
+    Phase 2.5f: ``street_address`` hint triggers whole-field replacement.
+    HIPAA Safe Harbor requires the entire geographic subdivision redacted
+    as a unit, not by format fragments -- partial redaction like
+    ``<LOCATION> Revello Drive`` still carries the street name, which
+    combined with already-redacted city/ZIP can re-identify. The hint
+    bypasses the digit-run machinery entirely and replaces the field
+    value wholesale with ``<LOCATION>`` unless the value is already fully
+    redacted (idempotent on bare ``<LOCATION>`` or ``<ADDRESS>`` tokens).
     """
+    if content_hint == "street_address":
+        # Idempotent if already fully redacted.
+        if value.strip() in ("<LOCATION>", "<ADDRESS>"):
+            return value
+        _emit(
+            on_event,
+            "anonymize_cleanup_fired",
+            field_key=field_key,
+            content_hint=content_hint,
+            digits_redacted_count=sum(c.isdigit() for c in value),
+        )
+        return "<LOCATION>"
+
     if content_hint not in _HINT_TOKEN:
         return value
 
