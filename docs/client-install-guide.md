@@ -1,0 +1,68 @@
+# Scrawlv2 — install runbook (Dan's reference)
+
+This is my own runbook for the in-person install session. Not for the client.
+
+## Before the Zoom
+
+- [ ] Laptop charged, second monitor ready
+- [ ] Client has admin access to their Mac (password at hand)
+- [ ] Client is on wired or solid Wi-Fi — model download is 5.6 GB
+- [ ] Ship the scrawlv2 tarball to the client via secure drop
+      (or plan to clone from the private repo during the session)
+- [ ] Have `spike/inputs/ssa_3386_demo2_full.pdf` handy as a synthetic test
+      PDF in case the client doesn't want to use their own for first run
+- [ ] `docs/client-usage-guide.md` emailed to the client so it's in their
+      inbox when we're done
+
+## During the Zoom
+
+1. Get screen-share access. Verify keyboard/mouse if helping directly.
+2. Walk the client to their **Applications** folder.
+3. Drop the `scrawlv2` folder into `~/Applications/` so the final path is
+   `~/Applications/scrawlv2`.
+4. Open Terminal. `cd ~/Applications/scrawlv2`.
+5. Run `./install.sh`.
+6. Narrate what's happening at each step:
+   - Step 2 (Homebrew) — **may prompt for admin password**. Explain: "This is
+     the Mac asking your password so Homebrew can install. Same password you
+     use to log in."
+   - Step 7 (model download) — **the slow one**, 5.6 GB. Chat while it runs.
+     If the network is flaky, it resumes cleanly if rerun.
+   - Step 8 (spaCy) — should be quick, a few hundred MB.
+7. Once `install.sh` prints "install complete", go back to the Applications
+   folder and **double-click `Scrawlv2`**. Terminal opens, then a browser tab.
+8. Upload the client's first real PDF (or the bundled test PDF). Run extraction.
+   Wait ~6 min. Use the time to walk through the review UI conceptually.
+9. When review appears: show how to correct a field inline, how to flag, how
+   the section-level anonymization check works, how the overall rating works.
+10. Show **Download markdown** and **Download evaluation JSON** — have them
+    open the files in Finder to confirm they're real.
+11. Have the client **email me the evaluation JSON** as a test — that confirms
+    their email workflow. I reply immediately on Zoom to close the loop.
+
+## After the Zoom
+
+- Send the client a follow-up email linking `docs/client-usage-guide.md`.
+- Set a calendar reminder to check in in 7 days.
+- I'm on call for any blow-ups in the first week.
+
+## Troubleshooting
+
+- **"Homebrew install hangs"** — almost always network. Ctrl-C and rerun
+  `./install.sh`. Each step is idempotent except step 8 (see next warning).
+- **"uv sync fails"** — confirm `python3.12 --version` works. If Homebrew put
+  python@3.12 somewhere not on PATH, `brew link --force python@3.12`.
+- **"Model download is slow"** — expected. 5.6 GB. If it fails mid-way, rerun
+  `./install.sh` — the download resumes.
+- **"spaCy model missing" at first run** — should not happen after a clean
+  install. Recovery: `cd ~/Applications/scrawlv2 && uv run python -m spacy
+  download en_core_web_lg`. **Do NOT run `uv sync` afterward** — it prunes the
+  spaCy model (Phase 3 lesson).
+- **"Streamlit doesn't open"** — port 8501 is probably in use. Run
+  `lsof -i :8501` to see what's holding it. If it's an old Streamlit from a
+  prior session, `kill <pid>` and relaunch.
+- **Permission prompts on first launch** ("Scrawlv2.command can't be opened
+  because it is from an unidentified developer") — right-click → Open → Open
+  anyway. One-time per Mac.
+- **If all else fails** — grab `~/scrawlv2_setup.log` off the client's machine
+  and read it end-to-end. The last `FAIL` line is the root cause.

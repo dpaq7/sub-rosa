@@ -1,44 +1,69 @@
-# scrawlv2 — spike
+# scrawlv2
 
-This is a **time-boxed throwaway spike**, not a rebuild. The code in
-`spike/` exists to answer one question:
+Local OCR + anonymization pipeline for SSA-3368-BK disability forms. Takes a
+scanned PDF, returns anonymized markdown plus a feedback JSON. Runs entirely
+on-device on Apple Silicon via mlx-vlm + olmOCR-2-7B.
 
-> Does olmOCR-2-7B, prompted with a form schema and run on whole pages
-> via mlx-vlm, produce acceptable field extraction accuracy and latency
-> on real Social Security Disability case documents?
+This is a **client-beta build**, not a public release. The canonical
+distribution path is Dan installing it in person over Zoom. No pip index, no
+Homebrew tap, no binary release.
 
-Read [`spike/FINDINGS.md`](spike/FINDINGS.md) for the answer. The code is
-evidence-gathering machinery; the findings are the deliverable.
+## Pointers
 
-**Do not import, extend, or depend on anything in this repo.** It will
-be deleted at the end of the spike week regardless of outcome. The
-rebuild (if the spike recommends Go) is written fresh in a separate
-repo, informed by what the spike learned.
+- **End-user usage** — [`docs/client-usage-guide.md`](docs/client-usage-guide.md)
+- **Deploying to a client's Mac** — [`docs/client-install-guide.md`](docs/client-install-guide.md)
+- **Spike context / why-we-built-it-this-way** — [`spike/FINDINGS.md`](spike/FINDINGS.md)
+- **Future-rebuild lessons** — [`notes/rebuild-spec-seeds.md`](notes/rebuild-spec-seeds.md)
 
-## Scope — one form, one model, one architecture
+## Development
 
-- Form: **SSA-3368-BK**
-- Model: **olmOCR-2-7B** via mlx-vlm
-- Approach: whole-page structured JSON extraction
+```bash
+# Clone, then from repo root:
+uv sync
+uv run python -m spacy download en_core_web_lg      # must be AFTER uv sync
 
-Nothing else this week.
+# Run the pipeline from CLI on a single PDF (writes JSON + markdown to out/):
+uv run python -m scrawlv2.pipeline spike/inputs/ssa_3386_demo2_full.pdf
 
-## Prerequisites
+# Run the UI:
+uv run streamlit run src/scrawlv2/app.py
 
-Before Day 1 can begin, the human must place inputs in
-`spike/inputs/`:
+# Tests (138 passing as of Phase 5):
+uv run pytest tests/ -q
+```
 
-- `blank_ssa_3368.pdf` — reference blank form from ssa.gov
-- 5–10 real SSA-3368-BK case PDFs spanning quality levels
-  (clean scan, faxed, carbon/photocopy, difficult handwriting)
-- Hand-labeled ground truth for 2–3 cases in
-  `spike/inputs/ground_truth/` — JSON with ~15–25 critical fields each
+Python 3.11 or 3.12. Apple Silicon required — mlx-vlm has no CUDA or CPU fallback.
 
-If the quality distribution is incomplete, `FINDINGS.md` will document
-the gap as a limit on what the spike can prove.
+## Directory structure
 
-## Privacy posture
+```
+src/scrawlv2/
+├── app.py              # Streamlit entry point (upload → progress → review)
+├── pipeline/           # Ingest, extract, merge, anonymize, date parsing, CLI
+├── vlm/                # olmOCR-2 mlx-vlm wrapper (one-model-per-process)
+├── schema/             # SSA-3368-BK field map + content_hint annotations
+├── telemetry/          # Event accumulator (UI progress + evaluation JSON)
+├── export/             # Markdown export, evaluation JSON builder
+└── ui/                 # Streamlit upload / progress / review pages
+scripts/
+└── download_model.py   # Pre-pull olmOCR-2 (used by install.sh)
+install.sh              # Client install (Dan runs during Zoom session)
+launch.command          # Client one-click launcher
+tests/                  # 138 pytest tests (PHI-leak guards, anonymization, UI isolation)
+```
 
-Real case files contain PHI. They are gitignored. Processing runs
-entirely on-device via mlx-vlm — no network calls during inference.
-The `pyproject.toml` pins only local-inference dependencies.
+## The Phase 2.5 chain
+
+Phase 2.5 turned into six sub-phases (a → f) as we chased anonymization edge
+cases: schema-type-driven Presidio entity allowlists, post-anonymization
+cleanup passes for whole-field patterns, and `content_hint` annotations on
+structurally sensitive fields. The full trail is in `notes/rebuild-spec-seeds.md`
+and `notes/phase-2.5d-diagnostic.md`. Read those before touching
+`src/scrawlv2/pipeline/anonymize.py`.
+
+## Client beta
+
+This repo **is not intended for self-install**. If you're reading this because
+you found it online: there is no public release, the schema is single-form,
+and the only validated deployment path is a supervised install on a known
+machine. Don't file issues asking for pip packaging.
