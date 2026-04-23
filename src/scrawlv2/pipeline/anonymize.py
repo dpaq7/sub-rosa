@@ -25,6 +25,7 @@ mis-classifying non-date numeric strings as DATE_TIME.
 from __future__ import annotations
 
 import json
+import re
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -170,6 +171,84 @@ def _entities_for(field_type: str, field_key: str = "") -> list[str] | None:
     if field_type == "string" and field_key and _is_date_like_key(field_key):
         return _ENTITIES_BY_TYPE["string_date"]
     return _ENTITIES_BY_TYPE.get(field_type, None)
+
+
+# ---------------------------------------------------------------------------
+# Schema-driven post-Presidio cleanup pass (Phase 2.5e)
+# ---------------------------------------------------------------------------
+# Presidio's default recognizers have known gaps on SSA form data:
+#   - `PHONE_NUMBER` requires an area code, so 7-digit fragments like
+#     `555-0182` pass through un-redacted.
+#   - `LOCATION` does not fire on bare 5-digit ZIPs.
+# Both are HIPAA Safe Harbor identifiers (#2 geographic subdivisions smaller
+# than state; #4 telephone numbers) and must not survive to the UI/export.
+#
+# The schema carries an optional ``content_hint`` attribute on the 14 phone
+# and 11 ZIP fields where this leak is expected. When Presidio's pass leaves
+# a residual digit run on a hinted field, the cleanup pass rewrites it.
+# Fields without a hint are untouched.
+#
+# The regex matches outside-of-angle-brackets digit runs only (no `<...>`
+# in the match), so already-redacted tokens (`<PHONE_NUMBER>`,
+# `<LOCATION>`, `<DATE_TIME>`, etc.) are never re-processed -- the pass is
+# idempotent. See notes/rebuild-spec-seeds.md Observation 4 / Observation 5.
+_DIGIT_RUN = re.compile(r"\d+(?:[-.\s]\d+)*")
+
+_HINT_TOKEN = {
+    "phone": "<PHONE_NUMBER>",
+    "zip": "<LOCATION>",
+}
+_HINT_MIN_DIGITS = {
+    "phone": 7,
+    "zip": 5,
+}
+
+
+def _cleanup_pass(
+    value: str,
+    content_hint: str | None,
+    on_event: Callable | None = None,
+    field_key: str = "",
+) -> str:
+    """Schema-driven post-Presidio cleanup.
+
+    Rewrites digit runs on ``content_hint``-tagged fields that Presidio's
+    defaults failed to catch. No-op when ``content_hint`` is None or
+    unrecognized, or when the value has no qualifying digit runs.
+
+    Threshold is per-hint (phone: >=7 digits counting digit characters only,
+    zip: >=5). Digit runs shorter than the threshold pass through.
+
+    Already-redacted angle-bracket tokens (``<PHONE_NUMBER>``,
+    ``<LOCATION>``, ``<DATE_TIME>``, ``<PERSON>``, ...) are NOT matched by
+    the regex and are preserved verbatim -- the pass is idempotent.
+    """
+    if content_hint not in _HINT_TOKEN:
+        return value
+
+    token = _HINT_TOKEN[content_hint]
+    min_digits = _HINT_MIN_DIGITS[content_hint]
+    redacted_digits = [0]
+
+    def _repl(m: re.Match[str]) -> str:
+        total = sum(c.isdigit() for c in m.group())
+        if total >= min_digits:
+            redacted_digits[0] += total
+            return token
+        return m.group()
+
+    cleaned = _DIGIT_RUN.sub(_repl, value)
+
+    if redacted_digits[0] > 0:
+        _emit(
+            on_event,
+            "anonymize_cleanup_fired",
+            field_key=field_key,
+            content_hint=content_hint,
+            digits_redacted_count=redacted_digits[0],
+        )
+
+    return cleaned
 
 
 # ---------------------------------------------------------------------------
@@ -364,6 +443,15 @@ def anonymize_document(
                 out_value = value_str
         else:
             out_value = value_str
+
+        # Phase 2.5e: schema-driven post-Presidio cleanup. Redacts digit
+        # runs that Presidio missed on fields with known content shapes
+        # (phones, ZIPs). Idempotent on already-redacted tokens.
+        content_hint = sf.get("content_hint")
+        if content_hint:
+            out_value = _cleanup_pass(
+                out_value, content_hint, on_event=on_event, field_key=key
+            )
 
         out_fields[key] = out_value
         details.append(

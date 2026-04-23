@@ -121,51 +121,77 @@ should address the mechanism.
 
 ---
 
-## Observation 4: MVP anonymization uses per-field entity allowlists derived from schema types
+## Observation 4 (updated): MVP anonymization is two layers -- type-driven entity allowlist + content_hint cleanup pass
 
-**Context**: Phase 2.5d found Presidio's default DATE_TIME recognizer wins
-at 0.85 confidence on 9-digit SSNs, 7-digit phones, 5-digit ZIPs, and
-address house numbers -- drowning out the correct-but-lower-score
-US_SSN (0.05), PHONE_NUMBER (0.4), and LOCATION matches. Because our
-year-only custom operator falls through to `<DATE_TIME>` when it can't
-parse a date, every numeric string field was rendering as `<DATE_TIME>`
-in the UI. The fix: pass an `entities=[...]` allowlist to
-`AnalyzerEngine.analyze`, derived from the field's schema `type`.
+**Context**: MVP's anonymization uses per-field entity allowlists derived
+from schema types (`type: date|string|narrative|bool|enum` -> Presidio
+`entities` parameter; Phase 2.5d) AND an optional `content_hint`
+attribute for post-Presidio cleanup on known-shape fields
+(`content_hint: phone|zip`; Phase 2.5e).
 
-MVP mapping (see `src/scrawlv2/pipeline/anonymize.py::_ENTITIES_BY_TYPE`):
-- `string`    -> `[PERSON, PHONE_NUMBER, EMAIL_ADDRESS, US_SSN, LOCATION]`
-- `date`      -> `[DATE_TIME]`
-- `narrative` -> Presidio defaults (free text may legitimately contain dates)
-- `bool`/`enum` -> Presidio skipped entirely
+The two layers exist because each catches a different failure mode:
 
-Second-order wrinkle uncovered during diagnostic: the SSA-3368 canonical
-schema types *every* field as `string` (the `type=date` bucket is empty
-in practice). We worked around it with a key-name heuristic --
-`_is_date_like_key()` -- that routes keys containing `_date` or ending
-`_first`/`_last` to the date allowlist. This is MVP-shaped duct tape.
+1. **Type-driven allowlist (Phase 2.5d)** prevents Presidio's aggressive
+   DATE_TIME recognizer from drowning out lower-confidence US_SSN /
+   PHONE_NUMBER / LOCATION matches on numeric `string` fields. Pre-fix,
+   `<DATE_TIME>` was rendering on 9-digit SSNs, 7-digit phones, 5-digit
+   ZIPs, and address house numbers in the UI.
 
-**Rebuild shape**: The rebuild should formalize this as a first-class
-field attribute in the schema: `allowed_entities: [...]` explicit per
-field, not derived from type. This lets nuanced cases (e.g., a `string`
-field that should allow DATE_TIME because it stores a date string, or a
-`narrative` field that should exclude PERSON because it's a list of
-generic relationship terms) be declared at schema-authoring time rather
-than hacked through type-mapping exceptions. For MVP, the type-driven
-allowlist plus date-key heuristic is sufficient.
+2. **content_hint cleanup pass (Phase 2.5e)** patches gaps in Presidio's
+   default recognizers themselves: PHONE_NUMBER requires an area code so
+   7-digit fragments leak, and LOCATION never fires on bare 5-digit
+   ZIPs. The cleanup pass scans the post-Presidio output for residual
+   digit runs on hinted fields and substitutes the appropriate token
+   (`<PHONE_NUMBER>` for phone, `<LOCATION>` for zip) when the digit
+   count meets the threshold (>=7 for phone, >=5 for zip).
+
+MVP mapping (see `src/scrawlv2/pipeline/anonymize.py`):
+- `_ENTITIES_BY_TYPE`: `string` -> `[PERSON, PHONE_NUMBER, EMAIL_ADDRESS,
+  US_SSN, LOCATION]`; `date` -> `[DATE_TIME]`; `narrative` -> Presidio
+  defaults; `bool`/`enum` -> skipped entirely.
+- `_HINT_TOKEN`: `phone` -> `<PHONE_NUMBER>`; `zip` -> `<LOCATION>`.
+- 14 phone fields + 11 ZIP fields tagged in
+  `src/scrawlv2/schema/ssa_3368_bk.json`.
+
+Second-order wrinkle: the SSA-3368 canonical schema types *every* field
+as `string` (the `type=date` bucket is empty in practice). We worked
+around it with a key-name heuristic -- `_is_date_like_key()` -- that
+routes keys containing `_date` or ending `_first`/`_last` to the date
+allowlist. This is MVP-shaped duct tape.
+
+**Rebuild shape**: The rebuild should formalize **both** layers as a
+single first-class per-field redaction policy in the schema, e.g.:
+
+```json
+{
+  "key": "claimant_zip",
+  "redaction": {
+    "entities": ["LOCATION"],
+    "fallback": "us_zip_5_or_9"
+  }
+}
+```
+
+This collapses MVP's two-layer (type + content_hint) derivation into a
+single declarative attribute. Nuanced cases (a `string` field that
+should allow DATE_TIME because it stores a date string, a `narrative`
+field that should exclude PERSON because it's a list of generic
+relationship terms, a `string` field whose phone fallback should be a
+custom area-coded recognizer) become schema-authoring decisions rather
+than code-level exceptions.
 
 Related sub-observations worth carrying forward:
-- Presidio's built-in PHONE_NUMBER recognizer requires an area code;
-  7-digit phones (`555-0182`) don't match and therefore pass through
-  un-redacted under the allowlist. Pre-fix these were wrongly marked
-  `<DATE_TIME>`. The rebuild should either lower the phone recognizer's
-  threshold, add an SSA-specific 7-digit recognizer, or document the
-  expected phone format.
-- Presidio's US_SSN recognizer *does* fire on bare 9-digit SSNs
-  (`900428106`), but at 0.05 confidence -- below most default
-  thresholds. The allowlist restores its primacy by removing DATE_TIME
-  as a competing match.
-- LOCATION does not fire on bare 5-digit ZIPs; ZIPs pass through
-  un-redacted under the allowlist. Under HIPAA Safe Harbor, 5-digit
-  ZIPs outside the retention-exempt population set must be redacted --
-  the rebuild should add an explicit ZIP recognizer, not rely on
-  LOCATION.
+- The cleanup pass is **idempotent**: the regex `\d+(?:[-.\s]\d+)*`
+  matches outside-of-angle-brackets digit runs only, so already-redacted
+  tokens (`<PHONE_NUMBER>`, `<LOCATION>`, `<DATE_TIME>`, ...) are never
+  re-processed. Important property to preserve in the rebuild's
+  fallback machinery.
+- The 9-digit `60614-1234` (ZIP+4) is currently caught by Presidio's
+  US_SSN recognizer before cleanup runs, so it surfaces as `<US_SSN>`
+  rather than `<LOCATION>`. The token mismatch is cosmetic (still PHI-
+  free) but the rebuild's per-field policy should explicitly resolve
+  the disambiguation.
+- The cleanup pass emits an `anonymize_cleanup_fired` telemetry event
+  per invocation (with `field_key`, `content_hint`,
+  `digits_redacted_count`). Useful for beta diagnostics: tracks which
+  fields had Presidio gaps in production.

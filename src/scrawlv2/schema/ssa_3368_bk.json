@@ -58,7 +58,8 @@
       "type": "string",
       "section": "1",
       "page": 3,
-      "anonymize": true
+      "anonymize": true,
+      "content_hint": "zip"
     },
     {
       "key": "claimant_country",
@@ -82,7 +83,8 @@
       "type": "string",
       "section": "1",
       "page": 3,
-      "anonymize": true
+      "anonymize": true,
+      "content_hint": "phone"
     },
     {
       "key": "claimant_phone_secondary",
@@ -90,7 +92,8 @@
       "type": "string",
       "section": "1",
       "page": 3,
-      "anonymize": true
+      "anonymize": true,
+      "content_hint": "phone"
     },
     {
       "key": "claimant_preferred_language",
@@ -146,7 +149,8 @@
       "type": "string",
       "section": "2",
       "page": 3,
-      "anonymize": true
+      "anonymize": true,
+      "content_hint": "zip"
     },
     {
       "key": "contact_1_country",
@@ -162,7 +166,8 @@
       "type": "string",
       "section": "2",
       "page": 3,
-      "anonymize": true
+      "anonymize": true,
+      "content_hint": "phone"
     },
     {
       "key": "contact_1_preferred_language",
@@ -218,7 +223,8 @@
       "type": "string",
       "section": "2",
       "page": 4,
-      "anonymize": true
+      "anonymize": true,
+      "content_hint": "zip"
     },
     {
       "key": "contact_2_country",
@@ -234,7 +240,8 @@
       "type": "string",
       "section": "2",
       "page": 4,
-      "anonymize": true
+      "anonymize": true,
+      "content_hint": "phone"
     },
     {
       "key": "condition_1",
@@ -506,7 +513,8 @@
       "type": "string",
       "section": "5",
       "page": 6,
-      "anonymize": true
+      "anonymize": true,
+      "content_hint": "phone"
     },
     {
       "key": "training_address",
@@ -538,7 +546,8 @@
       "type": "string",
       "section": "5",
       "page": 6,
-      "anonymize": true
+      "anonymize": true,
+      "content_hint": "zip"
     },
     {
       "key": "training_country",
@@ -1418,7 +1427,8 @@
       "type": "string",
       "section": "8",
       "page": 10,
-      "anonymize": true
+      "anonymize": true,
+      "content_hint": "phone"
     },
     {
       "key": "provider_2_phone",
@@ -1426,7 +1436,8 @@
       "type": "string",
       "section": "8",
       "page": 10,
-      "anonymize": true
+      "anonymize": true,
+      "content_hint": "phone"
     },
     {
       "key": "provider_3_phone",
@@ -1434,7 +1445,8 @@
       "type": "string",
       "section": "8",
       "page": 10,
-      "anonymize": true
+      "anonymize": true,
+      "content_hint": "phone"
     },
     {
       "key": "provider_4_phone",
@@ -1442,7 +1454,8 @@
       "type": "string",
       "section": "8",
       "page": 11,
-      "anonymize": true
+      "anonymize": true,
+      "content_hint": "phone"
     },
     {
       "key": "provider_5_phone",
@@ -1450,7 +1463,8 @@
       "type": "string",
       "section": "8",
       "page": 11,
-      "anonymize": true
+      "anonymize": true,
+      "content_hint": "phone"
     },
     {
       "key": "provider_6_phone",
@@ -1458,7 +1472,8 @@
       "type": "string",
       "section": "8",
       "page": 11,
-      "anonymize": true
+      "anonymize": true,
+      "content_hint": "phone"
     },
     {
       "key": "provider_1_date_first",
@@ -1754,7 +1769,8 @@
       "type": "string",
       "section": "8",
       "page": 10,
-      "anonymize": true
+      "anonymize": true,
+      "content_hint": "zip"
     },
     {
       "key": "provider_2_zip",
@@ -1762,7 +1778,8 @@
       "type": "string",
       "section": "8",
       "page": 10,
-      "anonymize": true
+      "anonymize": true,
+      "content_hint": "zip"
     },
     {
       "key": "provider_3_zip",
@@ -1770,7 +1787,8 @@
       "type": "string",
       "section": "8",
       "page": 10,
-      "anonymize": true
+      "anonymize": true,
+      "content_hint": "zip"
     },
     {
       "key": "provider_4_zip",
@@ -1778,7 +1796,8 @@
       "type": "string",
       "section": "8",
       "page": 11,
-      "anonymize": true
+      "anonymize": true,
+      "content_hint": "zip"
     },
     {
       "key": "provider_5_zip",
@@ -1786,7 +1805,8 @@
       "type": "string",
       "section": "8",
       "page": 11,
-      "anonymize": true
+      "anonymize": true,
+      "content_hint": "zip"
     },
     {
       "key": "provider_6_zip",
@@ -1794,7 +1814,8 @@
       "type": "string",
       "section": "8",
       "page": 11,
-      "anonymize": true
+      "anonymize": true,
+      "content_hint": "zip"
     },
     {
       "key": "provider_1_country",
@@ -1906,7 +1927,8 @@
       "type": "string",
       "section": "9",
       "page": 13,
-      "anonymize": true
+      "anonymize": true,
+      "content_hint": "phone"
     },
     {
       "key": "other_org_address",
@@ -1962,7 +1984,8 @@
       "type": "string",
       "section": "10",
       "page": 13,
-      "anonymize": true
+      "anonymize": true,
+      "content_hint": "phone"
     },
     {
       "key": "support_reason_stopped",
@@ -2034,7 +2057,8 @@
       "type": "string",
       "section": "12",
       "page": 15,
-      "anonymize": true
+      "anonymize": true,
+      "content_hint": "zip"
     },
     {
       "key": "completer_country",
@@ -2050,7 +2074,8 @@
       "type": "string",
       "section": "12",
       "page": 15,
-      "anonymize": true
+      "anonymize": true,
+      "content_hint": "phone"
     }
   ]
 }
