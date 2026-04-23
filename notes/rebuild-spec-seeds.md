@@ -222,3 +222,35 @@ Related sub-observations worth carrying forward:
   per invocation (with `field_key`, `content_hint`,
   `digits_redacted_count`). Useful for beta diagnostics: tracks which
   fields had Presidio gaps in production.
+
+---
+
+## Observation 6: Python environment as a first-class install concern
+
+The v0.1 build surfaced two related install-fragility issues, both
+rooted in uv's handling of dependencies outside pyproject.toml:
+
+(a) URL-installed spaCy models are pruned by any uv operation that
+recomputes the environment. The spaCy en_core_web_lg model (required
+by Presidio) is installed via `python -m spacy download`, which puts
+it outside uv's dependency graph. Both `uv sync` and
+`--reinstall-package <anything>` prune it. The v0.1 workaround is
+ordering rules in install.sh ("never run uv sync after the spaCy
+download"), which is fragile and opaque to future maintainers.
+
+(b) Virtual environments aren't portable across directory renames.
+`.venv/` scripts contain hardcoded shebang paths to the creation
+directory. Any rename, symlink change, or path-sensitive restructure
+silently breaks `uv run` commands (tools fall through to system
+Python without visible error). The rename commit (173fb0f) required
+`uv sync --reinstall-package pytest` after the `mv`.
+
+Rebuild implication: Every tool-required runtime dependency should be
+expressible in pyproject.toml as a direct dependency, a direct-URL
+dependency, or a version-pinned extra. When that's not possible, the
+install flow should include an explicit environment-verification step
+that checks the model is present and re-downloads if missing — not
+rely on ordering rules in the install script. Directory rename and
+machine migration workflows should include an explicit
+`uv sync --reinstall` step in documentation, or better, a helper
+script that handles it uniformly.
