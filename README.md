@@ -155,7 +155,7 @@ Candidate improvements tracked in [`notes/rebuild-spec-seeds.md`](notes/rebuild-
 
 ## License
 
-To be determined before first public release. Until a license is added, all rights are reserved by the author; no grant of use beyond reading the code is conveyed.
+MIT — see [LICENSE](LICENSE) for the full text.
 
 ---
 
