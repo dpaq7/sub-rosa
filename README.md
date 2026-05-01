@@ -1,182 +1,135 @@
 # Sub Rosa
 
-**Local-first document extraction and anonymization for Social Security Disability case files.**
+**Local-first OCR and anonymization workflow for SSA disability forms.**
 
-Sub Rosa is a private, on-device tool that extracts structured data from SSA-3368-BK Adult Disability Report forms, redacts PHI via Microsoft Presidio, and produces anonymized output suitable for downstream work with cloud language models — all without the document or its extracted contents ever leaving the user's machine.
+Sub Rosa is a macOS Apple Silicon beta application for extracting structured fields from SSA-3368-BK Adult Disability Report PDFs, anonymizing protected health information with Microsoft Presidio, and exporting PHI-reduced markdown for downstream drafting workflows.
 
-**Status:** v0.1 beta. Active development. Currently deployed to one legal practice for real-world feedback.
+## Recruiter Summary
 
----
+Sub Rosa demonstrates applied AI engineering for a sensitive-document workflow: local OCR/VLM inference, schema-driven extraction, PHI containment, human review, telemetry design, and test coverage around anonymization failure modes. It is intentionally narrow in scope and is not presented as a certified compliance product.
 
-## What Sub Rosa does
+## Problem
 
-1. **Ingests** a scanned SSA-3368-BK PDF from local disk
-2. **Extracts** 256 structured fields via per-section narrow-schema inference using [olmOCR-2-7B](https://huggingface.co/allenai/olmOCR-2-7B-1025) running locally on Apple Silicon through [mlx-vlm](https://github.com/Blaizzy/mlx-vlm)
-3. **Anonymizes** extracted values via [Microsoft Presidio](https://microsoft.github.io/presidio/) with schema-aware entity allowlists and format-specific fallback redaction
-4. **Presents** a local Streamlit UI where the user reviews extraction and anonymization quality field by field
-5. **Captures** structured feedback — per-field flags with categorical failure modes, per-section anonymization judgments, an overall quality rating, and an optional free-text comment
-6. **Exports** two artifacts:
-   - **Anonymized markdown** — the user's work product, suitable for pasting into an external LLM for downstream drafting work
-   - **Evaluation JSON** — a PHI-free telemetry bundle of pipeline metrics, timing, and user feedback, suitable for emailing to the developer for analysis
+Legal and disability case files often contain dense medical, employment, and personal history. Using cloud LLMs on raw documents can create privacy and compliance risk. Sub Rosa explores a safer workflow: keep extraction and anonymization local, let the user review output, and export only anonymized work product plus PHI-free evaluation telemetry.
 
-The entire pipeline runs on the user's local machine. No network calls during inference. No document content, extracted values, or user corrections ever leave the machine.
+## Technical Stack
 
----
+- Python 3.11-3.12
+- Streamlit local UI
+- PyMuPDF for PDF rendering
+- `mlx-vlm` with `olmOCR-2-7B-1025` for local Apple Silicon inference
+- Microsoft Presidio Analyzer and Anonymizer
+- spaCy NER model for Presidio
+- pytest
+- uv package management
 
-## Architecture at a glance
+## What It Does
+
+1. Ingests a scanned SSA-3368-BK PDF from local disk.
+2. Extracts 256 canonical fields through per-section narrow-schema inference.
+3. Applies schema-aware anonymization with entity allowlists and format-specific fallback redaction for values such as phone numbers, ZIP codes, and street addresses.
+4. Presents a local Streamlit review UI for field-level review and failure-mode tagging.
+5. Exports anonymized markdown and a PHI-free evaluation JSON file.
+
+The intended operating model is local-first: model inference, Presidio analysis, review, correction, and export all happen on the user's machine.
+
+## Architecture
+
+```text
 PDF upload
-↓
-Per-page image render (pymupdf, 1288px)
-↓
-Per-section narrow-schema extraction (olmOCR-2 via mlx-vlm)
-↓
-Document merge (256 canonical fields)
-↓
-Presidio anonymization
+  -> page rendering with PyMuPDF
+  -> per-section extraction with local olmOCR-2 via MLX
+  -> merge into 256 canonical schema fields
+  -> schema-aware Presidio anonymization
+  -> Streamlit review UI
+  -> anonymized markdown + PHI-free evaluation JSON
+```
 
-schema-type entity allowlists (field-type-aware)
-content_hint cleanup (format-specific fallback for phones, ZIPs, street addresses)
-custom DATE_TIME operator (year-only retention per HIPAA Safe Harbor)
-↓
-Streamlit review UI
-inline edit + flag with failure-mode categories
-per-section anonymization judgments
-overall rating + optional comment
-↓
-Dual export:
-anonymized markdown (user's work product)
-evaluation JSON (PHI-free telemetry, emailed to developer)
+Key design choices:
 
+- **Narrow-schema extraction:** each section is extracted against a smaller schema rather than asking the model to infer the entire form at once.
+- **Schema-aware anonymization:** field type and content hints restrict recognizers and add fallback cleanup for common PHI formats.
+- **PHI containment by design:** evaluation JSON is generated from field keys, counts, categories, timings, and ratings, not raw values.
+- **Human review:** users inspect extracted/anonymized output before using or sharing it.
 
-**Key architectural choices:**
+## Reproducible Quickstart
 
-- **Per-section narrow-schema extraction** over full-document whole-page extraction. Lower latency (~18s/call vs ~80s/page), better table handling, and better isolation of extraction failures.
-- **Schema-type-aware anonymization.** Fields declare their type (`date`, `string`, `narrative`, `bool`, `enum`) and optional `content_hint` (`phone`, `zip`, `street_address`). Presidio's entity allowlist is derived per-field from these attributes, preventing the DATE_TIME recognizer from over-matching numeric non-date fields and ensuring format-specific fallback redaction catches what Presidio's defaults miss.
-- **PHI containment by architecture, not by discipline.** The evaluation JSON is produced by a pure function that receives only field keys, failure categories, counts, and timing — never values. The markdown export is the post-Presidio anonymized output; user corrections made during review stay in session state and never flow to either export.
-- **Local-first.** The olmOCR-2 model is pulled once during install and runs entirely on-device through MLX. Presidio runs locally. Streamlit binds to `localhost` only. No inference-time network calls.
-
----
-
-## Installation
-
-Sub Rosa is designed for macOS on Apple Silicon (M-series). It has not been tested on other platforms.
-
-### Prerequisites (handled automatically by `install.sh`)
-
-- macOS (Apple Silicon)
-- Homebrew
-- Python 3.12
-- uv (package manager)
-- ~6 GB disk space for the olmOCR-2-7B model weights
-- ~2 GB disk space for spaCy model and Python dependencies
-
-### Install
+Sub Rosa is designed for macOS on Apple Silicon and has not been validated on other platforms.
 
 ```bash
-git clone https://github.com/<owner>/sub-rosa.git
+git clone https://github.com/dpaq7/sub-rosa.git
 cd sub-rosa
 ./install.sh
 ```
 
-The install script will:
+The installer checks for macOS Apple Silicon, installs Python and uv as needed, runs `uv sync`, downloads model dependencies, creates working directories, and installs a local launcher.
 
-1. Verify Apple Silicon + macOS
-2. Install Homebrew if not present (prompts for admin password)
-3. Install Python 3.12, uv
-4. Run `uv sync` to install Python dependencies
-5. Pull the olmOCR-2-7B-1025-4bit model weights (~5.6 GB)
-6. Download the Presidio spaCy NER model (`en_core_web_lg`)
-7. Set up working directories
-8. Install the launcher (`SubRosa.command`) to `~/Applications/`
-9. Run an end-to-end smoke test
+Launch:
 
-Expected install time: 30–45 minutes, dominated by the model download.
+```bash
+./launch.command
+```
 
-### Launch
-
-Double-click `SubRosa.command` from `~/Applications/` (or run `./launch.command` from the repo). The app opens in your default browser at `http://localhost:8501`.
-
----
-
-## Usage
-
-See [`docs/client-usage-guide.md`](docs/client-usage-guide.md) for the full user guide.
-
-In brief:
-
-1. Upload a scanned SSA-3368-BK PDF
-2. Wait for extraction (typically 5–7 minutes for a 13–15 page form)
-3. Review the extracted and anonymized fields
-4. Flag any fields that look wrong, using the built-in failure-mode categories
-5. Rate the overall extraction quality and optionally leave a comment
-6. Download the anonymized markdown (your work product) and the evaluation JSON (for developer analysis)
-
----
-
-## Known limitations
-
-Sub Rosa is v0.1 beta. Scope is deliberately narrow.
-
-- **One form type.** Only SSA-3368-BK is supported. Other SSA disability forms (827, 3441-BK, 16-BK) are not.
-- **One document at a time.** No batch processing, no multi-document case assembly.
-- **English only.** Presidio's default NER models are English; multilingual documents are not supported.
-- **Dates redacted to year only.** Full date precision is removed in the anonymized markdown per HIPAA Safe Harbor. For claimants over 89, even year-level retention is not Safe Harbor compliant — Sub Rosa does not implement the over-89 generalization; users handle this case by hand-editing the markdown after download.
-- **Facility name redaction relies on Presidio's default `ORGANIZATION` recognizer.** Effectiveness on handwritten healthcare facility names is not yet validated on real data.
-- **No custom installer or code-signed app.** Distribution is via `git clone` and an install script; the `.command` launcher is unsigned, which triggers macOS Gatekeeper warnings on first launch (right-click → Open to bypass).
-
-The [`notes/rebuild-spec-seeds.md`](notes/rebuild-spec-seeds.md) file documents observations from the v0.1 build that are intended to shape the forthcoming rebuild.
-
----
-
-## Disclaimer
-
-Sub Rosa is a research and development tool. It is not a HIPAA-certified product, has not undergone third-party security audit, and has not been validated for use in production medical or legal compliance settings. The PHI-containment architecture is a design philosophy enforced by the software's structure, not a certification or a guarantee. Users handling real protected health information are responsible for their own compliance obligations, including any Business Associate Agreements, security assessments, and access controls appropriate to their practice.
-
-The tool's extraction and anonymization outputs are not guaranteed to be accurate or complete. Users must review all outputs for correctness before relying on them for any consequential purpose. This is particularly important for fields central to legal or clinical decisions — names, dates, dosages, diagnoses, and identifying information.
-
-No warranty of any kind is provided. Use at your own risk.
-
----
-
-## Roadmap
-
-Current focus is gathering real-distribution feedback from beta deployment. Findings from the beta phase will shape the rebuild, which is not yet scheduled.
-
-Candidate improvements tracked in [`notes/rebuild-spec-seeds.md`](notes/rebuild-spec-seeds.md) include:
-
-- Formal per-field redaction-class registry in the schema (generalizing the current `content_hint` mechanism)
-- Richer checkbox extraction beyond dict-based coercion
-- Per-section population-count gating criteria (addressing a gap in the v0.1 build's extraction validation)
-- Intra-section routing for multi-layout pages (addressing field adjacency cross-contamination)
-- Positive + negative + leak verification in anonymization test gates
-- Multi-form support (SSA-827, SSA-3441-BK, SSA-16-BK)
-
----
-
-## License
-
-MIT — see [LICENSE](LICENSE) for the full text.
-
----
-
-## Development
-
-Tests:
+Developer checks:
 
 ```bash
 uv run pytest
 ```
 
-Debug mode (dumps raw VLM outputs and Presidio decisions to local files for diagnostic review):
+## Metrics and Evidence
 
-```bash
-uv run python -m sub_rosa.pipeline <pdf_path> --debug-raw-output --debug-anonymize
-```
+Evidence currently available in the repository:
 
-The project uses `uv` for package management, `pytest` for testing, Streamlit for the UI, and mlx-vlm for model inference. All dependencies pinned in `pyproject.toml`.
+- 256 canonical SSA-3368-BK fields represented in `src/sub_rosa/schema/ssa_3368_bk.json`.
+- Tests covering PHI-free telemetry, markdown export, entity allowlists, date handling, content-hint cleanup, street-address cleanup, UI correction isolation, and evaluation JSON behavior.
+- Local usage documentation in `docs/client-install-guide.md` and `docs/client-usage-guide.md`.
+- Diagnostic and rebuild notes in `notes/phase-2.5d-diagnostic.md` and `notes/rebuild-spec-seeds.md`.
 
----
+Observed development notes in the original README described per-section calls as lower latency than whole-page extraction and typical full-form extraction as several minutes on Apple Silicon. Those are development observations, not benchmarked release metrics. No formal accuracy, recall, or redaction benchmark is claimed.
 
-## Contact
+## Screenshots and Project Links
 
-This is a solo-developer project in beta. For questions about the code or architecture, open a GitHub issue. For questions about usage or deployment, the tool is currently deployed only to a single beta partner and is not yet available for general use.
+Screenshots are not currently committed to the repository.
+
+Useful project artifacts:
+
+- [Client install guide](docs/client-install-guide.md)
+- [Client usage guide](docs/client-usage-guide.md)
+- [Rebuild notes](notes/rebuild-spec-seeds.md)
+- [Diagnostic notes](notes/phase-2.5d-diagnostic.md)
+- [Resume alignment](docs/resume_alignment.md)
+
+## Limitations
+
+Sub Rosa is a v0.1 beta with deliberately narrow scope.
+
+- Supports only SSA-3368-BK forms.
+- Processes one document at a time.
+- Designed for macOS Apple Silicon.
+- Not code-signed and not packaged as a native app installer.
+- Not HIPAA-certified and not independently security audited.
+- Facility-name redaction relies on Presidio's default organization recognition and is not formally validated.
+- Date handling keeps year-level information for some fields; users must review outputs for Safe Harbor edge cases such as claimants over 89.
+- Extraction and anonymization outputs require human review before consequential use.
+
+## Disclaimer
+
+Sub Rosa is a research and development tool. It is not a HIPAA-certified product, has not undergone third-party security audit, and has not been validated for production medical or legal compliance use. Users handling protected information are responsible for their own compliance obligations, security controls, and review procedures.
+
+No warranty is provided. Use at your own risk.
+
+## Roadmap
+
+Current rebuild candidates documented in `notes/rebuild-spec-seeds.md` include:
+
+- A formal per-field redaction-class registry.
+- Richer checkbox extraction.
+- Per-section population-count validation.
+- Multi-layout section routing.
+- Positive, negative, and leak verification gates for anonymization.
+- Multi-form support for additional SSA forms.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
+
