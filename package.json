@@ -1,0 +1,15 @@
+{
+  "name": "sub-rosa-desktop-release",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Tauri desktop packaging for Sub Rosa.",
+  "scripts": {
+    "tauri": "tauri",
+    "desktop:dev": "tauri dev",
+    "desktop:build": "tauri build --bundles app,dmg",
+    "release:tauri": "scripts/build_tauri_release.sh"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.11.0"
+  }
+}

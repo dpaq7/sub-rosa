@@ -9,10 +9,11 @@ never leaves your machine during processing.
 
 ## How to launch
 
-Open your **Applications** folder and double-click **SubRosa**. A Terminal window
-opens (leave it alone — it's just the engine) and a browser tab appears with the tool.
+Open your **Applications** folder and double-click **Sub Rosa**. A desktop window
+opens with the tool.
 
-If the browser doesn't open on its own, go to http://localhost:8501 in Safari or Chrome.
+If Dan tells you to use the fallback launcher, double-click **SubRosa.command** instead.
+That version opens a Terminal window and then a browser tab at http://localhost:8501.
 
 ## How to process a document
 

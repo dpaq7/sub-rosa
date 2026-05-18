@@ -1,0 +1,59 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Sub Rosa",
+  "version": "0.1.0",
+  "identifier": "com.danpaquin.subrosa",
+  "build": {
+    "frontendDist": "../desktop"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "label": "main",
+        "title": "Sub Rosa",
+        "width": 1280,
+        "height": 900,
+        "minWidth": 1000,
+        "minHeight": 700,
+        "resizable": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src ipc: http://127.0.0.1:*"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["app", "dmg"],
+    "category": "Productivity",
+    "shortDescription": "Local-first SSA-3368-BK extraction and anonymization.",
+    "longDescription": "Sub Rosa runs a local Streamlit workflow for SSA-3368-BK extraction and anonymization.",
+    "resources": {
+      "../src": "sub-rosa/src",
+      "../scripts": "sub-rosa/scripts",
+      "../pyproject.toml": "sub-rosa/pyproject.toml",
+      "../uv.lock": "sub-rosa/uv.lock",
+      "../README.md": "sub-rosa/README.md",
+      "../docs/client-usage-guide.md": "sub-rosa/docs/client-usage-guide.md"
+    },
+    "macOS": {
+      "minimumSystemVersion": "13.0",
+      "signingIdentity": "-",
+      "dmg": {
+        "appPosition": {
+          "x": 180,
+          "y": 170
+        },
+        "applicationFolderPosition": {
+          "x": 480,
+          "y": 170
+        },
+        "windowSize": {
+          "width": 660,
+          "height": 400
+        }
+      }
+    }
+  }
+}

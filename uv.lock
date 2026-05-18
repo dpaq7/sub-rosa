@@ -2008,8 +2008,8 @@ wheels = [
 ]
 
 [[package]]
-name = "sub-rosa-spike"
-version = "0.0.0"
+name = "sub-rosa"
+version = "0.1.0"
 source = { editable = "." }
 dependencies = [
     { name = "dateparser" },

@@ -134,15 +134,24 @@ mkdir -p "$HOME/sub_rosa_inputs" "$HOME/sub_rosa_outputs"
 ok "Created ~/sub_rosa_inputs and ~/sub_rosa_outputs"
 
 # ------------------------------------------------------------------
-# Step 10: Launcher install
+# Step 10: Desktop app / launcher install
 # ------------------------------------------------------------------
-say "[10/11] Launcher"
+say "[10/11] Desktop app / launcher"
 LAUNCHER_SRC="$REPO/launch.command"
 LAUNCHER_DST="$HOME/Applications/SubRosa.command"
+TAURI_APP_SRC="$REPO/src-tauri/target/release/bundle/macos/Sub Rosa.app"
+TAURI_APP_DST="$HOME/Applications/Sub Rosa.app"
 [ -f "$LAUNCHER_SRC" ] || fail "launch.command missing from $REPO"
 cp "$LAUNCHER_SRC" "$LAUNCHER_DST"
 chmod +x "$LAUNCHER_DST"
-ok "Launcher installed at $LAUNCHER_DST"
+ok "Fallback launcher installed at $LAUNCHER_DST"
+
+if [ -d "$TAURI_APP_SRC" ]; then
+    ditto "$TAURI_APP_SRC" "$TAURI_APP_DST"
+    ok "Desktop app installed at $TAURI_APP_DST"
+else
+    say "No Tauri app bundle found at $TAURI_APP_SRC; using fallback launcher only"
+fi
 
 # ------------------------------------------------------------------
 # Step 11: Smoke test (non-blocking — first live run is the validation)
@@ -168,10 +177,18 @@ echo "  - Homebrew, python@3.12, uv"
 echo "  - Repo:           $REPO"
 echo "  - Model cache:    ~/.cache/huggingface/hub/ (olmOCR-2-7B-1025-4bit)"
 echo "  - Working dirs:   ~/sub_rosa_inputs/  ~/sub_rosa_outputs/"
-echo "  - Launcher:       $LAUNCHER_DST"
+if [ -d "$TAURI_APP_DST" ]; then
+    echo "  - Desktop app:    $TAURI_APP_DST"
+fi
+echo "  - Fallback:       $LAUNCHER_DST"
 echo ""
 echo "How to launch:"
-echo "  Double-click 'SubRosa' in your Applications folder."
-echo "  A browser tab will open at http://localhost:8501."
+if [ -d "$TAURI_APP_DST" ]; then
+    echo "  Double-click 'Sub Rosa' in your Applications folder."
+    echo "  A desktop window will open."
+else
+    echo "  Double-click 'SubRosa' in your Applications folder."
+    echo "  A browser tab will open at http://localhost:8501."
+fi
 echo ""
 echo "If anything breaks, send Dan the log: $LOG"
