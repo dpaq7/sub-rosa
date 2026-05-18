@@ -100,6 +100,7 @@ Screenshots are not currently committed to the repository.
 Useful project artifacts:
 
 - [Client install guide](docs/client-install-guide.md)
+- [Client first-time install guide](docs/client-first-time-install.md)
 - [Client usage guide](docs/client-usage-guide.md)
 - [Tauri release guide](docs/tauri-release-guide.md)
 - [Rebuild notes](notes/rebuild-spec-seeds.md)

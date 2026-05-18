@@ -12,7 +12,7 @@ This runs the Python tests, installs locked Node tooling, builds the Tauri app,
 ad-hoc signs the `.app`, and emits:
 
 - `src-tauri/target/release/bundle/macos/Sub Rosa.app`
-- `src-tauri/target/release/bundle/dmg/Sub Rosa_0.1.0_aarch64.dmg`
+- `src-tauri/target/release/bundle/dmg/Sub Rosa_<version>_aarch64.dmg`
 
 ## What the DMG contains
 

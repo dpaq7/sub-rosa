@@ -1,6 +1,6 @@
 {
   "name": "sub-rosa-desktop-release",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Tauri desktop packaging for Sub Rosa.",
   "scripts": {

@@ -1,6 +1,6 @@
 [package]
 name = "sub-rosa-desktop"
-version = "0.1.0"
+version = "0.1.1"
 description = "Desktop shell for Sub Rosa"
 authors = ["Dan Paquin"]
 edition = "2021"

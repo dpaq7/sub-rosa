@@ -16,6 +16,8 @@ This is my own runbook for the in-person install session. Not for the client.
       PDF in case the client doesn't want to use their own for first run
 - [ ] `docs/client-usage-guide.md` emailed to the client so it's in their
       inbox when we're done
+- [ ] `docs/client-first-time-install.md` available if the client wants written
+      first-install instructions
 
 ## During the Zoom
 
@@ -48,6 +50,8 @@ This is my own runbook for the in-person install session. Not for the client.
 ## After the Zoom
 
 - Send the client a follow-up email linking `docs/client-usage-guide.md`.
+- Include `docs/client-first-time-install.md` if they need a written install
+  record for their office.
 - Set a calendar reminder to check in in 7 days.
 - I'm on call for any blow-ups in the first week.
 

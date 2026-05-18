@@ -1,5 +1,7 @@
 # Sub Rosa — usage guide
 
+For first-time setup, use [`client-first-time-install.md`](client-first-time-install.md).
+
 ## What Sub Rosa does
 
 Sub Rosa takes a scanned SSA-3368-BK PDF from a case file and produces two things: an
