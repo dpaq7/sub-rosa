@@ -23,27 +23,41 @@ The slow part is the local OCR model download. It is about 5.6 GB.
 Dan will send you a secure download link for a file named
 `first_time_install.zip`.
 
+Dan may also send the current desktop app DMG, or ask you to download it from:
+
+```text
+https://github.com/dpaq7/sub-rosa/releases/tag/v0.1.2
+```
+
+The current DMG file is named:
+
+```text
+Sub.Rosa_0.1.2_aarch64.dmg
+```
+
 Do not rename the zip file or the folder inside it.
 
-For first-time setup, you need the full unzipped `sub-rosa` folder. A DMG by
-itself is not enough for the current beta install because the local model and
-Python dependencies are set up by the installer.
+For first-time setup, you need the full unzipped `sub-rosa` folder and the
+one-time installer below. The DMG gives you the desktop app, but the local
+model and Python dependencies are still set up by `install.sh`.
 
 ## Install steps
 
 1. Download `first_time_install.zip`.
-2. Double-click `first_time_install.zip` to unzip it.
-3. Confirm that Finder created a folder named `sub-rosa`.
-4. Open Finder.
-5. In the menu bar, click **Go** > **Go to Folder...**.
-6. Paste this path and press Enter:
+2. Download `Sub.Rosa_0.1.2_aarch64.dmg`, if Dan sent it separately or pointed
+   you to the GitHub release.
+3. Double-click `first_time_install.zip` to unzip it.
+4. Confirm that Finder created a folder named `sub-rosa`.
+5. Open Finder.
+6. In the menu bar, click **Go** > **Go to Folder...**.
+7. Paste this path and press Enter:
 
 ```text
 ~/Applications
 ```
 
-7. If the folder does not exist, create it.
-8. Move the unzipped `sub-rosa` folder into this `Applications` folder.
+8. If the folder does not exist, create it.
+9. Move the unzipped `sub-rosa` folder into this `Applications` folder.
 
 The final folder should be:
 
@@ -51,24 +65,27 @@ The final folder should be:
 ~/Applications/sub-rosa
 ```
 
-9. Open the **Terminal** app.
-10. Paste this command and press Enter:
+10. Open the **Terminal** app.
+11. Paste this command and press Enter:
 
 ```bash
 cd ~/Applications/sub-rosa
 ```
 
-11. Paste this command and press Enter:
+12. Paste this command and press Enter:
 
 ```bash
 ./install.sh
 ```
 
-12. Let the installer run until it says:
+13. Let the installer run until it says:
 
 ```text
 === Sub Rosa install complete ===
 ```
+
+14. If you downloaded the DMG, double-click it, then drag **Sub Rosa** into
+    `~/Applications`, replacing any existing copy.
 
 The installer may ask for your Mac password so it can install Homebrew or other
 local tools. This is the same password you use to log in to your Mac.
@@ -84,7 +101,8 @@ The installer sets up:
 - The local OCR model.
 - A spaCy language model used for anonymization.
 - Working folders at `~/sub_rosa_inputs` and `~/sub_rosa_outputs`.
-- `Sub Rosa.app` in your Applications folder, when included in the release.
+- `Sub Rosa.app` in your Applications folder. If Dan sent a DMG, copy that app
+  after `install.sh` finishes so you have the newest desktop build.
 - `SubRosa.command` as a fallback launcher.
 
 ## First launch
@@ -104,6 +122,18 @@ If macOS says the app is from an unidentified developer:
 
 This is expected for the current beta build. It should only be needed the first
 time.
+
+## Updating an existing install
+
+If Sub Rosa was already installed once and Dan only sends a newer DMG:
+
+1. Quit Sub Rosa.
+2. Double-click the new DMG.
+3. Drag **Sub Rosa** into `~/Applications`, replacing the old copy.
+4. Launch **Sub Rosa** again.
+
+You do not need to rerun `install.sh` for a normal desktop app update unless
+Dan specifically asks you to.
 
 ## Fallback launch
 

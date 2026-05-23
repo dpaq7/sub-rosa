@@ -1,5 +1,11 @@
 # Sub Rosa Tauri release guide
 
+Current release:
+
+- Tag: `v0.1.2`
+- GitHub release: `https://github.com/dpaq7/sub-rosa/releases/tag/v0.1.2`
+- Uploaded DMG asset: `Sub.Rosa_0.1.2_aarch64.dmg`
+
 ## Build
 
 From the repo root on an Apple Silicon Mac:
@@ -16,21 +22,42 @@ ad-hoc signs the `.app`, and emits:
 
 ## What the DMG contains
 
-The DMG contains the desktop shell and bundled Sub Rosa source needed to start
-the localhost-only Streamlit app. It does **not** contain the Python virtualenv,
-the spaCy model, or the olmOCR model weights.
+The DMG contains `Sub Rosa.app`, the desktop shell, the app icon, and bundled
+Sub Rosa source needed by the localhost-only Streamlit app. It does **not**
+contain the Python virtualenv, the spaCy model, or the olmOCR model weights.
 
 For the current beta release, the client still needs the one-time `install.sh`
 run so Homebrew, Python, uv, dependencies, spaCy, and the local model cache are
-installed. After that, they launch `Sub Rosa.app`.
+installed. After that, they launch `Sub Rosa.app`. Existing installs can update
+the desktop app by replacing `~/Applications/Sub Rosa.app` from the new DMG.
 
-## Client drop
+## First-time client install
 
-Use the existing client install flow, but include the built Tauri bundle in the
-repo drop before running `install.sh`. The installer copies:
+For a clean Mac, provide both:
 
-- `Sub Rosa.app` to `~/Applications/Sub Rosa.app` when the built app is present
-- `SubRosa.command` to `~/Applications/SubRosa.command` as a fallback launcher
+- the latest release DMG, for `Sub Rosa.app`
+- `first_time_install.zip`, or another repo drop that creates
+  `~/Applications/sub-rosa`
 
-If you only send the DMG, the app can show the desktop loading/error shell, but
-it will not fully replace first-time setup on a clean Mac.
+Install order:
+
+1. Unzip or place the full `sub-rosa` folder at `~/Applications/sub-rosa`.
+2. Run `cd ~/Applications/sub-rosa && ./install.sh`.
+3. Mount the DMG and drag **Sub Rosa** to `~/Applications`, replacing any older
+   copy that the install bundle may have included.
+4. Launch **Sub Rosa** from `~/Applications`.
+
+If you only send the DMG to a clean Mac, the app can show the desktop loading
+or error shell, but it will not fully replace first-time setup.
+
+## Existing client update
+
+For a Mac that has already completed `install.sh`, send the new DMG only:
+
+1. Quit Sub Rosa.
+2. Mount the DMG.
+3. Drag **Sub Rosa** to `~/Applications`, replacing the old app.
+4. Launch **Sub Rosa**.
+
+Rerun `install.sh` only when dependencies, model setup, or repo resources
+change.
