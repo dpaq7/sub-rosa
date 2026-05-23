@@ -58,13 +58,22 @@ Key design choices:
 
 Sub Rosa is designed for macOS on Apple Silicon and has not been validated on other platforms.
 
+Current desktop release:
+
+- [Sub Rosa v0.1.2](https://github.com/dpaq7/sub-rosa/releases/tag/v0.1.2)
+- DMG asset: `Sub.Rosa_0.1.2_aarch64.dmg`
+
+For a first-time client install, use the full `sub-rosa` folder for the
+dependency/model installer, then install `Sub Rosa.app` from the release DMG.
+The DMG by itself is not a full first-time installer yet.
+
 ```bash
 git clone https://github.com/dpaq7/sub-rosa.git
 cd sub-rosa
 ./install.sh
 ```
 
-The installer checks for macOS Apple Silicon, installs Python and uv as needed, runs `uv sync`, downloads model dependencies, creates working directories, and installs a local desktop app when a Tauri build is present. The fallback `SubRosa.command` launcher is also installed.
+The installer checks for macOS Apple Silicon, installs Python and uv as needed, runs `uv sync`, downloads model dependencies, creates working directories, and installs a local desktop app when a Tauri build is present in the repo drop. The fallback `SubRosa.command` launcher is also installed.
 
 Launch from `~/Applications/Sub Rosa.app`. If the desktop app bundle is not present, run:
 
